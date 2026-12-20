@@ -1,0 +1,87 @@
+<h1>Forms</h1>
+<p>
+  For a newsletter, an email address is usually enough. Start with one visible label, a short hint
+  and a button that names the action. CatCSS styles native fields inside a form.
+</p>
+<section id="demo">
+  <h2>Try validation</h2>
+  <p>
+    Try an empty field, then type ana and finally ana@example.com. Press Enter after each attempt.
+    This demo runs locally and sends nothing.
+  </p>
+  <form id="email-demo" autocomplete="off">
+    <label for="demo-email">Email (required)</label>
+    <span class="cat-form-help" id="demo-help">Example: ana@example.com</span>
+    <input id="demo-email" type="email" required aria-describedby="demo-help" />
+    <span hidden class="cat-form-error" id="demo-error"></span>
+    <div class="cat-flex cat-gap-sm cat-flex-wrap">
+      <button type="submit" class="btn btn-primary" disabled>Check email</button>
+      <button type="reset" class="btn btn-secondary">Reset</button>
+    </div>
+    <div role="status" id="result"></div>
+  </form>
+  <noscript>Enable JavaScript for the demo. The HTML below works without it.</noscript>
+</section>
+<section id="markup">
+  <h2>HTML to copy</h2>
+  <p>
+    This standalone example uses built-in browser messages. Set the form action to your subscription
+    endpoint before using it. Validate the address again on the server. A valid format cannot tell
+    you whether the mailbox exists.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;form method="post"&gt;
+  &lt;label for="contact-email"&gt;Email (required)&lt;/label&gt;
+  &lt;span class="cat-form-help" id="email-help"&gt;Example: ana@example.com&lt;/span&gt;
+  &lt;input id="contact-email" name="email" type="email"
+    autocomplete="email" aria-describedby="email-help" required&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copy HTML</button>
+  <span id="feedback" role="status"></span>
+</section>
+<section id="errors">
+  <h2>Accessible errors</h2>
+  <p>
+    Match the label’s for attribute to the input id. Keep the hint visible while typing. The demo
+    checks the browser’s validity state on submission and adds custom messages using JavaScript.
+  </p>
+  <p>
+    After a failed attempt, set aria-invalid to true, associate the error with the field and focus
+    it. Remove the error and its reference after correction. Keep the hint associated.
+  </p>
+  <pre tabindex="0"><code>&lt;input id="contact-email" type="email" required aria-invalid="true"
+  aria-describedby="email-help email-error"&gt;
+&lt;span class="cat-form-error" id="email-error"&gt;
+  Include an @ and a domain, for example ana@example.com.
+&lt;/span&gt;</code></pre>
+</section>
+<section id="style">
+  <h2>Local styles</h2>
+  <p>
+    To widen only the newsletter form, add class="newsletter" to it and load this rule after CatCSS.
+  </p>
+  <pre tabindex="0"><code>.newsletter {
+  --cat-form-max-width: 38rem;
+  --cat-border-radius-form: 8px;
+}</code></pre>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <dl>
+    <dt><code>.cat-form-help</code></dt>
+    <dd>A persistent hint that explains the expected format.</dd>
+    <dt><code>.cat-form-error</code></dt>
+    <dd>An error message with theme-aware colors. Use hidden until needed.</dd>
+    <dt><code>aria-invalid="true"</code></dt>
+    <dd>
+      Marks the field as invalid and changes the border. Your application controls this state.
+    </dd>
+    <dt>Full-width controls</dt>
+    <dd>
+      Inside a form, select, textarea and inputs with an explicit type of <code>text</code>,
+      <code>email</code>, <code>password</code>, <code>tel</code>, <code>url</code>,
+      <code>search</code>, <code>number</code>.
+    </dd>
+  </dl>
+  <a href="../examples/playground/index.html#formularios">Open the playground</a>
+</section>

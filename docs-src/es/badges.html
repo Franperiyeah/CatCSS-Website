@@ -1,0 +1,65 @@
+<h1>Insignias</h1>
+<p>
+  Una insignia es una etiqueta breve asociada a un elemento. Permite consultar el estado de varios
+  artículos sin abrirlos uno a uno.
+</p>
+<section id="demo">
+  <h2>Prueba las variantes</h2>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="success" data-message="Publicado">Éxito</option>
+        <option value="warning" data-message="Pendiente">Aviso</option>
+        <option value="danger" data-message="Rechazado">Peligro</option>
+        <option value="info" data-message="En revisión">Información</option>
+        <option value="" data-message="Borrador">Base</option>
+      </select></label
+    >
+    <label><input id="pill" type="checkbox" /> Forma de cápsula</label>
+  </div>
+  <div class="notice-preview">Guía de CSS <span class="badge badge-success">Publicado</span></div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;span class="badge badge-success"&gt;Publicado&lt;/span&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    El código copiado incluye solo la insignia. Colócala junto al elemento que describe. Funciona
+    sin JavaScript.
+  </p>
+</section>
+<section id="usage">
+  <h2>Elegir el mensaje</h2>
+  <p>
+    Usa una palabra o frase breve como «En revisión». Si hay que corregir un problema antes de
+    publicar, explica el siguiente paso en una alerta.
+  </p>
+  <a href="alerts-es.html">Alertas</a>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Expresa el estado con palabras para que se entienda sin color. Si muestras una cantidad, indica
+    qué cuenta, por ejemplo «3 mensajes sin leer». Usa un enlace o un botón si se puede interactuar
+    con ella.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia de clases</h2>
+  <dl>
+    <dt><code>.badge</code></dt>
+    <dd>Clase base. Combínala con una variante.</dd>
+    <dt><code>.badge-success</code></dt>
+    <dd>Éxito · Publicado</dd>
+    <dt><code>.badge-warning</code></dt>
+    <dd>Aviso · Pendiente</dd>
+    <dt><code>.badge-danger</code></dt>
+    <dd>Peligro · Rechazado</dd>
+    <dt><code>.badge-info</code></dt>
+    <dd>Información · En revisión</dd>
+    <dt><code>.badge.success</code></dt>
+    <dd>Las clases originales success, warning, danger e info siguen funcionando junto a badge.</dd>
+  </dl>
+  <a href="../examples/playground/es.html#avisos">Comparar ambos componentes</a>
+</section>

@@ -1,0 +1,52 @@
+<h1>Utilidades responsive</h1>
+<p>
+  Empieza por la distribución que quepa en la pantalla más pequeña. Añade un prefijo solo donde
+  necesites cambiarla. El ancho se mide en píxeles CSS de la ventana e incluye el valor indicado.
+</p>
+<section id="demo">
+  <h2>De columna a fila</h2>
+  <p>
+    Elige un punto de ruptura y cambia el ancho de la ventana. Los dos paneles se apilan por debajo
+    del ancho elegido y se colocan en fila a partir de ese valor. A 768 px se activa md incluso en
+    una ventana estrecha de escritorio.
+  </p>
+  <label for="rp-point">Punto de ruptura</label>
+  <select id="rp-point">
+    <!-- widths -->
+  </select>
+  <p id="rp-status"></p>
+  <div id="rp-sample" class="cat-flex cat-gap-sm cat-flex-column md:cat-flex-row">
+    <div class="cat-border cat-p-sm">Pedido</div>
+    <div class="cat-border cat-p-sm">Envío</div>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="rp-code">&lt;div class="cat-flex cat-flex-column md:cat-flex-row"&gt;…&lt;/div&gt;</code></pre>
+</section>
+<section id="reference">
+  <h2>Busca una clase</h2>
+  <p>
+    Usa el punto de ruptura anterior para generar una clase de visualización, flexbox, espaciado o
+    dimensiones. Copia el resultado en tu HTML. Esta consulta mantiene intacto el ejemplo.
+  </p>
+  <label for="rp-class">Clase base</label>
+  <select id="rp-class">
+    <!-- classes -->
+  </select>
+  <pre tabindex="0"><code id="rp-name" aria-live="polite">md:cat-flex-row</code></pre>
+</section>
+<section id="cascade">
+  <h2>Combinar puntos de ruptura</h2>
+  <pre
+    tabindex="0"
+  ><code>&lt;div class="cat-p-sm md:cat-p-md xl:cat-p-xl"&gt;…&lt;/div&gt;</code></pre>
+  <p>
+    El relleno empieza pequeño, pasa a mediano a 768 px y a extragrande a 1200 px. A 992 px sigue
+    activo el valor mediano. El orden de las clases en el HTML no cambia el resultado.
+  </p>
+  <p>
+    Se incluye en los archivos compilados completo y de utilidades. Core omite estas reglas. Si
+    cambias los puntos de ruptura debes volver a compilar. Evita ocultar controles esenciales con
+    <code>cat-hidden</code>.
+  </p>
+</section>

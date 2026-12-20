@@ -1,0 +1,58 @@
+<h1>Modales</h1>
+<p>
+  Usa un diálogo para una tarea breve que requiera atención. Una vista previa permite revisar el
+  contenido antes de publicar.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div class="component-sample" data-example="modal">
+    <button class="btn btn-primary" type="button" data-cat-dialog="preview">
+      Abrir vista previa
+    </button>
+    <dialog class="cat-dialog" id="preview" aria-labelledby="preview-title">
+      <h3 id="preview-title" class="modal-header">Vista previa</h3>
+      <div class="modal-body">Tu borrador está listo para revisar.</div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-cat-close>Cerrar</button>
+      </div>
+    </dialog>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button class="btn btn-primary" type="button" data-cat-dialog="preview"&gt;Abrir vista previa&lt;/button&gt;
+&lt;dialog class="cat-dialog" id="preview" aria-labelledby="preview-title"&gt;
+&lt;h3 id="preview-title" class="modal-header"&gt;Vista previa&lt;/h3&gt;
+&lt;div class="modal-body"&gt;Tu borrador está listo para revisar.&lt;/div&gt;
+&lt;div class="modal-footer"&gt;
+&lt;button class="btn btn-secondary" type="button" data-cat-close&gt;Cerrar&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Carga el script del framework una vez para activar esta interacción.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Abre la vista previa. El botón apunta al id de un elemento dialog nativo. CatCSS llama a
+    showModal() para que el navegador gestione el resto de la página mientras esté abierto.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Vincula el diálogo con un título visible mediante aria-labelledby. Incluye un botón de cierre y
+    comprueba que Escape devuelve el foco al origen. Evita duplicar identificadores al copiar.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.cat-dialog</code> · <code>.modal-header</code> · <code>.modal-body</code> ·
+    <code>.modal-footer</code> · <code>data-cat-dialog</code> · <code>data-cat-close</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

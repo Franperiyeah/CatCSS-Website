@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Playground · CatCSS</title>
+    <link rel="stylesheet" href="../../dist/catcss.css" />
+    <link rel="stylesheet" href="playground.css" />
+    <script defer src="catalog.en.js"></script>
+    <script defer src="playground.js"></script>
+    <script defer src="../../dist/catcss.js"></script>
+    <link rel="icon" href="../../branding/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" href="../../branding/favicon/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="cat-sr-only" href="#main">Skip to example</a>
+    <header id="bar">
+      <a href="../../docs/index.html" class="guide"
+        ><img width="128" src="../../branding/logos/catcss.svg" alt="CatCSS" /></a
+      ><span> / &nbsp; Playground</span> <a id="language" lang="es" href="es.html">Español</a
+      ><label
+        >Theme
+        <select id="theme">
+          <option value="">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select></label
+      >
+    </header>
+    <div id="shell">
+      <aside>
+        <label for="filter">Search examples</label
+        ><input id="filter" type="search" placeholder="Filter…" />
+        <nav id="menu" aria-label="Examples"></nav>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div id="crumb"></div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <div id="pages"></div>
+        <footer>CatCSS · 2.0 development &nbsp; / &nbsp; dist/catcss.css + dist/catcss.js</footer>
+      </main>
+    </div>
+  </body>
+</html>

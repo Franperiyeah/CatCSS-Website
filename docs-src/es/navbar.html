@@ -1,0 +1,70 @@
+<h1>Barra de navegación</h1>
+<p>
+  Reúne los destinos frecuentes en una zona de navegación con nombre. Mantén las mismas etiquetas en
+  cada página.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div class="component-sample" data-example="navbar">
+    <nav class="navbar" aria-label="Curso">
+      <strong class="navbar-logo">CatCSS</strong>
+      <button
+        class="navbar-toggle"
+        type="button"
+        data-cat-menu
+        aria-controls="course-menu"
+        aria-expanded="false"
+      >
+        Menú
+      </button>
+      <ul id="course-menu" class="navbar-menu">
+        <li>
+          <a class="navbar-item" href="#usage">Cómo funciona</a>
+        </li>
+        <li>
+          <a class="navbar-item" href="#access">Accesibilidad</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;nav class="navbar" aria-label="Curso"&gt;
+&lt;strong class="navbar-logo"&gt;CatCSS&lt;/strong&gt;
+&lt;button class="navbar-toggle" type="button" data-cat-menu aria-controls="course-menu" aria-expanded="false"&gt;Menú&lt;/button&gt;
+&lt;ul id="course-menu" class="navbar-menu"&gt;
+&lt;li&gt;
+&lt;a class="navbar-item" href="#usage"&gt;Cómo funciona&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a class="navbar-item" href="#access"&gt;Accesibilidad&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Carga el script del framework una vez para activar esta interacción.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Con un ancho de 768 px o menos, abre los enlaces con Menú. Escape cierra la lista y devuelve el
+    foco al botón. Los enlaces llevan a apartados de esta página.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Asigna un id único a cada menú y úsalo en aria-controls. El script sincroniza aria-expanded. Si
+    tu sitio funciona sin JavaScript, proporciona acceso alternativo a los enlaces.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.navbar</code> · <code>.navbar-logo</code> · <code>.navbar-toggle</code> ·
+    <code>.navbar-menu</code> · <code>.navbar-item</code> · <code>data-cat-menu</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

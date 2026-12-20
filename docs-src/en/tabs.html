@@ -1,0 +1,54 @@
+<h1>Tabs</h1>
+<p>
+  Use tabs for alternate views of the same subject. Keep sequential steps together so readers can
+  see the full process.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="component-sample" data-example="tabs">
+    <div class="tabs" aria-label="Languages">
+      <button type="button" class="tab active">HTML</button>
+      <button type="button" class="tab">CSS</button>
+      <button type="button" class="tab">JS</button>
+    </div>
+    <div class="tab-content active">Structure</div>
+    <div class="tab-content">Styles</div>
+    <div class="tab-content">Interaction</div>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;div class="tabs" aria-label="Languages"&gt;
+&lt;button type="button" class="tab active"&gt;HTML&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;CSS&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;JS&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="tab-content active"&gt;Structure&lt;/div&gt;
+&lt;div class="tab-content"&gt;Styles&lt;/div&gt;
+&lt;div class="tab-content"&gt;Interaction&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Load the framework script once for this interaction.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Place one panel per button immediately after the tabs container, in the same order. Each set
+    works independently. Use active to choose the initial view.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Use Tab to enter the group and the left and right arrows to switch views. Home and End go to the
+    first and last tab. Tab moves into the selected panel.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.tabs</code> · <code>.tab</code> · <code>.tab-content</code> ·
+    <code>.active</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

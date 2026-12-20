@@ -1,0 +1,73 @@
+<h1>Your first card</h1>
+<section id="getting-started">
+  <h2>Start with one stylesheet</h2>
+  <p>
+    Choose <strong>Edit</strong> on the card snippet to try the HTML without installing anything.
+    Change the title, compare widths and download the page. The editor supports body content and the
+    JavaScript bundled with CatCSS.
+  </p>
+  <p>
+    Inside <code>class="…"</code>, type <code>cat-bg-</code> for colors or <code>md:cat-</code> for
+    responsive options. Press Ctrl + Space to open the list. Use the arrow keys and press Enter or
+    Tab to insert a class, or tap a suggestion. Escape closes the list.
+  </p>
+  <p>
+    Open the repository folder. The compiled files are included. If dist is missing, run
+    <code>npm ci</code> and <code>npm run build</code> in that folder.
+  </p>
+  <p>
+    Create <code>demo.html</code> in the repository root. Link the full stylesheet in the head and
+    place the card inside the body.
+  </p>
+  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+  <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;My first card&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+  <p>
+    For base styles only, use <code>catcss-core.min.css</code>. To add utilities without the global
+    reset, use <code>catcss-utilities.min.css</code>.
+  </p>
+  <p>
+    In Studio, place the cursor where you want the HTML and choose
+    <strong>Insert component</strong>. Pick a preview and edit the code. Selected text will be
+    replaced.
+  </p>
+  <p>
+    Search by name or class, such as <code>badge-success</code>. Choose Variants for alternative
+    styles or Blocks for a page header, pricing plans or a sign-in form. The form is a mockup
+    without authentication.
+  </p>
+  <h3>Save and customize your Studio project</h3>
+  <p>
+    Studio saves code and theme settings in this browser for each example and language. Open the
+    same example to resume. Avoid pasting secrets. Private or blocked storage may lose changes when
+    you leave.
+  </p>
+  <p>
+    Choose <strong>Customize</strong> to change colors, fonts, spacing and corner radius. Reset
+    style keeps your HTML. Delete draft removes the local copy of this example.
+  </p>
+  <p>
+    Download HTML to share one page or choose <strong>Export ZIP</strong>. Unzip the folder, open
+    <code>index.html</code> and edit variables in <code>css/theme.css</code>. CatCSS styles and
+    JavaScript are included. Unsupported content is omitted and form submissions are disabled.
+  </p>
+</section>
+<section id="customization">
+  <h2>Customize the theme</h2>
+  <p>
+    Omit the theme attribute to follow the system, or set it to <code>light</code> or
+    <code>dark</code>. Override the spacing after the stylesheet to change every
+    <code>cat-p-lg</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;html lang="en" data-cat-theme="dark"&gt;</code></pre>
+  <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
+</section>
+<a
+  class="cta btn btn-primary cat-inline-block cat-text-semibold cat-rounded-md"
+  href="../examples/playground/index.html#resumen"
+  >See a working card</a
+>

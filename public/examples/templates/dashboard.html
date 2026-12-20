@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workspace · Nido</title>
+    <link rel="stylesheet" href="../../dist/catcss.min.css" />
+    <link rel="stylesheet" href="nido.css" />
+    <script defer src="nido.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <a class="cat-skip-link" href="#content">Skip to content</a>
+    <div class="workspace">
+      <header class="rail">
+        <a class="logo" href="landing.html"
+          ><svg width="37" height="37" viewBox="0 0 40 40" fill="#ed5a33" aria-hidden="true">
+            <path d="M1 7Q16 6 22 22Q22 4 39 3L35 17Q30 34 14 35L1 7" />
+            <path d="M0 19L16 35Q3 35 0 19" /></svg
+          >Nido</a
+        >
+        <div class="team">
+          <span class="cat-avatar" data-id="S">S</span>
+          <div><strong>Studio Alto</strong><small>Team · 3 members</small></div>
+        </div>
+        <nav>
+          <small>Creative workspace</small
+          ><a class="" href="dashboard.html" aria-current="page"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+            >Workspace</a
+          ><a class="" href="dashboard.html#projects"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6V4h7l3 3h8v13H3zm0 4h18" /></svg
+            >Projects</a
+          ><a class="" href="dashboard.html#tasks"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 5H4v16h16V5h-5M9 3h6v5H9zm-1 11 3 3 5-6" /></svg
+            >Tasks</a
+          ><a class="" href="settings.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h3m5 0h8M4 17h8m5 0h3M7 5h5v4H7zm5 10h5v4h-5z" /></svg
+            >Settings</a
+          ><a class="" href="pricing.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 5h18v14H3zM3 10h18M6 15h4" /></svg
+            >Plans</a
+          >
+        </nav>
+        <div class="rail-end">
+          <a class="" href="landing.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 12H4m6-6-6 6 6 6" /></svg
+            >Back to site</a
+          >
+        </div>
+      </header>
+      <div class="desk">
+        <div class="deskbar cat-cluster cat-justify-between">
+          <span>Studio Alto <span class="slash"> / </span> <b>Workspace</b></span>
+          <div class="cat-cluster cat-gap-md">
+            <a class="lang" href="dashboard-es.html" lang="es">ES</a
+            ><a class="profile" href="settings.html"
+              ><span class="cat-avatar" data-id="AM">AM</span><span data-name>Alex Mora</span></a
+            >
+          </div>
+        </div>
+        <main id="content">
+          <div class="cat-cluster cat-justify-between">
+            <div>
+              <h1>Hi, <span data-name>Alex</span>.</h1>
+              <p>Here’s what’s happening in your studio.</p>
+            </div>
+            <button class="btn btn-primary n-button" id="create">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5v14" /></svg
+              >New task
+            </button>
+          </div>
+          <section id="projects">
+            <h2>Active projects <span>03</span></h2>
+            <div class="three cat-grid">
+              <article class="project cat-panel cat-overflow-hidden">
+                <div aria-hidden="true" class="art art0"></div>
+                <div class="cat-p-md">
+                  <div class="cat-cluster cat-justify-between">
+                    <strong>Costa Brava</strong><span class="tiny">75%</span>
+                  </div>
+                  <p>Art direction</p>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="75"
+                    aria-label="Costa Brava"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
+                    </div>
+                    <small
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18" />
+                      </svg>
+                      18 Jun</small
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project cat-panel cat-overflow-hidden">
+                <div aria-hidden="true" class="art art1"></div>
+                <div class="cat-p-md">
+                  <div class="cat-cluster cat-justify-between">
+                    <strong>Forma Studio</strong><span class="tiny">48%</span>
+                  </div>
+                  <p>Visual identity</p>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="48"
+                    aria-label="Forma Studio"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
+                    </div>
+                    <small
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18" />
+                      </svg>
+                      23 Jun</small
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project cat-panel cat-overflow-hidden">
+                <div aria-hidden="true" class="art art2"></div>
+                <div class="cat-p-md">
+                  <div class="cat-cluster cat-justify-between">
+                    <strong>Orbit®</strong><span class="tiny">90%</span>
+                  </div>
+                  <p>Digital product</p>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="90"
+                    aria-label="Orbit®"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
+                    </div>
+                    <small
+                      ><svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18" />
+                      </svg>
+                      30 Jun</small
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <div class="lower">
+            <section id="tasks" class="cat-panel cat-overflow-hidden cat-p-lg">
+              <div class="cat-cluster cat-justify-between">
+                <h2>My tasks</h2>
+                <select id="filter" aria-label="Filter tasks">
+                  <option value="all">All</option>
+                  <option value="open">Pending</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+              <div id="rows">
+                <label class="task"
+                  ><input type="checkbox" data-task="0" /><span>Approve the summer campaign</span
+                  ><small class="badge b0">Costa Brava</small
+                  ><span class="cat-avatar" data-id="AM">AM</span></label
+                ><label class="task"
+                  ><input type="checkbox" data-task="1" /><span>Review the packaging proofs</span
+                  ><small class="badge b1">Forma Studio</small
+                  ><span class="cat-avatar" data-id="LC">LC</span></label
+                ><label class="task"
+                  ><input type="checkbox" data-task="2" /><span>Send the interactive prototype</span
+                  ><small class="badge b2">Orbit®</small
+                  ><span class="cat-avatar" data-id="JD">JD</span></label
+                ><label class="task"
+                  ><input type="checkbox" data-task="3" checked /><span
+                    >Export the brand guidelines</span
+                  ><small class="badge b0">Costa Brava</small
+                  ><span class="cat-avatar" data-id="AM">AM</span></label
+                ><label class="task"
+                  ><input type="checkbox" data-task="4" checked /><span
+                    >Share the final artwork</span
+                  ><small class="badge b1">Forma Studio</small
+                  ><span class="cat-avatar" data-id="LC">LC</span></label
+                >
+              </div>
+              <small role="status" id="count"></small>
+            </section>
+            <section class="cat-panel cat-overflow-hidden cat-p-lg">
+              <h2>Activity</h2>
+              <p>Deliveries · Last 7 days</p>
+              <div class="bars">
+                <div><span>3</span><i style="height: 39px"></i>Mo</div>
+                <div><span>6</span><i style="height: 78px"></i>Tu</div>
+                <div><span>4</span><i style="height: 52px"></i>We</div>
+                <div><span>8</span><i style="height: 104px"></i>Th</div>
+                <div><span>7</span><i style="height: 91px"></i>Fr</div>
+                <div><span>2</span><i style="height: 26px"></i>Sa</div>
+                <div><span>1</span><i style="height: 13px"></i>Su</div>
+              </div>
+            </section>
+          </div>
+          <dialog id="add" aria-labelledby="dialog-title">
+            <form id="new-task">
+              <div class="cat-cluster cat-justify-between">
+                <h2 id="dialog-title">New task</h2>
+                <button type="button" class="icon" aria-label="Close" id="dismiss">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 5l14 14M19 5 5 19" />
+                  </svg>
+                </button>
+              </div>
+              <label for="title">Task name</label
+              ><input
+                id="title"
+                type="text"
+                required
+                maxlength="90"
+                pattern=".*\S.*"
+                autofocus
+              /><label for="project">Project</label
+              ><select id="project">
+                <option>Costa Brava</option>
+                <option>Forma Studio</option>
+                <option>Orbit®</option></select
+              ><button class="btn btn-primary n-button">Add task</button>
+            </form>
+          </dialog>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<h1>Color utilities</h1>
+<p>
+  Choose the purpose of the message first. Pair each background with its matching foreground so they
+  change together when the theme changes. Keep the meaning in the words too.
+</p>
+<section id="demo">
+  <h2>Try a color pair</h2>
+  <p>
+    Select a message and switch the theme in the header. Copy the classes below to reuse the result.
+  </p>
+  <p>
+    <label for="color-role">Message</label>
+    <select id="color-role">
+      <option value="primary">Next step</option>
+      <option value="secondary">Save draft</option>
+      <option value="success">Order confirmed</option>
+      <option value="danger">Payment failed</option>
+      <option value="warning">Low stock</option>
+      <option value="info">Delivery on Friday</option>
+    </select>
+  </p>
+  <div aria-live="polite" id="color-example"></div>
+  <pre tabindex="0"><code id="color-code">cat-bg-primary cat-text-on-primary</code></pre>
+</section>
+<section id="color-states">
+  <h2>Button states</h2>
+  <p>
+    Keep the foreground when switching to the matching hover background. Retain the keyboard focus
+    outline. If you override a color token, recheck contrast in both themes.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>&lt;button type="button" class="btn cat-bg-primary cat-text-on-primary hover:cat-bg-primary-hover focus-visible:cat-bg-primary-hover"&gt;Continue&lt;/button&gt;</code></pre>
+  <p>
+    <code>cat-border</code> sets the border width and style. Add <code>cat-border-danger</code> to
+    change only the color. For a neutral panel use <code>cat-bg-surface cat-text-default</code>.
+  </p>
+</section>

@@ -1,0 +1,58 @@
+<h1>Lists</h1>
+<p>
+  Use a list for related items. Choose an ordered list when changing the order would change the
+  instructions.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="numbered">Numbered</option>
+        <option value="bullet">Bullets</option>
+        <option value="compact">Compact</option>
+        <option value="horizontal">Horizontal</option>
+        <option value="icon">Icons and badges</option>
+      </select></label
+    >
+  </div>
+  <div class="component-sample" data-example="lists">
+    <ol class="list list-numbered">
+      <li class="list-item">Plan</li>
+      <li class="list-item">Build</li>
+      <li class="list-item">Publish</li>
+    </ol>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;ol class="list list-numbered"&gt;
+&lt;li class="list-item"&gt;Plan&lt;/li&gt;
+&lt;li class="list-item"&gt;Build&lt;/li&gt;
+&lt;li class="list-item"&gt;Publish&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Only the editor needs JavaScript. The copied example works with the full stylesheet.</p>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Switch from numbered steps to a compact checklist. Horizontal lists wrap when space runs out.
+    Use an actual link for an item that opens a page.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Keep the li elements inside ul or ol. A decorative icon can use aria-hidden. Include the state
+    in text as well.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.list</code> · <code>.list-item</code> · <code>.list-numbered</code> ·
+    <code>.list-bullet</code> · <code>.list-compact</code> · <code>.list-horizontal</code> ·
+    <code>.list-icon</code> · <code>.list-item-icon</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

@@ -1,0 +1,40 @@
+<h1>Utilidades de color</h1>
+<p>
+  Elige primero el propósito del mensaje. Combina cada fondo con su texto correspondiente para que
+  ambos cambien al alternar el tema. Expresa el significado también con palabras.
+</p>
+<section id="demo">
+  <h2>Prueba una combinación</h2>
+  <p>
+    Selecciona un mensaje y cambia el tema en la cabecera. Copia las clases de abajo para reutilizar
+    el resultado.
+  </p>
+  <p>
+    <label for="color-role">Mensaje</label>
+    <select id="color-role">
+      <option value="primary">Siguiente paso</option>
+      <option value="secondary">Guardar borrador</option>
+      <option value="success">Pedido confirmado</option>
+      <option value="danger">Pago fallido</option>
+      <option value="warning">Quedan pocas unidades</option>
+      <option value="info">Entrega el viernes</option>
+    </select>
+  </p>
+  <div aria-live="polite" id="color-example"></div>
+  <pre tabindex="0"><code id="color-code">cat-bg-primary cat-text-on-primary</code></pre>
+</section>
+<section id="color-states">
+  <h2>Estados de un botón</h2>
+  <p>
+    Conserva el texto al cambiar al fondo interactivo del mismo grupo. Mantén el contorno de foco
+    del teclado. Si personalizas un color, vuelve a comprobar el contraste en ambos temas.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>&lt;button type="button" class="btn cat-bg-primary cat-text-on-primary hover:cat-bg-primary-hover focus-visible:cat-bg-primary-hover"&gt;Continuar&lt;/button&gt;</code></pre>
+  <p>
+    <code>cat-border</code> define el grosor y el estilo del borde. Añade
+    <code>cat-border-danger</code> para cambiar solo su color. Para un panel neutro usa
+    <code>cat-bg-surface cat-text-default</code>.
+  </p>
+</section>

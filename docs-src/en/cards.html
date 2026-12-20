@@ -1,0 +1,109 @@
+<h1>Cards</h1>
+<p>
+  A card groups details about one item, such as a course in a catalog. If readers need to compare
+  one value across many items, a table is usually easier to scan.
+</p>
+<section id="demo">
+  <h2>Try the variants</h2>
+  <p>
+    Choose a color and adjust the spacing and alignment. The HTML updates as you go. The card itself
+    only needs the full CatCSS stylesheet.
+  </p>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="">Default</option>
+        <option value="primary">Primary</option>
+        <option value="secondary">Secondary</option>
+        <option value="success">Success</option>
+        <option value="danger">Danger</option>
+        <option value="warning">Warning</option>
+        <option value="info">Info</option>
+      </select></label
+    >
+    <label><input type="checkbox" id="compact" /> Compact</label>
+    <label><input type="checkbox" id="centered" /> Center text</label>
+  </div>
+  <div class="card-preview">
+    <article class="card">
+      <h3 class="card-header">Introduction to CSS</h3>
+      <div class="card-body">Build your first responsive layout.</div>
+      <footer class="card-footer">Lesson 1 of 5</footer>
+    </article>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;article class="card"&gt;
+  &lt;h3 class="card-header"&gt;Introduction to CSS&lt;/h3&gt;
+  &lt;div class="card-body"&gt;Build your first responsive layout.&lt;/div&gt;
+  &lt;footer class="card-footer"&gt;Lesson 1 of 5&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Try centering the text. The footer keeps its own right alignment. Compact mode reduces padding,
+    while the title and body keep their own font sizes.
+  </p>
+</section>
+<section id="structure">
+  <h2>Anatomy of a card</h2>
+  <p>
+    Start with an article if the item makes sense on its own. Give it a heading that fits the
+    surrounding page. The footer is optional. For a course with an enrollment action, put a link to
+    the registration page inside <code>.card-actions</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;div class="card-actions"&gt;
+  &lt;a class="btn btn-primary" href="/courses/css"&gt;View course&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+  <p>
+    Replace the URL with your own. For more rounded corners, change the radius on this card alone.
+  </p>
+  <pre tabindex="0"><code>.course.card {
+  --cat-border-radius-md: 1rem;
+}</code></pre>
+  <p>Add <code>class="card course"</code> to the article.</p>
+</section>
+<section id="rows">
+  <h2>Cards in a row</h2>
+  <p>
+    The row reserves space for three cards and accounts for the gap. Items can wrap when their
+    content needs more room. A short last row expands to fill the available space.
+  </p>
+  <div class="card-row cat-gap-sm">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+  </div>
+  <pre tabindex="0"><code>&lt;div class="card-row cat-gap-sm"&gt;
+  &lt;div class="card"&gt;HTML&lt;/div&gt;
+  &lt;div class="card"&gt;CSS&lt;/div&gt;
+  &lt;div class="card"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    A hover effect does not make the article interactive. Use a link for navigation and a button for
+    actions. Check the focus indicator with Tab. When a color conveys status, include the status in
+    the text, for example “Enrollment closed”.
+  </p>
+</section>
+<section id="reference">
+  <h2>Class reference</h2>
+  <dl>
+    <dt><code>.card</code></dt>
+    <dd>Base surface, border, shadow and padding.</dd>
+    <dt><code>.card-header</code> · <code>.card-body</code> · <code>.card-footer</code></dt>
+    <dd>Title, description and supporting details.</dd>
+    <dt>
+      <code>.card-primary</code> · <code>.card-secondary</code> · <code>.card-success</code> ·
+      <code>.card-danger</code> · <code>.card-warning</code> ·
+      <code>.card-info</code>
+    </dt>
+    <dd>Choose one color variant per card.</dd>
+    <dt><code>.card-compact</code> · <code>.card-centered</code></dt>
+    <dd>Reduce padding or center the content.</dd>
+    <dt><code>.card-row</code> · <code>.card-actions</code></dt>
+    <dd>Wrap a set of cards or group actions inside a card.</dd>
+  </dl>
+  <a href="../examples/playground/index.html#tarjetas">Compare themes in the playground</a>
+</section>

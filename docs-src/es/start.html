@@ -1,0 +1,76 @@
+<h1>Tu primera tarjeta</h1>
+<section id="getting-started">
+  <h2>Empieza con una hoja de estilos</h2>
+  <p>
+    Pulsa <strong>Editar</strong> en el bloque de la tarjeta para probar el HTML sin instalar nada.
+    Cambia el título, compara anchos y descarga la página. El editor admite el contenido del cuerpo
+    y el JavaScript incluido en CatCSS.
+  </p>
+  <p>
+    Dentro de <code>class="…"</code>, escribe <code>cat-bg-</code> para ver colores o
+    <code>md:cat-</code> para ver opciones responsive. Con Ctrl + Espacio puedes abrir la lista. Usa
+    las flechas y pulsa Intro o Tab para insertar una clase, o toca la sugerencia. Esc cierra la
+    lista.
+  </p>
+  <p>
+    Abre la carpeta del repositorio. Los archivos compilados ya están incluidos. Si falta dist,
+    ejecuta <code>npm ci</code> y <code>npm run build</code> en esa carpeta.
+  </p>
+  <p>
+    Crea <code>demo.html</code> en la raíz del repositorio. Enlaza la hoja completa en la cabecera y
+    coloca la tarjeta en el cuerpo.
+  </p>
+  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+  <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;Mi primera tarjeta&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+  <p>
+    Para cargar solo los estilos base, usa <code>catcss-core.min.css</code>. Para añadir utilidades
+    sin el reset global, usa <code>catcss-utilities.min.css</code>.
+  </p>
+  <p>
+    En Studio, coloca el cursor donde quieras añadir HTML y pulsa
+    <strong>Insertar componente</strong>. Elige una miniatura y edita el código. Si seleccionas
+    texto, se sustituirá.
+  </p>
+  <p>
+    Busca por nombre o clase, por ejemplo <code>badge-success</code>. En Variantes encontrarás
+    alternativas a los componentes básicos. En Bloques puedes insertar una cabecera, planes de
+    precios o un formulario de acceso. El acceso es una maqueta sin autenticación.
+  </p>
+  <h3>Guarda y personaliza tu proyecto en Studio</h3>
+  <p>
+    Studio guarda el código y el tema en este navegador para cada ejemplo e idioma. Vuelve a abrir
+    el mismo ejemplo para recuperarlo. Evita pegar secretos. El almacenamiento privado o bloqueado
+    puede perder los cambios al cerrar la página.
+  </p>
+  <p>
+    En <strong>Personalizar</strong>, cambia los colores, la tipografía, el espaciado y el radio de
+    las esquinas. Restablecer estilo conserva el HTML. Borrar borrador elimina la copia local de ese
+    ejemplo.
+  </p>
+  <p>
+    Descarga HTML para compartir una página o pulsa <strong>Exportar ZIP</strong>. Extrae la
+    carpeta, abre <code>index.html</code> y ajusta las variables en <code>css/theme.css</code>. Se
+    incluyen el CSS y el JavaScript de CatCSS. El contenido no permitido se omite y los formularios
+    no envían datos.
+  </p>
+</section>
+<section id="customization">
+  <h2>Personaliza el tema</h2>
+  <p>
+    Omite el atributo para seguir el tema del sistema o usa <code>light</code> u <code>dark</code>.
+    Cambia el espaciado después de la hoja de estilos para ajustar todos los elementos con
+    <code>cat-p-lg</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;html lang="es" data-cat-theme="dark"&gt;</code></pre>
+  <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
+</section>
+<a
+  class="cta btn btn-primary cat-inline-block cat-text-semibold cat-rounded-md"
+  href="../examples/playground/es.html#resumen"
+  >Ver una tarjeta en funcionamiento</a
+>

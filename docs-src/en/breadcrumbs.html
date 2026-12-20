@@ -1,0 +1,71 @@
+<h1>Breadcrumbs</h1>
+<p>
+  Show the path from the site root to the current page. This is the site hierarchy, independent of
+  the order in which the visitor opened pages.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="/">/</option>
+        <option value="›">›</option>
+        <option value="→">→</option>
+      </select></label
+    >
+  </div>
+  <div class="component-sample" data-example="breadcrumbs">
+    <nav aria-label="Breadcrumbs">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="index.html">Home</a>
+        </li>
+        <li class="breadcrumb-item">
+          <span aria-hidden="true" class="breadcrumb-separator">/</span>
+          <a href="examples.html">Examples</a>
+        </li>
+        <li class="breadcrumb-item-active" aria-current="page">
+          <span class="breadcrumb-separator" aria-hidden="true">/</span> Breadcrumbs
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;nav aria-label="Breadcrumbs"&gt;
+&lt;ol class="breadcrumb"&gt;
+&lt;li class="breadcrumb-item"&gt;
+&lt;a href="index.html"&gt;Home&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="breadcrumb-item"&gt;
+&lt;span aria-hidden="true" class="breadcrumb-separator"&gt;/&lt;/span&gt; &lt;a href="examples.html"&gt;Examples&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="breadcrumb-item-active" aria-current="page"&gt;
+&lt;span class="breadcrumb-separator" aria-hidden="true"&gt;/&lt;/span&gt; Breadcrumbs&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Only the editor needs JavaScript. The copied example works with the full stylesheet.</p>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Change the separator. Use short link labels and keep the last item as plain text. Replace the
+    sample URLs with your own routes.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Name this navigation region separately from the main menu. Mark the current page with
+    aria-current and hide decorative separators from screen readers.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.breadcrumb</code> · <code>.breadcrumb-item</code> ·
+    <code>.breadcrumb-item-active</code> · <code>.breadcrumb-separator</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

@@ -1,0 +1,42 @@
+<h1>Ayudas emergentes</h1>
+<p>
+  Añade una explicación breve a un control que ya se entienda. Mantén las instrucciones obligatorias
+  fuera de la ayuda para que estén disponibles en pantallas táctiles.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div class="component-sample" data-example="tooltip">
+    <button class="btn btn-primary tooltip" type="button" aria-describedby="hint">
+      Plazo de entrega<span class="tooltip-text" id="hint" role="tooltip">Dos días laborables</span>
+    </button>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button class="btn btn-primary tooltip" type="button" aria-describedby="hint"&gt;Plazo de entrega&lt;span class="tooltip-text" id="hint" role="tooltip"&gt;Dos días laborables&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Carga el script del framework una vez para activar esta interacción.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Pasa el puntero por el control o llega con Tab. Puedes pasar el puntero al mensaje para leerlo.
+    Escape lo oculta sin mover el foco.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Asocia el texto con su control mediante aria-describedby. Evita enlaces o botones dentro de la
+    ayuda. Deja espacio encima del control para el mensaje.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p><code>.tooltip</code> · <code>.tooltip-text</code></p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

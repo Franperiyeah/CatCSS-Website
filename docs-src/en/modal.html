@@ -1,0 +1,56 @@
+<h1>Modal dialogs</h1>
+<p>
+  Use a dialog for a short task that needs the reader’s attention. A preview is a good way to check
+  content before publishing.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="component-sample" data-example="modal">
+    <button class="btn btn-primary" type="button" data-cat-dialog="preview">Open preview</button>
+    <dialog class="cat-dialog" id="preview" aria-labelledby="preview-title">
+      <h3 id="preview-title" class="modal-header">Preview</h3>
+      <div class="modal-body">Your draft is ready for review.</div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-cat-close>Close</button>
+      </div>
+    </dialog>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button class="btn btn-primary" type="button" data-cat-dialog="preview"&gt;Open preview&lt;/button&gt;
+&lt;dialog class="cat-dialog" id="preview" aria-labelledby="preview-title"&gt;
+&lt;h3 id="preview-title" class="modal-header"&gt;Preview&lt;/h3&gt;
+&lt;div class="modal-body"&gt;Your draft is ready for review.&lt;/div&gt;
+&lt;div class="modal-footer"&gt;
+&lt;button class="btn btn-secondary" type="button" data-cat-close&gt;Close&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Load the framework script once for this interaction.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Open the preview. The trigger points to the id of a native dialog. CatCSS calls showModal() so
+    the browser manages the rest of the page while it is open.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Give the dialog a visible title linked with aria-labelledby. Provide a close button and check
+    that Escape returns focus to the trigger. Keep ids unique when copying.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.cat-dialog</code> · <code>.modal-header</code> · <code>.modal-body</code> ·
+    <code>.modal-footer</code> · <code>data-cat-dialog</code> · <code>data-cat-close</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

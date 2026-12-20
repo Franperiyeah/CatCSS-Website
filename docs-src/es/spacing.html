@@ -1,0 +1,48 @@
+<h1 id="spacing">Espaciado y dimensiones</h1>
+<p>
+  Usa m para el margen, p para el relleno y gap para separar elementos. Cada barra muestra el tamaño
+  real. Las equivalencias en píxeles suponen una raíz de 16 px.
+</p>
+<div class="space-scale">
+  <div>
+    <code>--cat-spacing-xs</code><i style="width: var(--cat-spacing-xs)" aria-hidden="true"></i
+    ><span>0.25rem · 4px</span><code>.cat-p-xs</code>
+  </div>
+  <div>
+    <code>--cat-spacing-sm</code><i style="width: var(--cat-spacing-sm)" aria-hidden="true"></i
+    ><span>0.5rem · 8px</span><code>.cat-p-sm</code>
+  </div>
+  <div>
+    <code>--cat-spacing-md</code><i style="width: var(--cat-spacing-md)" aria-hidden="true"></i
+    ><span>1rem · 16px</span><code>.cat-p-md</code>
+  </div>
+  <div>
+    <code>--cat-spacing-lg</code><i style="width: var(--cat-spacing-lg)" aria-hidden="true"></i
+    ><span>1.5rem · 24px</span><code>.cat-p-lg</code>
+  </div>
+  <div>
+    <code>--cat-spacing-xl</code><i style="width: var(--cat-spacing-xl)" aria-hidden="true"></i
+    ><span>2rem · 32px</span><code>.cat-p-xl</code>
+  </div>
+</div>
+<p>
+  Cambia una variable en un contenedor para ajustar sus hijos. El grid usa la separación elegida al
+  calcular el ancho de las columnas.
+</p>
+<pre tabindex="0"><code>.compact { --cat-spacing-md: 0.75rem; }
+
+&lt;div class="compact cat-flex cat-flex-wrap cat-gap-sm cat-p-md"&gt;
+  &lt;button class="btn btn-primary"&gt;Guardar&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Cancelar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Usa <code>cat-max-w-full</code> para limitar el ancho, <code>cat-min-w-0</code> para permitir que
+  un elemento flex se encoja y <code>cat-w-fit</code> para ajustarlo al contenido.
+</p>
+<p>
+  Ajusta el ancho máximo de formularios y ventanas modales con
+  <code>--cat-form-max-width</code> y <code>--cat-modal-max-width</code>. Para cambiar el tamaño del
+  indicador de carga y de la flecha del tooltip, usa <code>--cat-spinner-size</code> y
+  <code>--cat-tooltip-arrow-size</code>.
+</p>
+<a href="../examples/playground/es.html#espaciado">Probar el espaciado</a>

@@ -1,0 +1,59 @@
+<h1>Indicadores de carga</h1>
+<p>
+  Indica que una tarea sigue en curso cuando se desconoce el tiempo restante. Si la aplicación
+  conoce el porcentaje, usa un elemento progress.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="">Base</option>
+        <option value="spinner-sm">Pequeño</option>
+        <option value="spinner-lg">Grande</option>
+      </select></label
+    ><label><input id="done" type="checkbox" /> Completado</label>
+  </div>
+  <div class="component-sample" data-example="spinner">
+    <div role="status" class="cat-flex cat-items-center cat-gap-sm">
+      <span class="spinner" aria-hidden="true"> </span>
+      <span>Cargando lecciones…</span>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;div role="status" class="cat-flex cat-items-center cat-gap-sm"&gt;
+&lt;span class="spinner" aria-hidden="true"&gt;
+&lt;/span&gt;
+&lt;span&gt;Cargando lecciones…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Solo el editor necesita JavaScript. El ejemplo copiado funciona con la hoja de estilos completa.
+  </p>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Compara los tres tamaños y simula la finalización. En tu aplicación, cambia el texto y retira el
+    indicador cuando la petición termine o falle.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    El texto dentro de role="status" comunica el estado. El anillo decorativo se oculta a las
+    tecnologías de asistencia. Con movimiento reducido se detiene la animación y se conserva el
+    mensaje.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.spinner</code> · <code>.spinner-sm</code> · <code>.spinner-lg</code> ·
+    <code>--cat-spinner-size</code> · <code>--cat-spinner-stroke</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

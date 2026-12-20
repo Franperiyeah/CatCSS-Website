@@ -1,0 +1,87 @@
+<h1>Buttons</h1>
+<p>
+  Use a button to do something on the current page, such as saving a draft. Use a link to take the
+  reader somewhere else. With the full CatCSS stylesheet, a native button needs just two classes.
+</p>
+<section id="demo">
+  <h2>Try the variants</h2>
+  <p>
+    Change the emphasis and the corner shape. The HTML below tracks your choices. The preview counts
+    activations locally and sends no data.
+  </p>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="btn-primary">Primary</option>
+        <option value="btn-secondary">Secondary</option>
+      </select></label
+    >
+    <label><input type="checkbox" id="round" /> Pill shape</label>
+    <label><input type="checkbox" id="disable" /> Disabled</label>
+  </div>
+  <div class="button-preview">
+    <button type="button" class="btn btn-primary">Save changes</button
+    ><span role="status" id="presses"></span>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;</code></pre>
+  <button class="btn btn-secondary" type="button" hidden id="copy">Copy HTML</button>
+  <span role="status" id="feedback"></span>
+  <p>
+    The styles work without JavaScript. Connect the action to your application. Only the editor and
+    counter use the demo script.
+  </p>
+</section>
+<section id="usage">
+  <h2>Choosing an action</h2>
+  <p>
+    In a profile form, emphasize Save changes and give Cancel less visual weight. A submit button
+    triggers form validation. Give other buttons an explicit type so they cannot submit the form by
+    accident.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>&lt;button type="submit" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+&lt;button type="button" class="btn btn-secondary"&gt;Cancel&lt;/button&gt;</code></pre>
+  <p>Cancel needs its own handler. If it simply returns to a list, use a link instead.</p>
+</section>
+<section id="style">
+  <h2>Local styles</h2>
+  <p>
+    Add this CSS after CatCSS. Only buttons inside .toolbar get square corners and less horizontal
+    padding. Other buttons keep the theme defaults.
+  </p>
+  <pre tabindex="0"><code>.toolbar .btn {
+  --cat-border-radius-sm: 0;
+  --cat-spacing-md: 0.75rem;
+}</code></pre>
+  <p>
+    When changing <code>--cat-color-primary</code>, check the text color
+    <code>--cat-color-on-primary</code> against both the default background and
+    <code>--cat-color-primary-hover</code>.
+  </p>
+</section>
+<section id="access">
+  <h2>Keyboard and accessibility</h2>
+  <p>
+    Use Tab to focus the preview and activate it with Space or Enter. Enable Disabled and repeat.
+    The browser skips the button. If a form cannot be submitted, explain why next to the control so
+    the reason is visible even without focus.
+  </p>
+</section>
+<section id="reference">
+  <h2>Class reference</h2>
+  <dl>
+    <dt><code>.btn</code></dt>
+    <dd>Base spacing, typography and corners.</dd>
+    <dt><code>.btn-primary</code></dt>
+    <dd>Main action with a theme-aware hover color.</dd>
+    <dt><code>.btn-secondary</code></dt>
+    <dd>Alternative action. Combine either variant with btn.</dd>
+    <dt><code>.cat-rounded-full</code></dt>
+    <dd>Optional utility for pill-shaped corners.</dd>
+  </dl>
+  <a href="../examples/playground/index.html#botones">Compare buttons in both themes</a>
+</section>

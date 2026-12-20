@@ -1,43 +1,12 @@
-# Astro Starter Kit: Minimal
+# CatCSS Website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Run `npm ci` and `npm run dev`. The English and Spanish homepages link to
+[English guides](/docs/index.html) and [Spanish guides](/docs/es.html) on the running site.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Editing the guides
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Edit matching topics in `docs-src/en/` and `docs-src/es/`. Navigation, guided lessons and the shared layout live in `docs-src/`.
+- Run `npm run docs:build` after changing a guide or Studio source while the dev server is running. Development startup and production builds generate the pages automatically.
+- Shared browser scripts and styles live in `public/docs/`. Examples and templates live in `public/examples/`. Studio sources live in `scripts/`.
+- Generated HTML, the search index, Studio bundle, optimized guide CSS and distribution assets are ignored. The build reads the installed CatCSS dependency. No sibling repository is required.
+- Run `npm run check` and `npm test` before committing. Tests build the site and start a temporary preview on port 4387. They use Edge on Windows and Playwright Chromium elsewhere.

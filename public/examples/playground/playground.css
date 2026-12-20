@@ -1,0 +1,248 @@
+#bar,
+#shell {
+  --ink: #15191f;
+  --sub: #586372;
+  --line: #dee3e9;
+  --soft: #f6f8fa;
+  --accent: #006354;
+  --tint: #def8f1;
+  --panel: #fff;
+}
+#bar,
+#shell {
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+}
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 4vw;
+  border-bottom: 1px solid var(--line);
+}
+#bar .guide img {
+  display: block;
+}
+#bar span,
+#bar label,
+#intro,
+#main > footer {
+  color: var(--sub);
+}
+#bar label {
+  margin-left: auto;
+  font-size: 14px;
+}
+#shell {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  max-width: 1280px;
+  margin: auto;
+  min-height: calc(100vh - 70px);
+}
+#shell > aside {
+  padding: 30px 20px;
+  border-right: 1px solid var(--line);
+}
+#shell > aside > label {
+  font-size: 13px;
+  font-weight: 600;
+}
+#filter,
+#theme,
+.tools button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 7px 10px;
+}
+#filter {
+  width: 100%;
+  margin-top: 5px;
+}
+#menu h2,
+#crumb,
+.tools,
+#main > footer {
+  font:
+    600 12px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+}
+#menu h2,
+#crumb {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--sub);
+  margin: 24px 0 7px;
+}
+#menu a {
+  display: block;
+  color: var(--sub);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+#menu a:hover,
+.tools button:hover {
+  background: var(--soft);
+}
+#menu [aria-current='page'] {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+#main {
+  padding: 24px clamp(18px, 5vw, 80px);
+  min-width: 0;
+}
+#crumb {
+  color: var(--accent);
+}
+#title {
+  letter-spacing: -0.045em;
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 8px 0;
+}
+#intro {
+  margin: 0 0 30px;
+  font-size: 16px;
+  max-width: 62ch;
+}
+.sheet {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 32px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  color: var(--sub);
+}
+.tools button {
+  cursor: pointer;
+}
+.sample {
+  padding: clamp(18px, 4vw, 52px);
+  border-block: 1px solid var(--line);
+  background: var(--cat-color-background);
+  color: var(--cat-color-text);
+  font: var(--cat-font-size-base)/var(--cat-line-height-body) var(--cat-font-family);
+  overflow-wrap: anywhere;
+}
+.sheet pre {
+  overflow: auto;
+  background: var(--soft);
+  margin: 0;
+  padding: 20px;
+  font:
+    14px/1.7 Consolas,
+    monospace;
+  border-radius: 0 0 10px 10px;
+  color: var(--accent);
+}
+#main > footer {
+  font-weight: 400;
+  padding: 12px 0;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  font: 13px monospace;
+}
+.swatches i {
+  display: grid;
+  place-items: center;
+  font: 700 1.25rem system-ui;
+  height: 62px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+@media (max-width: 720px) {
+  #bar span {
+    display: none;
+  }
+  #shell {
+    display: block;
+  }
+  #shell > aside {
+    padding: 12px 18px;
+    border: 0;
+  }
+  #menu {
+    display: flex;
+    overflow: auto;
+    white-space: nowrap;
+    gap: 4px;
+    padding: 8px 3px;
+  }
+  #menu h2 {
+    display: none;
+  }
+  #main {
+    padding-top: 0;
+  }
+  #crumb {
+    margin-top: 8px;
+  }
+}
+#bar[data-dark],
+#shell[data-dark] {
+  --ink: #eef3fa;
+  --sub: #adc0d3;
+  --line: #2b384b;
+  --soft: #141f32;
+  --accent: #56e6cb;
+  --tint: #103930;
+  --panel: #0b1120;
+}
+#menu [hidden] {
+  display: none;
+}
+#main:focus {
+  outline: none;
+}
+#bar a {
+  color: var(--accent);
+}
+#bar .guide {
+  text-decoration: none;
+  color: var(--ink);
+}
+#language {
+  margin-left: auto;
+}
+#bar label {
+  margin-left: 0;
+}
+#bar {
+  flex-wrap: wrap;
+}
+
+.lesson {
+  padding: 20px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.lesson h2 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+.lesson p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink);
+}
+.lesson p + h2 {
+  margin-top: 1rem;
+}

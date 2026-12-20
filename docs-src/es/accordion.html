@@ -1,0 +1,58 @@
+<h1>Acordeón</h1>
+<p>
+  Ofrece respuestas opcionales sin obligar a recorrer todos los detalles. Deja visibles las
+  instrucciones imprescindibles.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div class="component-sample" data-example="accordion">
+    <div class="accordion">
+      <div class="accordion-item">
+        <button type="button" class="accordion-header">¿Qué incluye Core?</button>
+        <div class="accordion-content">Estilos base, temas y variables.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-header">¿Cuándo uso utilidades?</button>
+        <div class="accordion-content">Úsalas para ajustar el espaciado y la alineación.</div>
+      </div>
+    </div>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;div class="accordion"&gt;
+&lt;div class="accordion-item"&gt;
+&lt;button type="button" class="accordion-header"&gt;¿Qué incluye Core?&lt;/button&gt;
+&lt;div class="accordion-content"&gt;Estilos base, temas y variables.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="accordion-item"&gt;
+&lt;button type="button" class="accordion-header"&gt;¿Cuándo uso utilidades?&lt;/button&gt;
+&lt;div class="accordion-content"&gt;Úsalas para ajustar el espaciado y la alineación.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Carga el script del framework una vez para activar esta interacción.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Abre una respuesta y después otra. Solo se cierran las respuestas del mismo acordeón. Coloca
+    cada panel justo después de su botón.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Usa botones nativos. Tab recorre las preguntas. Espacio e Intro alternan la respuesta. CatCSS
+    vincula el botón con el panel y actualiza aria-expanded.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.accordion</code> · <code>.accordion-item</code> · <code>.accordion-header</code> ·
+    <code>.accordion-content</code> · <code>.active</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

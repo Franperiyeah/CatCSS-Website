@@ -1,0 +1,68 @@
+<h1>Estados interactivos</h1>
+<p>
+  Define el aspecto habitual con una clase base. Añade un prefijo para cambiar una propiedad
+  mientras el control tenga el foco, se pulse, esté deshabilitado o tenga el puntero encima.
+</p>
+<section id="demo">
+  <h2>Prueba el botón</h2>
+  <p>
+    Pasa el puntero por el botón y mantenlo pulsado. Prueba también con Tab y Espacio. La sombra
+    crece al pasar el puntero, las esquinas se redondean al recibir el foco con teclado y la sombra
+    desaparece durante la pulsación.
+  </p>
+  <label><input id="toggle-disabled" type="checkbox" /> Deshabilitar el botón</label>
+  <p class="cat-p-md">
+    <button
+      id="state-preview"
+      type="button"
+      class="btn cat-border cat-shadow-xs hover:cat-shadow-lg focus-visible:cat-rounded-full active:cat-shadow-none disabled:cat-cursor-not-allowed disabled:cat-shadow-none"
+    >
+      Mantén pulsado
+    </button>
+  </p>
+  <pre
+    tabindex="0"
+  ><code id="state-markup">&lt;button class="hover:cat-shadow-lg"&gt;…&lt;/button&gt;</code></pre>
+</section>
+<section id="lookup-state">
+  <h2>Construye una clase</h2>
+  <p>
+    Combina un estado y una utilidad para copiar la clase a tu HTML. Esta consulta mantiene intacto
+    el botón anterior.
+  </p>
+  <p>
+    <label for="variant-state">Estado</label>
+    <select id="variant-state">
+      <!-- state-options -->
+    </select>
+  </p>
+  <p>
+    <label for="variant-utility">Utilidad</label>
+    <select id="variant-utility">
+      <!-- utility-options -->
+    </select>
+  </p>
+  <pre tabindex="0"><code aria-live="polite" id="state-result">hover:cat-shadow-lg</code></pre>
+</section>
+<section id="keyboard">
+  <h2>Teclado y pantalla táctil</h2>
+  <p>
+    Usa <code>focus:</code> para cualquier foco y <code>focus-visible:</code> cuando el navegador
+    determine que hace falta una señal de foco. Conserva el contorno visible.
+  </p>
+  <p>
+    Solo los dispositivos cuyo método de entrada principal admite pasar el puntero aplican
+    <code>hover:</code>. Mantén las acciones esenciales disponibles en pantallas táctiles.
+  </p>
+  <p>
+    <code>active:</code> solo dura mientras se pulsa. Para deshabilitar un control de formulario usa
+    el atributo HTML <code>disabled</code>. <code>disabled:</code> solo da estilo a controles
+    deshabilitados de forma nativa. Ni el cursor ni aria-disabled por sí solos bloquean los clics.
+  </p>
+  <p>
+    Para una misma propiedad prevalece el último estado aplicable (<code
+      >hover → focus → focus-visible → active → disabled</code
+    >). Usa un prefijo por clase. Estas variantes se incluyen en las compilaciones completa y de
+    utilidades.
+  </p>
+</section>

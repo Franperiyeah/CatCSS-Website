@@ -1,0 +1,54 @@
+<h1>Pestañas</h1>
+<p>
+  Usa pestañas para alternar vistas del mismo tema. Si describes pasos consecutivos, mantenlos
+  juntos para que se vea el proceso completo.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div class="component-sample" data-example="tabs">
+    <div class="tabs" aria-label="Lenguajes">
+      <button type="button" class="tab active">HTML</button>
+      <button type="button" class="tab">CSS</button>
+      <button type="button" class="tab">JS</button>
+    </div>
+    <div class="tab-content active">Estructura</div>
+    <div class="tab-content">Estilos</div>
+    <div class="tab-content">Interacción</div>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;div class="tabs" aria-label="Lenguajes"&gt;
+&lt;button type="button" class="tab active"&gt;HTML&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;CSS&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;JS&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="tab-content active"&gt;Estructura&lt;/div&gt;
+&lt;div class="tab-content"&gt;Estilos&lt;/div&gt;
+&lt;div class="tab-content"&gt;Interacción&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Carga el script del framework una vez para activar esta interacción.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Coloca un panel por botón justo después del contenedor de pestañas y en el mismo orden. Cada
+    grupo es independiente. Usa active para elegir la vista inicial.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Entra con Tab y usa las flechas izquierda y derecha para cambiar de vista. Inicio y Fin llevan a
+    los extremos. Tab avanza al panel seleccionado.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.tabs</code> · <code>.tab</code> · <code>.tab-content</code> ·
+    <code>.active</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

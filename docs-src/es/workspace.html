@@ -1,0 +1,84 @@
+<h1>Paneles de proyecto</h1>
+<p>
+  Combina cuatro patrones de las plantillas Nido. Empieza con la hoja completa de CatCSS. El panel
+  del proyecto funciona solo con HTML y CSS.
+</p>
+<section id="panel">
+  <h2>Panel, progreso y avatares</h2>
+  <article class="cat-panel cat-p-lg">
+    <div class="cat-cluster cat-justify-between">
+      <strong>Costa Brava</strong>
+      <span>75%</span>
+    </div>
+    <progress
+      class="cat-progress cat-my-md"
+      aria-label="Avance del proyecto"
+      value="75"
+      max="100"
+    ></progress>
+    <div class="cat-avatar-group" role="img" aria-label="Equipo: Alex Mora, Lucía Cruz">
+      <span class="cat-avatar">AM</span>
+      <span class="cat-avatar">LC</span>
+    </div>
+  </article>
+  <pre tabindex="0"><code id="snippet">&lt;article class="cat-panel cat-p-lg"&gt;
+  &lt;div class="cat-cluster cat-justify-between"&gt;
+    &lt;strong&gt;Costa Brava&lt;/strong&gt;
+    &lt;span&gt;75%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class="cat-progress cat-my-md"
+    aria-label="Avance del proyecto" value="75" max="100"&gt;&lt;/progress&gt;
+  &lt;div class="cat-avatar-group" role="img"
+    aria-label="Equipo: Alex Mora, Lucía Cruz"&gt;
+    &lt;span class="cat-avatar"&gt;AM&lt;/span&gt;
+    &lt;span class="cat-avatar"&gt;LC&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+  <p>
+    Usa cat-panel para el fondo y el borde. Añade el relleno por separado. Indica value y max en el
+    elemento progress nativo. Muestra el porcentaje para que la información no dependa del color.
+  </p>
+  <p>
+    Da al grupo un nombre accesible con los nombres completos. Si cada avatar abre un perfil, usa
+    enlaces individuales y elimina el rol de imagen del grupo.
+  </p>
+</section>
+<section id="segments">
+  <h2>Botones segmentados</h2>
+  <p>
+    Elige la frecuencia de pago. El CSS refleja aria-pressed. Coloca el script después del HTML para
+    cambiar la selección y el precio.
+  </p>
+  <div class="cat-segments" id="period" role="group" aria-label="Periodo de facturación">
+    <button type="button" aria-pressed="true" data-price="15 € al mes">Mensual</button>
+    <button type="button" aria-pressed="false" data-price="144 € al año">Anual</button>
+  </div>
+  <p id="price" aria-live="polite">15 € al mes</p>
+  <pre tabindex="0"><code>&lt;div class="cat-segments" id="period" role="group"
+  aria-label="Periodo de facturación"&gt;
+  &lt;button type="button" aria-pressed="true" data-price="15 € al mes"&gt;Mensual&lt;/button&gt;
+  &lt;button type="button" aria-pressed="false" data-price="144 € al año"&gt;Anual&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id="price" aria-live="polite"&gt;15 € al mes&lt;/p&gt;
+&lt;script&gt;
+const group = document.querySelector('#period');
+group.addEventListener('click', (event) =&gt; {
+  const choice = event.target.closest('button');
+  if (!choice) return;
+  for (const button of group.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === choice));
+  }
+  document.querySelector('#price').textContent = choice.dataset.price;
+});
+&lt;/script&gt;</code></pre>
+</section>
+<section id="custom">
+  <h2>Personalización local</h2>
+  <pre tabindex="0"><code>.cat-panel {
+  --cat-panel-radius: 1.25rem;
+  --cat-avatar-size: 2.5rem;
+  --cat-progress-height: 0.5rem;
+  --cat-progress-fill: var(--cat-color-primary);
+}</code></pre>
+  <a href="../examples/templates/dashboard-es.html">Abrir el panel de Nido →</a>
+</section>

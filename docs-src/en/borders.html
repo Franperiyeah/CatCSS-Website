@@ -1,0 +1,26 @@
+<h1 id="borders">Borders and radii</h1>
+<p>
+  Compare the five corner radii. Use <code>cat-border</code> to add a border and
+  <code>cat-border-0</code> to remove it.
+</p>
+<div class="cat-flex cat-flex-wrap cat-gap-md">
+  <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
+  <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
+  <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
+  <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
+  <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
+</div>
+<p>
+  To give buttons square corners and cards a thicker border, apply
+  <code>.compact-panel</code> to their container.
+</p>
+<pre><code>.compact-panel {
+  --cat-border-radius-sm: 0;
+  --cat-border-width: 2px;
+}</code></pre>
+<p>
+  The sm, md and lg radii are 4, 8 and 12 px. Forms use
+  <code>--cat-border-radius-form</code> (5px). Tabs use <code>--cat-border-width-strong</code> (2px)
+  and spinners use <code>--cat-spinner-stroke</code> (4px).
+</p>
+<a href="../examples/playground/index.html#bordes">Try borders</a>

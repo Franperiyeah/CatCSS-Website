@@ -1,0 +1,69 @@
+<h1>Navigation bar</h1>
+<p>
+  Offer a few frequent destinations in a named navigation region. Use the same labels on every page.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="component-sample" data-example="navbar">
+    <nav class="navbar" aria-label="Course">
+      <strong class="navbar-logo">CatCSS</strong>
+      <button
+        class="navbar-toggle"
+        type="button"
+        data-cat-menu
+        aria-controls="course-menu"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+      <ul id="course-menu" class="navbar-menu">
+        <li>
+          <a class="navbar-item" href="#usage">How it works</a>
+        </li>
+        <li>
+          <a class="navbar-item" href="#access">Accessibility</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;nav class="navbar" aria-label="Course"&gt;
+&lt;strong class="navbar-logo"&gt;CatCSS&lt;/strong&gt;
+&lt;button class="navbar-toggle" type="button" data-cat-menu aria-controls="course-menu" aria-expanded="false"&gt;Menu&lt;/button&gt;
+&lt;ul id="course-menu" class="navbar-menu"&gt;
+&lt;li&gt;
+&lt;a class="navbar-item" href="#usage"&gt;How it works&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a class="navbar-item" href="#access"&gt;Accessibility&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Load the framework script once for this interaction.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Below or at 768px, use Menu to show links. Press Escape to close the menu and return focus to
+    the button. The example links lead to sections on this page.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Give each menu a unique id and use it in aria-controls. The script keeps aria-expanded in sync.
+    Keep the navigation links reachable if your site runs without JavaScript.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.navbar</code> · <code>.navbar-logo</code> · <code>.navbar-toggle</code> ·
+    <code>.navbar-menu</code> · <code>.navbar-item</code> · <code>data-cat-menu</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

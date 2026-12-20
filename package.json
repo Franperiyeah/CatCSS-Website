@@ -14,7 +14,11 @@
     "format:check": "prettier --check .",
     "typecheck": "astro check",
     "check": "npm run format:check && npm run typecheck",
-    "test": "playwright test"
+    "test": "playwright test",
+    "docs:build": "node scripts/docs-build.mjs",
+    "predev": "npm run docs:build",
+    "prebuild": "npm run docs:build",
+    "pretest": "npm run build"
   },
   "dependencies": {
     "astro": "^7.5.2",
@@ -29,6 +33,8 @@
     "@playwright/test": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.35"
   }
 }

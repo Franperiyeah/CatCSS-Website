@@ -1,0 +1,111 @@
+<h1>Tarjetas</h1>
+<p>
+  Una tarjeta reúne los datos de un elemento, como un curso dentro de un catálogo. Si el lector
+  necesita comparar un dato entre muchos elementos, una tabla suele facilitar la lectura.
+</p>
+<section id="demo">
+  <h2>Prueba las variantes</h2>
+  <p>
+    Elige un color y ajusta el espaciado y la alineación. El HTML refleja cada cambio. Para usar la
+    tarjeta solo necesitas la hoja completa de CatCSS.
+  </p>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="">Base</option>
+        <option value="primary">Principal</option>
+        <option value="secondary">Secundaria</option>
+        <option value="success">Éxito</option>
+        <option value="danger">Peligro</option>
+        <option value="warning">Aviso</option>
+        <option value="info">Información</option>
+      </select></label
+    >
+    <label><input type="checkbox" id="compact" /> Compacta</label>
+    <label><input type="checkbox" id="centered" /> Centrar texto</label>
+  </div>
+  <div class="card-preview">
+    <article class="card">
+      <h3 class="card-header">Introducción a CSS</h3>
+      <div class="card-body">Crea tu primer diseño adaptable.</div>
+      <footer class="card-footer">Lección 1 de 5</footer>
+    </article>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;article class="card"&gt;
+  &lt;h3 class="card-header"&gt;Introducción a CSS&lt;/h3&gt;
+  &lt;div class="card-body"&gt;Crea tu primer diseño adaptable.&lt;/div&gt;
+  &lt;footer class="card-footer"&gt;Lección 1 de 5&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Prueba a centrar el texto. El pie conserva su alineación a la derecha. El modo compacto reduce
+    el relleno, mientras que el título y el cuerpo mantienen sus tamaños de letra.
+  </p>
+</section>
+<section id="structure">
+  <h2>Partes de una tarjeta</h2>
+  <p>
+    Empieza con un artículo si el contenido tiene sentido por sí solo. Elige un encabezado acorde
+    con la jerarquía de la página. El pie es opcional. Para ofrecer la inscripción al curso, coloca
+    un enlace al formulario dentro de <code>.card-actions</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;div class="card-actions"&gt;
+  &lt;a class="btn btn-primary" href="/courses/css"&gt;Ver curso&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+  <p>
+    Sustituye la ruta por la de tu web. Para redondear más las esquinas, ajusta el radio solo en
+    esta tarjeta.
+  </p>
+  <pre tabindex="0"><code>.course.card {
+  --cat-border-radius-md: 1rem;
+}</code></pre>
+  <p>Añade <code>class="card course"</code> al artículo.</p>
+</section>
+<section id="rows">
+  <h2>Tarjetas en fila</h2>
+  <p>
+    La fila calcula el ancho para tres tarjetas y descuenta la separación. Los elementos pueden
+    saltar de línea si su contenido necesita más espacio. Las tarjetas de la última fila se expanden
+    para ocupar el ancho disponible.
+  </p>
+  <div class="card-row cat-gap-sm">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+  </div>
+  <pre tabindex="0"><code>&lt;div class="card-row cat-gap-sm"&gt;
+  &lt;div class="card"&gt;HTML&lt;/div&gt;
+  &lt;div class="card"&gt;CSS&lt;/div&gt;
+  &lt;div class="card"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    El efecto al pasar el puntero no convierte el artículo en un control. Usa un enlace para navegar
+    y un botón para ejecutar una acción. Comprueba el foco con Tab. Si el color indica un estado,
+    escríbelo también, por ejemplo «Inscripción cerrada».
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia de clases</h2>
+  <dl>
+    <dt><code>.card</code></dt>
+    <dd>Fondo, borde, sombra y relleno de base.</dd>
+    <dt><code>.card-header</code> · <code>.card-body</code> · <code>.card-footer</code></dt>
+    <dd>Título, descripción y datos complementarios.</dd>
+    <dt>
+      <code>.card-primary</code> · <code>.card-secondary</code> · <code>.card-success</code> ·
+      <code>.card-danger</code> · <code>.card-warning</code> ·
+      <code>.card-info</code>
+    </dt>
+    <dd>Elige una variante de color por tarjeta.</dd>
+    <dt><code>.card-compact</code> · <code>.card-centered</code></dt>
+    <dd>Reduce el relleno o centra el contenido.</dd>
+    <dt><code>.card-row</code> · <code>.card-actions</code></dt>
+    <dd>Agrupa tarjetas en una fila o acciones dentro de una tarjeta.</dd>
+  </dl>
+  <a href="../examples/playground/es.html#tarjetas">Compara los temas en el playground</a>
+</section>

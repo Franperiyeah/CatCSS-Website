@@ -1,0 +1,88 @@
+<h1>Botones</h1>
+<p>
+  Usa un botón para realizar una acción en la página, como guardar un borrador. Para ir a otro
+  destino, usa un enlace. Con la hoja completa de CatCSS, basta con añadir dos clases a un botón
+  nativo.
+</p>
+<section id="demo">
+  <h2>Prueba las variantes</h2>
+  <p>
+    Cambia el énfasis y la forma de las esquinas. El HTML se actualiza con tu selección. La vista
+    previa cuenta las pulsaciones en esta página sin enviar datos.
+  </p>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="btn-primary">Principal</option>
+        <option value="btn-secondary">Secundaria</option>
+      </select></label
+    >
+    <label><input type="checkbox" id="round" /> Forma de cápsula</label>
+    <label><input type="checkbox" id="disable" /> Desactivado</label>
+  </div>
+  <div class="button-preview">
+    <button type="button" class="btn btn-primary">Guardar cambios</button
+    ><span role="status" id="presses"></span>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button type="button" class="btn btn-primary"&gt;Guardar cambios&lt;/button&gt;</code></pre>
+  <button class="btn btn-secondary" type="button" hidden id="copy">Copiar HTML</button>
+  <span role="status" id="feedback"></span>
+  <p>
+    Los estilos funcionan sin JavaScript. Conecta la acción con tu aplicación. El script de la
+    demostración controla el editor, la copia y el contador.
+  </p>
+</section>
+<section id="usage">
+  <h2>Elegir una acción</h2>
+  <p>
+    En un formulario de perfil, destaca Guardar cambios y da menos peso visual a Cancelar. El botón
+    de envío activa la validación del formulario. Especifica el tipo de los demás botones para
+    evitar envíos accidentales.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>&lt;button type="submit" class="btn btn-primary"&gt;Guardar cambios&lt;/button&gt;
+&lt;button type="button" class="btn btn-secondary"&gt;Cancelar&lt;/button&gt;</code></pre>
+  <p>Cancelar necesita su propia lógica. Si solo vuelve al listado, utiliza un enlace.</p>
+</section>
+<section id="style">
+  <h2>Estilos locales</h2>
+  <p>
+    Añade este CSS después de CatCSS. Solo los botones dentro de .toolbar tendrán esquinas rectas y
+    menos relleno horizontal. Los demás conservarán el aspecto del tema.
+  </p>
+  <pre tabindex="0"><code>.toolbar .btn {
+  --cat-border-radius-sm: 0;
+  --cat-spacing-md: 0.75rem;
+}</code></pre>
+  <p>
+    Al cambiar <code>--cat-color-primary</code>, comprueba el texto con
+    <code>--cat-color-on-primary</code> sobre el fondo normal y sobre
+    <code>--cat-color-primary-hover</code>.
+  </p>
+</section>
+<section id="access">
+  <h2>Teclado y accesibilidad</h2>
+  <p>
+    Llega al botón con Tab y actívalo con Espacio o Intro. Marca Desactivado y repite la prueba. El
+    navegador se saltará el botón. Si no se puede enviar un formulario, explica el motivo junto al
+    control para que se entienda incluso sin enfocarlo.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia de clases</h2>
+  <dl>
+    <dt><code>.btn</code></dt>
+    <dd>Espaciado, tipografía y esquinas de base.</dd>
+    <dt><code>.btn-primary</code></dt>
+    <dd>Acción principal con un color al pasar el puntero que se adapta al tema.</dd>
+    <dt><code>.btn-secondary</code></dt>
+    <dd>Acción alternativa. Combina cualquiera de las variantes con btn.</dd>
+    <dt><code>.cat-rounded-full</code></dt>
+    <dd>Utilidad opcional para dar forma de cápsula.</dd>
+  </dl>
+  <a href="../examples/playground/es.html#botones">Compara los botones en ambos temas</a>
+</section>

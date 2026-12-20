@@ -1,0 +1,62 @@
+<h1>When to choose CatCSS</h1>
+<section id="why">
+  <p>
+    Imagine adding a product listing to a shop. With a component-first framework you would start
+    with a card and its variants. With a utility-first framework you would choose each detail of the
+    listing. CatCSS lets you combine both approaches on the same element.
+  </p>
+  <p>
+    In <code>class="card cat-p-lg"</code>, <code>card</code> provides the background, border and
+    shadow. <code>cat-p-lg</code> adds more padding. To change that spacing across your catalog
+    later, override <code>--cat-spacing-lg</code> on the catalog container.
+  </p>
+  <h2>Choose a starting point</h2>
+  <dl>
+    <dt>Building a page from scratch</dt>
+    <dd>
+      Use the full stylesheet for base styles, themes, grid, components and utilities. The card
+      below only needs CSS.
+    </dd>
+    <dt>Adding to a site with existing styles</dt>
+    <dd>
+      Try utilities alone. Align buttons or adjust margins without applying a global reset. The
+      <code>card</code> class needs the full stylesheet.
+    </dd>
+    <dt>Designing your own components</dt>
+    <dd>
+      Start with Core for shared colors, typography and themes. Add your own rules to define how
+      each component looks.
+    </dd>
+  </dl>
+  <p><a href="examples.html#api">Check which components need JavaScript</a></p>
+</section>
+<section id="strengths">
+  <h2>What you can reuse</h2>
+  <dl>
+    <dt>Keep your backend</dt>
+    <dd>
+      A Django, Blade or PHP template can render the same HTML as a static page. Start with the
+      compiled CSS. Add CatCSS JavaScript for behaviors like tabs and dialogs.
+    </dd>
+    <dt>Change the design in one place</dt>
+    <dd>
+      Override a variable on a section to change the whole section. Use a class on one button for an
+      exception. <a href="themes.html">Try themes →</a>
+    </dd>
+    <dt>Check accessibility as you build</dt>
+    <dd>
+      Use foreground and background pairs, test keyboard focus, and verify your own content and
+      colors. <a href="keyboard.html">Keyboard guide →</a>
+    </dd>
+  </dl>
+  <h2>When to start smaller</h2>
+  <p>
+    For a page with only a title and a link, a few CSS rules may be enough. If you already have a
+    design system, try Utilities on one view first. CatCSS does not handle authentication, data
+    fetching or server validation.
+  </p>
+  <a href="optimize.html">Measure the CSS you ship →</a>
+</section>
+<a class="cta btn btn-primary cat-inline-block cat-text-semibold cat-rounded-md" href="start.html"
+  >Get started →</a
+>

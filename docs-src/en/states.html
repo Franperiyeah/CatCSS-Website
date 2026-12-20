@@ -1,0 +1,66 @@
+<h1>Interactive states</h1>
+<p>
+  Keep the normal appearance in a base class. Add a prefix to change one property only while the
+  control is hovered, focused, pressed or disabled.
+</p>
+<section id="demo">
+  <h2>Try the button</h2>
+  <p>
+    Move the pointer over the button, then hold it down. Try Tab and Space too. The shadow grows on
+    hover, the corners round with keyboard focus and the shadow disappears while pressed.
+  </p>
+  <label><input id="toggle-disabled" type="checkbox" /> Disable the button</label>
+  <p class="cat-p-md">
+    <button
+      id="state-preview"
+      type="button"
+      class="btn cat-border cat-shadow-xs hover:cat-shadow-lg focus-visible:cat-rounded-full active:cat-shadow-none disabled:cat-cursor-not-allowed disabled:cat-shadow-none"
+    >
+      Hold to test
+    </button>
+  </p>
+  <pre
+    tabindex="0"
+  ><code id="state-markup">&lt;button class="hover:cat-shadow-lg"&gt;…&lt;/button&gt;</code></pre>
+</section>
+<section id="lookup-state">
+  <h2>Build a class name</h2>
+  <p>
+    Combine a state and a utility to copy into your own markup. This lookup leaves the button above
+    unchanged.
+  </p>
+  <p>
+    <label for="variant-state">State</label>
+    <select id="variant-state">
+      <!-- state-options -->
+    </select>
+  </p>
+  <p>
+    <label for="variant-utility">Utility</label>
+    <select id="variant-utility">
+      <!-- utility-options -->
+    </select>
+  </p>
+  <pre tabindex="0"><code aria-live="polite" id="state-result">hover:cat-shadow-lg</code></pre>
+</section>
+<section id="keyboard">
+  <h2>Keyboard and touch</h2>
+  <p>
+    Use <code>focus:</code> for any focus and <code>focus-visible:</code> when the browser indicates
+    a focus cue is needed. Keep the outline visible.
+  </p>
+  <p>
+    Only devices whose primary input supports hovering apply <code>hover:</code>. Keep essential
+    actions available on touch screens.
+  </p>
+  <p>
+    <code>active:</code> lasts only during a press. For a disabled form control use the HTML
+    attribute <code>disabled</code>. <code>disabled:</code> only styles native disabled controls.
+    Neither a cursor nor aria-disabled alone blocks clicks.
+  </p>
+  <p>
+    For the same property the last matching state wins (<code
+      >hover → focus → focus-visible → active → disabled</code
+    >). Use one prefix per class. These variants ship in the full and utilities builds.
+  </p>
+</section>

@@ -1,0 +1,37 @@
+<h1>Page structure</h1>
+<p>
+  This guide uses CatCSS for its header, navigation, keyboard shortcut and content layout. The guide
+  stylesheet sets the column widths, brand typography and editorial spacing.
+</p>
+<section id="demo">
+  <h2>A header that wraps</h2>
+  <p>
+    Resize the window. The container stays centered and the cluster moves items to a new line when
+    they no longer fit.
+  </p>
+  <nav
+    class="cat-container cat-cluster cat-bg-surface cat-text-default cat-p-md cat-rounded-md"
+    aria-label="Example links"
+  >
+    <strong>CatCSS</strong><a href="start.html">Get started</a
+    ><a href="optimize.html">Optimize CSS</a>
+  </nav>
+  <pre tabindex="0"><code>&lt;nav class="cat-container cat-cluster"&gt;
+  &lt;strong&gt;CatCSS&lt;/strong&gt;
+  &lt;a href="#content"&gt;Read guide&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+  <p>
+    Adjust the maximum width with <code>--cat-container-max</code> (72rem) and the gap with
+    <code>--cat-cluster-gap</code>. <code>cat-grid</code> enables CSS Grid. Define your columns
+    separately.
+  </p>
+</section>
+<section id="skip">
+  <h2>Skip navigation</h2>
+  <p>
+    Press Tab after opening this page. The first link appears on focus and moves you to the main
+    content when you press Enter. Put it before the header and match the target ID.
+  </p>
+  <pre tabindex="0"><code>&lt;a class="cat-skip-link" href="#content"&gt;Skip to content&lt;/a&gt;
+&lt;main id="content" tabindex="-1"&gt;…&lt;/main&gt;</code></pre>
+</section>

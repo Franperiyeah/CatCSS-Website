@@ -1,0 +1,39 @@
+<h1>Estructura de página</h1>
+<p>
+  Esta guía utiliza CatCSS para la cabecera, la navegación, el salto al contenido con teclado y la
+  distribución de la página. La hoja de la guía define el ancho de las columnas, la tipografía de
+  marca y el espaciado editorial.
+</p>
+<section id="demo">
+  <h2>Una cabecera que se adapta</h2>
+  <p>
+    Cambia el ancho de la ventana. El contenedor permanece centrado y el grupo pasa los elementos a
+    otra línea cuando falta espacio.
+  </p>
+  <nav
+    class="cat-container cat-cluster cat-bg-surface cat-text-default cat-p-md cat-rounded-md"
+    aria-label="Enlaces de ejemplo"
+  >
+    <strong>CatCSS</strong><a href="start-es.html">Primeros pasos</a
+    ><a href="optimize-es.html">Optimizar CSS</a>
+  </nav>
+  <pre tabindex="0"><code>&lt;nav class="cat-container cat-cluster"&gt;
+  &lt;strong&gt;CatCSS&lt;/strong&gt;
+  &lt;a href="#content"&gt;Leer guía&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+  <p>
+    Ajusta el ancho máximo con <code>--cat-container-max</code> (72rem) y la separación con
+    <code>--cat-cluster-gap</code>. <code>cat-grid</code> activa CSS Grid. Define las columnas por
+    separado.
+  </p>
+</section>
+<section id="skip">
+  <h2>Saltar la navegación</h2>
+  <p>
+    Pulsa Tab al abrir esta página. El primer enlace aparece al recibir el foco y te lleva al
+    contenido al pulsar Intro. Colócalo antes de la cabecera y comprueba que coincida el
+    identificador de destino.
+  </p>
+  <pre tabindex="0"><code>&lt;a class="cat-skip-link" href="#content"&gt;Ir al contenido&lt;/a&gt;
+&lt;main id="content" tabindex="-1"&gt;…&lt;/main&gt;</code></pre>
+</section>

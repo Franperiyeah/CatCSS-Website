@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Nido</title>
+    <link rel="stylesheet" href="../../dist/catcss.min.css" />
+    <link rel="stylesheet" href="nido.css" />
+    <script defer src="nido.js"></script>
+  </head>
+  <body data-page="settings">
+    <a class="cat-skip-link" href="#content">Skip to content</a>
+    <div class="workspace">
+      <header class="rail">
+        <a class="logo" href="landing.html"
+          ><svg width="37" height="37" viewBox="0 0 40 40" fill="#ed5a33" aria-hidden="true">
+            <path d="M1 7Q16 6 22 22Q22 4 39 3L35 17Q30 34 14 35L1 7" />
+            <path d="M0 19L16 35Q3 35 0 19" /></svg
+          >Nido</a
+        >
+        <div class="team">
+          <span class="cat-avatar" data-id="S">S</span>
+          <div><strong>Studio Alto</strong><small>Team · 3 members</small></div>
+        </div>
+        <nav>
+          <small>Creative workspace</small
+          ><a class="" href="dashboard.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+            >Workspace</a
+          ><a class="" href="dashboard.html#projects"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6V4h7l3 3h8v13H3zm0 4h18" /></svg
+            >Projects</a
+          ><a class="" href="dashboard.html#tasks"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 5H4v16h16V5h-5M9 3h6v5H9zm-1 11 3 3 5-6" /></svg
+            >Tasks</a
+          ><a class="" href="settings.html" aria-current="page"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h3m5 0h8M4 17h8m5 0h3M7 5h5v4H7zm5 10h5v4h-5z" /></svg
+            >Settings</a
+          ><a class="" href="pricing.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 5h18v14H3zM3 10h18M6 15h4" /></svg
+            >Plans</a
+          >
+        </nav>
+        <div class="rail-end">
+          <a class="" href="landing.html"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 12H4m6-6-6 6 6 6" /></svg
+            >Back to site</a
+          >
+        </div>
+      </header>
+      <div class="desk">
+        <div class="deskbar cat-cluster cat-justify-between">
+          <span>Studio Alto <span class="slash"> / </span> <b>Settings</b></span>
+          <div class="cat-cluster cat-gap-md">
+            <a class="lang" href="settings-es.html" lang="es">ES</a
+            ><a class="profile" href="settings.html"
+              ><span class="cat-avatar" data-id="AM">AM</span><span data-name>Alex Mora</span></a
+            >
+          </div>
+        </div>
+        <main id="content">
+          <h1>Your settings</h1>
+          <p>Customize this demo on your device.</p>
+          <div class="prefs">
+            <form class="cat-panel cat-overflow-hidden" id="settings">
+              <h2>Profile</h2>
+              <div class="person">
+                <span class="cat-avatar" data-id="AM">AM</span>
+                <div><strong data-name>Alex Mora</strong><small>alex@example.com</small></div>
+              </div>
+              <label for="alias">Display name</label
+              ><input
+                id="alias"
+                type="text"
+                maxlength="36"
+                value="Alex Mora"
+                required
+                pattern=".*\S.*"
+              />
+              <h2>Preferences</h2>
+              <label for="theme">Appearance</label
+              ><select id="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option></select
+              ><label class="switch"><input type="checkbox" id="compact" />Compact task rows</label>
+              <div class="cat-cluster">
+                <button class="btn btn-primary n-button">Save changes</button
+                ><span role="status" id="saved"></span>
+              </div>
+            </form>
+            <aside>
+              <div class="cat-panel cat-overflow-hidden project">
+                <div aria-hidden="true" class="art art1"></div>
+                <div class="cat-p-lg">
+                  <small>STUDIO ALTO</small>
+                  <h2>Team plan</h2>
+                  <div class="cat-avatar-group">
+                    <span class="cat-avatar" data-id="AM">AM</span
+                    ><span class="cat-avatar" data-id="LC">LC</span
+                    ><span class="cat-avatar" data-id="JD">JD</span>
+                  </div>
+                  <p>3 of 10 seats used</p>
+                  <a class="arrow-link" href="pricing.html"
+                    >Compare plans<svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

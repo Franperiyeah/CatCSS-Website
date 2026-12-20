@@ -1,0 +1,29 @@
+<h1>Pointer events</h1>
+<p>
+  Pointer events decide which element receives a click. Try clicking the tinted overlay. A keyboard
+  user can still activate a focusable control, so use disabled for unavailable actions.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="utility-lab" data-base="cat-absolute cat-inset-0">
+    <div class="lab-controls" hidden>
+      <label
+        >Try a class<select>
+          <option selected>cat-pointer-events-none</option>
+          <option>cat-pointer-events-auto</option>
+        </select></label
+      ><output>0</output>
+    </div>
+    <div class="lab-stage">
+      <div class="cat-relative cat-w-fit">
+        <button type="button" class="btn btn-primary">Count</button
+        ><span
+          aria-hidden="true"
+          class="cat-absolute cat-inset-0 cat-pointer-events-none"
+          style="background: rgb(120 140 160 / 12%)"
+        ></span>
+      </div>
+    </div>
+    <pre tabindex="0"><code></code></pre>
+  </div>
+</section>

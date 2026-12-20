@@ -20,6 +20,9 @@ const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
     <nav class="cat-flex cat-items-center cat-gap-md" aria-label={t('Main', 'Principal')}>
       <img class="light" width="118" height="27" src="/branding/catcss.svg" alt="CatCSS" />
       <img class="dark" width="118" height="27" src="/branding/catcss-dark.svg" alt="CatCSS" />
+      <a class="docs-link" href={es ? '/docs/es.html' : '/docs/index.html'}>
+        {t('Documentation', 'Documentación')}
+      </a>
       <a href={es ? '/' : '/es/'} lang={es ? 'en' : 'es'}>
         {t('Español', 'English')}
       </a>
@@ -192,6 +195,20 @@ const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
     }
     nav img {
       width: 95px;
+    }
+  }
+  @media (max-width: 540px) {
+    nav {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 12px;
+      row-gap: 6px;
+    }
+    .docs-link {
+      order: 1;
+      width: 100%;
+      border-top: 1px solid var(--cat-color-border);
+      padding-top: 6px;
     }
   }
 </style>

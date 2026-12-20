@@ -1,0 +1,56 @@
+<h1>Loading indicators</h1>
+<p>
+  Show that work is in progress when the remaining time is unknown. Use a progress element when the
+  application knows the percentage.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="">Default</option>
+        <option value="spinner-sm">Small</option>
+        <option value="spinner-lg">Large</option>
+      </select></label
+    ><label><input id="done" type="checkbox" /> Complete</label>
+  </div>
+  <div class="component-sample" data-example="spinner">
+    <div role="status" class="cat-flex cat-items-center cat-gap-sm">
+      <span class="spinner" aria-hidden="true"> </span>
+      <span>Loading lessons…</span>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;div role="status" class="cat-flex cat-items-center cat-gap-sm"&gt;
+&lt;span class="spinner" aria-hidden="true"&gt;
+&lt;/span&gt;
+&lt;span&gt;Loading lessons…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Only the editor needs JavaScript. The copied example works with the full stylesheet.</p>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Compare the three sizes and simulate completion. In your application, change the text and remove
+    the spinner when the request finishes or fails.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    The text inside role="status" carries the message. The decorative ring is hidden from assistive
+    technology. Reduced motion stops the animation while keeping the message visible.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.spinner</code> · <code>.spinner-sm</code> · <code>.spinner-lg</code> ·
+    <code>--cat-spinner-size</code> · <code>--cat-spinner-stroke</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

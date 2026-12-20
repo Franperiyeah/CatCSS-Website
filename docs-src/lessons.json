@@ -1,0 +1,301 @@
+{
+  "foundations": {
+    "es": "Los colores y las medidas son piezas que puedes reutilizar. Cambia md por xl para aumentar el espacio alrededor del texto sin cambiar el fondo.",
+    "en": "Colors and sizes are reusable pieces. Replace md with xl to increase space around the words without changing the background.",
+    "sample": "cat-p-md cat-bg-info cat-text-on-info",
+    "labels": ["Información", "Information"]
+  },
+  "brand": {
+    "es": "Usa el logotipo del proyecto como imagen. Si no aparece, comprueba que branding y demo.html estén al mismo nivel. No estires el ancho y el alto por separado.",
+    "en": "Use the project logo as an image. If it is missing, check that branding and demo.html are side by side. Avoid stretching width and height independently.",
+    "sample": "@logo"
+  },
+  "examples": {
+    "es": "Empieza con una tarjeta. Copia el bloque article a tu página y cambia el título. Cuando funcione, elige otro ejemplo de la lista inferior.",
+    "en": "Start with a card. Copy the article block into your page and change the heading. Once it works, try another example from the list below.",
+    "sample": "@card"
+  },
+  "buttons": {
+    "es": "Cambia el texto entre las etiquetas button por Guardar. Sustituye btn-primary por btn-secondary para bajar el énfasis. El botón de prueba aún no guarda datos.",
+    "en": "Change the words between the button tags to Save. Swap btn-primary for btn-secondary for less emphasis. This example does not save data yet.",
+    "sample": ""
+  },
+  "cards": {
+    "es": "Piensa en una ficha de producto. Cambia el encabezado por su nombre y el párrafo por el precio. Duplica el bloque article entero para crear otra ficha.",
+    "en": "Think of a product tile. Put its name in the heading and its price in the paragraph. Duplicate the entire article for a second tile.",
+    "sample": ""
+  },
+  "forms": {
+    "es": "Deja vacío el correo y pulsa el botón. El navegador te pedirá una dirección. Para recibir datos reales necesitas conectar el formulario a tu servidor.",
+    "en": "Leave the email blank and press the button. The browser asks for an address. Connect the form to your server before collecting real data.",
+    "sample": ""
+  },
+  "alerts": {
+    "es": "Muestra el resultado de una acción. Para un error, cambia alert-success por alert-danger y escribe qué pasó y cómo solucionarlo.",
+    "en": "Describe the result of an action. For an error, replace alert-success with alert-danger and explain what happened and how to fix it.",
+    "sample": ""
+  },
+  "badges": {
+    "es": "Coloca esta etiqueta corta junto al nombre de un artículo. Cambia su contenido a Publicado. Asegúrate de que se entienda incluso sin ver el color.",
+    "en": "Put this short label beside an article title. Change its text to Published. Make sure the words work without the color.",
+    "sample": ""
+  },
+  "lists": {
+    "es": "Cambia el contenido de cada li. Duplica una línea li dentro de la lista para añadir otro paso. El navegador mantiene la numeración.",
+    "en": "Edit the words in each li. Duplicate one li line inside the list for an extra step. The browser handles numbering.",
+    "sample": ""
+  },
+  "accordion": {
+    "es": "Pulsa el título para desplegar su respuesta. Con el teclado, llega al título con Tab y usa Intro. Conserva los identificadores que conectan título y respuesta.",
+    "en": "Click a heading to reveal its answer. Try Tab and Enter as well. Keep the IDs that connect the heading and its answer.",
+    "sample": ""
+  },
+  "tabs": {
+    "es": "Elige una pestaña para cambiar el contenido visible. Prueba las flechas del teclado. Al añadir otra pestaña, usa un identificador nuevo para su panel.",
+    "en": "Select a tab to switch the visible content. Try the arrow keys too. Give each new panel a unique ID.",
+    "sample": ""
+  },
+  "modal": {
+    "es": "Pulsa el botón para abrir la ventana y Esc para cerrarla. Si no se abre, comprueba que el identificador de la ventana coincida con el del botón y que se cargue catcss.js.",
+    "en": "Press the button to open the dialog and Escape to close it. Check the target ID and catcss.js if it does not open.",
+    "sample": ""
+  },
+  "navbar": {
+    "es": "Sustituye los destinos href por las direcciones de tus páginas. Estrecha la ventana y comprueba que puedes acceder a cada enlace desde el menú.",
+    "en": "Replace the href values with your page addresses. Narrow the window and check that every link is reachable from the menu.",
+    "sample": ""
+  },
+  "breadcrumbs": {
+    "es": "Ayuda a volver a una sección anterior. Cambia el primer enlace por la portada y deja la página actual al final, marcada con aria-current.",
+    "en": "Help people return to a parent section. Point the first link home and leave the current page last, marked with aria-current.",
+    "sample": ""
+  },
+  "tooltip": {
+    "es": "Escribe una pista corta. Pasa el ratón o llega al botón con Tab. Deja las instrucciones indispensables en texto visible fuera de la pista.",
+    "en": "Write a short hint. Hover or tab to the button. Keep essential instructions in visible text outside the hint.",
+    "sample": ""
+  },
+  "spinner": {
+    "es": "Sustituye el mensaje por lo que está tardando, por ejemplo Cargando pedidos. Tu aplicación debe retirar el indicador cuando termine la petición o falle.",
+    "en": "Describe the wait, for example Loading orders. Your application must remove the indicator after success or failure.",
+    "sample": ""
+  },
+  "responsive": {
+    "es": "Estrecha la ventana hasta ver una caja debajo de otra. A partir de 768 px se colocan en fila. Cambia md por lg para retrasar el cambio hasta 992 px.",
+    "en": "Narrow the window until one box sits below the other. At 768px they form a row. Replace md with lg to delay the change until 992px.",
+    "sample": "@row"
+  },
+  "composition": {
+    "es": "Agrupa dos botones en una barra. Reduce el ancho de la ventana. Si ya no caben, el siguiente botón pasa a otra línea.",
+    "en": "Group two buttons in a toolbar. Narrow the window. When space runs out the next button moves to another line.",
+    "sample": "@cluster"
+  },
+  "grid": {
+    "es": "La fila se reparte en doce partes. Cambia 4 y 8 por 6 y 6 para que las dos cajas ocupen lo mismo en una pantalla amplia.",
+    "en": "A row has twelve parts. Replace 4 and 8 with 6 and 6 for two equal boxes on a wide screen.",
+    "sample": "@grid"
+  },
+  "flex": {
+    "es": "La caja exterior decide cómo se ordenan sus hijos. Cambia cat-flex-row por cat-flex-column para apilar los dos botones.",
+    "en": "The outer box arranges its children. Change cat-flex-row to cat-flex-column to stack both buttons.",
+    "sample": "@flex"
+  },
+  "gap": {
+    "es": "Cambia cat-gap-sm por cat-gap-xl. Verás más aire entre los dos botones. La clase va en el elemento que los contiene.",
+    "en": "Replace cat-gap-sm with cat-gap-xl. The buttons move farther apart. Put the class on their parent.",
+    "sample": "@flex"
+  },
+  "display": {
+    "es": "Compara el fondo con el ancho del texto. Cambia cat-inline-block por cat-block y el fondo ocupará toda la fila.",
+    "en": "Compare the background with the text width. Swap cat-inline-block for cat-block to fill the row.",
+    "sample": "cat-inline-block cat-bg-info cat-text-on-info cat-p-md"
+  },
+  "padding": {
+    "es": "El relleno separa las letras del borde por dentro. Cambia cat-p-sm por cat-p-xl. La caja crece y las letras se alejan de sus bordes.",
+    "en": "Padding is the space inside the border. Change cat-p-sm to cat-p-xl. The box grows and the text moves away from its edges.",
+    "sample": "cat-border cat-p-sm"
+  },
+  "margin": {
+    "es": "El margen deja aire fuera de la caja. Cambia cat-m-sm por cat-m-xl y mira cómo se separa la caja del borde de la página.",
+    "en": "Margin leaves room outside the box. Swap cat-m-sm for cat-m-xl and watch the box move away from the page edge.",
+    "sample": "cat-border cat-p-sm cat-m-sm"
+  },
+  "height": {
+    "es": "Compara la altura de la caja interior con la exterior. Cambia cat-h-full por cat-h-auto. El fondo se ajustará al contenido.",
+    "en": "Compare the inner and outer heights. Replace cat-h-full with cat-h-auto to make the background hug its content.",
+    "sample": "@height"
+  },
+  "width": {
+    "es": "Cambia cat-w-fit por cat-w-full para extender la caja de lado a lado. La anchura se mide respecto al espacio disponible dentro de su contenedor.",
+    "en": "Change cat-w-fit to cat-w-full to stretch the box across its parent. Width is relative to the space available inside that parent.",
+    "sample": "cat-w-fit cat-border cat-p-md"
+  },
+  "position": {
+    "es": "Busca la etiqueta en la esquina superior derecha. Cambia cat-top-0 por cat-bottom-0 para bajarla. La caja exterior sirve de referencia gracias a cat-relative.",
+    "en": "Find the label in the top right. Swap cat-top-0 for cat-bottom-0 to move it down. The outer cat-relative box is its reference point.",
+    "sample": "@position"
+  },
+  "overflow": {
+    "es": "La línea es más ancha que la caja. Desplázate hacia el final. Cambia auto por hidden para comprobar por qué ocultar contenido puede ser un problema.",
+    "en": "The line is wider than its box. Scroll to the end. Change auto to hidden to see why clipping content can be a problem.",
+    "sample": "@overflow"
+  },
+  "scroll": {
+    "es": "Prueba a recorrer la línea con el teclado. Pulsa Tab para llegar a la caja y después la flecha derecha. La página completa no debería moverse.",
+    "en": "Scroll the line using the keyboard. Tab to the box and press the right arrow. The whole page should stay still.",
+    "sample": "@overflow"
+  },
+  "colors": {
+    "es": "Cambia success por danger en las dos clases. Cambia también el mensaje. La pareja controla el fondo y las letras.",
+    "en": "Replace success with danger in both classes and edit the message too. The pair controls background and ink.",
+    "sample": "cat-bg-success cat-text-on-success cat-p-md",
+    "labels": ["Pedido confirmado", "Order confirmed"]
+  },
+  "semantic": {
+    "es": "Elige por significado. Para un aviso sustituye info por warning tanto en el fondo como en el texto.",
+    "en": "Choose by meaning. Change info to warning in both the background and text classes for a warning.",
+    "sample": "cat-bg-info cat-text-on-info cat-p-md"
+  },
+  "palette": {
+    "es": "Un número mayor indica un tono más oscuro de esta escala. Cambia teal-700 por teal-900 y observa el fondo.",
+    "en": "Higher numbers in this scale mean darker shades. Replace teal-700 with teal-900 and compare backgrounds.",
+    "sample": "@palette"
+  },
+  "themes": {
+    "es": "Cambia light por dark en la etiqueta html y recarga. Quita el atributo data-cat-theme para seguir la preferencia del dispositivo.",
+    "en": "Change light to dark on the html tag and reload. Remove data-cat-theme to follow device preferences.",
+    "sample": "cat-bg-surface cat-text-default cat-p-lg"
+  },
+  "contrast": {
+    "es": "Comprueba que se leen las letras. Cambia el tema y repite. Mantén juntas las clases primary y on-primary.",
+    "en": "Read the words, switch themes and try again. Keep the primary and on-primary classes together.",
+    "sample": "cat-bg-primary cat-text-on-primary cat-p-md"
+  },
+  "states": {
+    "es": "Pasa el puntero sobre el botón y retíralo. Prueba Tab para ver el contorno del teclado. El texto sigue visible en ambos casos.",
+    "en": "Move the pointer on and off the button. Try Tab to see the keyboard outline. The label stays visible in both cases.",
+    "sample": "@states"
+  },
+  "border": {
+    "es": "El borde necesita grosor y color. Quita cat-border y observa que el color por sí solo no dibuja una línea.",
+    "en": "A border needs width and color. Remove cat-border to see why color alone draws no line.",
+    "sample": "cat-border cat-border-danger cat-p-md"
+  },
+  "borders": {
+    "es": "Cambia cat-rounded-sm por cat-rounded-lg para suavizar las esquinas y conserva la línea exterior.",
+    "en": "Change cat-rounded-sm to cat-rounded-lg for softer corners while keeping the outline.",
+    "sample": "cat-border cat-rounded-sm cat-p-md"
+  },
+  "radius": {
+    "es": "Sustituye md por full. Verás que el rectángulo corto se convierte en una cápsula.",
+    "en": "Change md to full to turn a short rectangle into a pill.",
+    "sample": "cat-rounded-md cat-border cat-w-fit cat-p-sm"
+  },
+  "box-shadow": {
+    "es": "Prueba cat-shadow-xl en lugar de cat-shadow-sm. El espacio que ocupa la caja no cambia.",
+    "en": "Try cat-shadow-xl instead of cat-shadow-sm. The box keeps the same layout size.",
+    "sample": "cat-shadow-sm cat-p-md cat-m-lg"
+  },
+  "shadows": {
+    "es": "Cambia md por none y recarga. Verás cómo desaparece la sombra sin quitar el contenido.",
+    "en": "Replace md with none and reload. The shadow disappears while the content stays.",
+    "sample": "cat-shadow-md cat-p-lg cat-m-lg"
+  },
+  "spacing": {
+    "es": "La m separa la caja del exterior y la p separa las letras del borde. Cambia solo una medida cada vez.",
+    "en": "The m adds room outside and the p adds room inside. Change one value at a time.",
+    "sample": "cat-border cat-m-lg cat-p-sm"
+  },
+  "typography": {
+    "es": "Cambia lg por xl para aumentar el tamaño y quita cat-text-bold para volver al grosor normal.",
+    "en": "Swap lg for xl to enlarge the text and remove cat-text-bold to return to regular weight.",
+    "sample": "cat-text-lg cat-text-bold"
+  },
+  "font-size": {
+    "es": "Sustituye sm por 2xl para ampliar las letras sin cambiar el tipo de elemento.",
+    "en": "Replace sm with 2xl to enlarge the letters without changing the element type.",
+    "sample": "cat-text-sm"
+  },
+  "font-weight": {
+    "es": "Cambia medium por bold. Fíjate en el grosor de los trazos, no en el tamaño.",
+    "en": "Replace medium with bold. Look at stroke thickness rather than size.",
+    "sample": "cat-text-medium"
+  },
+  "text-align": {
+    "es": "Cambia center por end y observa a qué lado se mueve la frase dentro del borde.",
+    "en": "Replace center with end and see which side the sentence moves to inside the border.",
+    "sample": "cat-border cat-text-center"
+  },
+  "text-style": {
+    "es": "Quita cat-text-mono para comparar la anchura de las letras y los números.",
+    "en": "Remove cat-text-mono and compare letter and number widths.",
+    "sample": "cat-text-mono",
+    "labels": ["Código 101", "Code 101"]
+  },
+  "animation": {
+    "es": "Recarga para ver la entrada. Sustituye rise por fade. Si el dispositivo reduce el movimiento, puede aparecer directamente.",
+    "en": "Reload to replay the entrance. Replace rise with fade. Reduced motion may skip the effect.",
+    "sample": "cat-animate-rise cat-p-lg"
+  },
+  "motion": {
+    "es": "Pasa el ratón por el botón. Quita cat-transition y compara la rapidez del cambio de fondo.",
+    "en": "Hover over the button. Remove cat-transition and compare the speed of the background change.",
+    "sample": "@states"
+  },
+  "reduced-motion": {
+    "es": "Activa la reducción de movimiento del dispositivo y recarga. El contenido debe aparecer sin animación.",
+    "en": "Enable reduced motion on your device and reload. The content should appear without animation.",
+    "sample": "cat-animate-fade cat-p-md"
+  },
+  "opacity": {
+    "es": "Cambia 75 por 100 para recuperar la intensidad. La transparencia afecta también a cualquier texto dentro.",
+    "en": "Replace 75 with 100 to restore full strength. Opacity also affects any text inside.",
+    "sample": "cat-opacity-75 cat-bg-primary cat-text-on-primary cat-p-md"
+  },
+  "interaction": {
+    "es": "Pasa el ratón por la frase. Cambia help por default. El cursor da una pista pero no programa una acción.",
+    "en": "Hover over the words. Change help to default. A cursor suggests an action but does not implement one.",
+    "sample": "cat-cursor-help cat-border cat-p-md"
+  },
+  "pointer": {
+    "es": "La etiqueta decorativa deja pasar los clics al enlace que hay debajo. Prueba a pulsarla y comprueba el destino.",
+    "en": "The decorative label passes clicks through to the link underneath. Click it and check the destination.",
+    "sample": "@pointer"
+  },
+  "select": {
+    "es": "Pulsa sobre el código para seleccionarlo entero. Cambia all por text para elegir solo una parte.",
+    "en": "Click the code to select it all. Change all to text to select just a part.",
+    "sample": "cat-select-all cat-text-mono",
+    "labels": ["PEDIDO-2026-001", "ORDER-2026-001"]
+  },
+  "visibility": {
+    "es": "Cambia invisible por visible para revelar la línea central. Si usas cat-hidden también desaparece el hueco.",
+    "en": "Change invisible to visible to reveal the middle line. Using cat-hidden also removes the gap.",
+    "sample": "@visibility"
+  },
+  "keyboard": {
+    "es": "Pulsa Tab para llegar a cada botón y Mayús + Tab para volver. Comprueba que ves el contorno en ambos.",
+    "en": "Press Tab to visit each button and Shift + Tab to go back. Check the focus outline on both.",
+    "sample": "@cluster"
+  },
+  "screen-readers": {
+    "es": "La cruz indica cerrar. La frase oculta le da nombre al botón para el lector de pantalla. Quita cat-sr-only para comprobar el texto.",
+    "en": "The cross means close. Hidden words name the button for a screen reader. Remove cat-sr-only to inspect the text.",
+    "sample": "@sr"
+  },
+  "optimize": {
+    "es": "Abre dist. Busca site.min.css y compáralo con catcss.min.css. El primero conserva los componentes y elimina utilidades que no aparecen en los archivos analizados.",
+    "en": "Open dist and compare site.min.css with catcss.min.css. The first file retains the components and removes utilities missing from the scanned files.",
+    "sample": "@cli"
+  },
+  "templates": {
+    "es": "Elige un diseño, abre su enlace y copia el archivo HTML junto a sus estilos. Prueba primero con datos de ejemplo.",
+    "en": "Pick a layout, open the link and copy the HTML file along with its styles. Start with sample data.",
+    "sample": "@card"
+  },
+  "workspace": {
+    "en": "Change value from 75 to 30. Update the percentage next to the project name too. Try adding your initials to the group.",
+    "es": "Cambia value de 75 a 30. Actualiza también el porcentaje junto al nombre del proyecto. Añade tus iniciales al grupo.",
+    "sample": ""
+  }
+}

@@ -1,0 +1,65 @@
+<h1>Cuándo elegir CatCSS</h1>
+<section id="why">
+  <p>
+    Imagina que quieres añadir una ficha de producto a una tienda. Con un framework centrado en
+    componentes, empezarías por una tarjeta y sus variantes. Con uno centrado en utilidades,
+    elegirías cada detalle de la ficha. CatCSS permite combinar ambos enfoques en el mismo elemento.
+  </p>
+  <p>
+    En <code>class="card cat-p-lg"</code>, <code>card</code> aporta el fondo, el borde y la sombra.
+    <code>cat-p-lg</code> amplía el espacio interior. Si mañana quieres cambiar ese espacio en todo
+    el catálogo, redefine <code>--cat-spacing-lg</code> en el contenedor del catálogo.
+  </p>
+  <h2>Elige por dónde empezar</h2>
+  <dl>
+    <dt>Voy a crear una página desde cero</dt>
+    <dd>
+      Usa la hoja completa. Incluye estilos base, temas, grid, componentes y utilidades. Para la
+      tarjeta del ejemplo basta con CSS.
+    </dd>
+    <dt>Ya tengo una web con estilos propios</dt>
+    <dd>
+      Prueba solo las utilidades. Así puedes alinear botones o ajustar márgenes sin aplicar el
+      reinicio global de estilos. La clase <code>card</code> requiere la hoja completa.
+    </dd>
+    <dt>Quiero diseñar mis propios componentes</dt>
+    <dd>
+      Empieza con Core si quieres compartir colores, tipografía y temas. Añade tus propias reglas
+      para definir el aspecto de cada componente.
+    </dd>
+  </dl>
+  <p><a href="examples-es.html#api">Consulta qué componentes necesitan JavaScript</a></p>
+</section>
+<section id="strengths">
+  <h2>Qué puedes aprovechar en tu proyecto</h2>
+  <dl>
+    <dt>Conserva tu backend</dt>
+    <dd>
+      Una plantilla de Django, Blade o PHP puede generar el mismo HTML que una página estática.
+      Empieza con el CSS compilado. Añade el JavaScript de CatCSS cuando necesites pestañas o
+      diálogos.
+    </dd>
+    <dt>Cambia el diseño desde un solo lugar</dt>
+    <dd>
+      Redefine una variable en una sección para modificarla entera. Usa una clase en un botón cuando
+      solo necesites una excepción. <a href="themes-es.html">Probar temas →</a>
+    </dd>
+    <dt>Comprueba la accesibilidad mientras construyes</dt>
+    <dd>
+      Combina fondos con sus colores de texto, prueba el foco de teclado y comprueba tus propios
+      colores y contenidos. <a href="keyboard-es.html">Guía de teclado →</a>
+    </dd>
+  </dl>
+  <h2>Cuándo empezar con menos</h2>
+  <p>
+    Para una página con solo un título y un enlace pueden bastar unas reglas CSS. Si ya tienes un
+    sistema de diseño, prueba Utilities en una sola vista. La autenticación, las consultas de datos
+    y la validación del servidor siguen a cargo de tu aplicación.
+  </p>
+  <a href="optimize-es.html">Mide el CSS que entregas →</a>
+</section>
+<a
+  class="cta btn btn-primary cat-inline-block cat-text-semibold cat-rounded-md"
+  href="start-es.html"
+  >Primeros pasos →</a
+>

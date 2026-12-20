@@ -1,0 +1,33 @@
+<h1 id="overflow">Overflow and scrolling</h1>
+<p>
+  Limit the height of a long list and try scrolling with the keyboard. Hidden can conceal items.
+  Keep essential controls reachable. Apply cat-scroll-smooth to the scrolling container for anchor
+  jumps when motion is allowed.
+</p>
+<section id="demo">
+  <h2>Try the classes</h2>
+  <div class="utility-lab" data-base="">
+    <div class="lab-controls" hidden>
+      <label
+        >Try a class
+        <select>
+          <option>cat-overflow-y-auto</option>
+          <option>cat-overflow-y-scroll</option>
+          <option>cat-overflow-y-hidden</option>
+        </select></label
+      >
+    </div>
+    <div class="lab-stage">
+      <div
+        class="cat-overflow-y-auto"
+        style="height: 5rem"
+        role="region"
+        aria-label="Example list"
+        tabindex="0"
+      >
+        HTML<br />CSS<br />JavaScript<br />SVG<br />Canvas<br />WebGL
+      </div>
+    </div>
+    <pre tabindex="0"><code></code></pre>
+  </div>
+</section>

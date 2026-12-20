@@ -1,0 +1,78 @@
+<h1>Alerts</h1>
+<p>
+  An alert explains what happened and what to do next. For example, if saving fails, say whether
+  changes were kept and how to retry.
+</p>
+<section id="demo">
+  <h2>Try the variants</h2>
+  <div id="controls" hidden>
+    <label
+      >Variant
+      <select id="variant">
+        <option value="success" data-message="Changes saved.">Success</option>
+        <option value="warning" data-message="Your session ends in five minutes. Save your draft.">
+          Warning
+        </option>
+        <option value="danger" data-message="Save failed. Check your connection and retry.">
+          Danger
+        </option>
+        <option value="info" data-message="A new version is available.">Information</option>
+      </select></label
+    >
+    <label><input id="dismiss" type="checkbox" /> Allow dismissal</label
+    ><button class="btn btn-secondary" type="button" id="restore">Show again</button>
+  </div>
+  <div class="notice-preview">
+    <div class="alert alert-success"><span>Changes saved.</span></div>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;div class="alert alert-success"&gt;&lt;span&gt;Changes saved.&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Static alerts only need CSS. To enable the close button, load this script once. The preview uses
+    a separate button to bring the message back.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>Choosing a message</h2>
+  <p>
+    Keep instructions visible while they are needed. Offer a close button for optional notices.
+    Closing sets hidden on the nearest alert without removing it from the document.
+  </p>
+  <a href="badges.html">Badges</a>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Use role="status" for routine updates and reserve role="alert" for urgent interruptions. Create
+    the live region before inserting the message. The CSS class alone does not announce updates.
+  </p>
+  <p>
+    Set data-cat-focus to the id of a focusable control outside the alert, without #. Replace
+    restore in the copied example with your own target. Press Enter or Space on the close button to
+    test focus.
+  </p>
+</section>
+<section id="reference">
+  <h2>Class reference</h2>
+  <dl>
+    <dt><code>.alert</code></dt>
+    <dd>Base class. Combine it with one variant.</dd>
+    <dt><code>.alert-success</code></dt>
+    <dd>Success · Changes saved.</dd>
+    <dt><code>.alert-warning</code></dt>
+    <dd>Warning · Your session ends in five minutes. Save your draft.</dd>
+    <dt><code>.alert-danger</code></dt>
+    <dd>Danger · Save failed. Check your connection and retry.</dd>
+    <dt><code>.alert-info</code></dt>
+    <dd>Information · A new version is available.</dd>
+    <dt><code>.alert-close</code></dt>
+    <dd>Use a native button with data-cat-dismiss="alert" and an accessible name.</dd>
+  </dl>
+  <a href="../examples/playground/index.html#avisos">Compare both components</a>
+</section>

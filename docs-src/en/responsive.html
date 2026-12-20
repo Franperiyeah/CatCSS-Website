@@ -1,0 +1,52 @@
+<h1>Responsive utilities</h1>
+<p>
+  Start with the layout that fits the smallest screen. Add a prefix only where the layout needs to
+  change. The number refers to the viewport width in CSS pixels, including the threshold itself.
+</p>
+<section id="demo">
+  <h2>From column to row</h2>
+  <p>
+    Choose a breakpoint and resize the window. The two panels stack below the selected width and sit
+    side by side from that width up. At 768 px, md applies even on a desktop browser in a narrow
+    window.
+  </p>
+  <label for="rp-point">Breakpoint</label>
+  <select id="rp-point">
+    <!-- widths -->
+  </select>
+  <p id="rp-status"></p>
+  <div id="rp-sample" class="cat-flex cat-gap-sm cat-flex-column md:cat-flex-row">
+    <div class="cat-border cat-p-sm">Order</div>
+    <div class="cat-border cat-p-sm">Delivery</div>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="rp-code">&lt;div class="cat-flex cat-flex-column md:cat-flex-row"&gt;…&lt;/div&gt;</code></pre>
+</section>
+<section id="reference">
+  <h2>Find a class</h2>
+  <p>
+    Use the breakpoint above to generate a name for display, flexbox, spacing or sizing. Copy the
+    result into your HTML. This lookup leaves the example unchanged.
+  </p>
+  <label for="rp-class">Base class</label>
+  <select id="rp-class">
+    <!-- classes -->
+  </select>
+  <pre tabindex="0"><code id="rp-name" aria-live="polite">md:cat-flex-row</code></pre>
+</section>
+<section id="cascade">
+  <h2>Combining breakpoints</h2>
+  <pre
+    tabindex="0"
+  ><code>&lt;div class="cat-p-sm md:cat-p-md xl:cat-p-xl"&gt;…&lt;/div&gt;</code></pre>
+  <p>
+    Padding starts small, becomes medium at 768 px and extra large at 1200 px. At 992 px the medium
+    value still applies. The order of class names in HTML does not change this.
+  </p>
+  <p>
+    Included in the compiled full and utilities stylesheets. Core omits these rules. Changing
+    breakpoint tokens requires rebuilding. Avoid hiding essential controls with
+    <code>cat-hidden</code>.
+  </p>
+</section>

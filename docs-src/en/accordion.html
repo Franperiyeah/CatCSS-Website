@@ -1,0 +1,58 @@
+<h1>Accordion</h1>
+<p>
+  Offer optional answers without making readers scroll past every detail. Keep essential
+  instructions visible.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="component-sample" data-example="accordion">
+    <div class="accordion">
+      <div class="accordion-item">
+        <button type="button" class="accordion-header">What is Core?</button>
+        <div class="accordion-content">Base styles, themes and tokens.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-header">When do I use utilities?</button>
+        <div class="accordion-content">Use them to adjust spacing and alignment.</div>
+      </div>
+    </div>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;div class="accordion"&gt;
+&lt;div class="accordion-item"&gt;
+&lt;button type="button" class="accordion-header"&gt;What is Core?&lt;/button&gt;
+&lt;div class="accordion-content"&gt;Base styles, themes and tokens.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="accordion-item"&gt;
+&lt;button type="button" class="accordion-header"&gt;When do I use utilities?&lt;/button&gt;
+&lt;div class="accordion-content"&gt;Use them to adjust spacing and alignment.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Load the framework script once for this interaction.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Open one answer and then another. Only other answers in the same accordion close. Put each panel
+    directly after its button.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Use native buttons. Tab moves between questions. Space and Enter toggle an answer. CatCSS
+    connects the button to its panel and updates aria-expanded.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p>
+    <code>.accordion</code> · <code>.accordion-item</code> · <code>.accordion-header</code> ·
+    <code>.accordion-content</code> · <code>.active</code>
+  </p>
+  <a href="examples.html">Explore all examples</a>
+</section>

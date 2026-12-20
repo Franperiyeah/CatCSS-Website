@@ -1,0 +1,90 @@
+<h1>Formularios</h1>
+<p>
+  Para suscribirse a un boletín suele bastar con un correo. Empieza con una etiqueta visible, una
+  pista breve y un botón que indique la acción. CatCSS aplica estilos a los campos nativos dentro de
+  un formulario.
+</p>
+<section id="demo">
+  <h2>Prueba la validación</h2>
+  <p>
+    Prueba primero con el campo vacío, después con ana y por último con ana@example.com. Pulsa Intro
+    en cada intento. La demostración funciona en local y no envía datos.
+  </p>
+  <form id="email-demo" autocomplete="off">
+    <label for="demo-email">Correo electrónico (obligatorio)</label>
+    <span class="cat-form-help" id="demo-help">Ejemplo: ana@example.com</span>
+    <input id="demo-email" type="email" required aria-describedby="demo-help" />
+    <span hidden class="cat-form-error" id="demo-error"></span>
+    <div class="cat-flex cat-gap-sm cat-flex-wrap">
+      <button type="submit" class="btn btn-primary" disabled>Comprobar correo</button>
+      <button type="reset" class="btn btn-secondary">Reiniciar</button>
+    </div>
+    <div role="status" id="result"></div>
+  </form>
+  <noscript>Activa JavaScript para la demostración. El HTML de abajo funciona sin él.</noscript>
+</section>
+<section id="markup">
+  <h2>HTML para copiar</h2>
+  <p>
+    Este ejemplo usa los mensajes nativos del navegador. Antes de usarlo, indica la ruta de
+    suscripción en el atributo action del formulario. Valida el correo también en el servidor. Un
+    formato válido no garantiza que exista el buzón.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;form method="post"&gt;
+  &lt;label for="contact-email"&gt;Correo electrónico (obligatorio)&lt;/label&gt;
+  &lt;span class="cat-form-help" id="email-help"&gt;Ejemplo: ana@example.com&lt;/span&gt;
+  &lt;input id="contact-email" name="email" type="email"
+    autocomplete="email" aria-describedby="email-help" required&gt;
+  &lt;button type="submit"&gt;Suscribirme&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <button id="copy" hidden class="btn btn-secondary" type="button">Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+</section>
+<section id="errors">
+  <h2>Errores accesibles</h2>
+  <p>
+    Haz coincidir el atributo for de la etiqueta con el id del campo. Mantén la ayuda visible al
+    escribir. Al intentar enviar, la demostración consulta la validez del campo en el navegador y
+    añade mensajes personalizados con JavaScript.
+  </p>
+  <p>
+    Si hay un error, marca aria-invalid como true, asocia el mensaje al campo y lleva el foco a él.
+    Tras corregirlo, elimina el error y su referencia. Conserva la asociación con la ayuda.
+  </p>
+  <pre tabindex="0"><code>&lt;input id="contact-email" type="email" required aria-invalid="true"
+  aria-describedby="email-help email-error"&gt;
+&lt;span class="cat-form-error" id="email-error"&gt;
+  Incluye una @ y un dominio, por ejemplo ana@example.com.
+&lt;/span&gt;</code></pre>
+</section>
+<section id="style">
+  <h2>Estilos locales</h2>
+  <p>
+    Para ampliar solo el formulario del boletín, añade class="newsletter" al formulario y carga esta
+    regla después de CatCSS.
+  </p>
+  <pre tabindex="0"><code>.newsletter {
+  --cat-form-max-width: 38rem;
+  --cat-border-radius-form: 8px;
+}</code></pre>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <dl>
+    <dt><code>.cat-form-help</code></dt>
+    <dd>Ayuda visible que explica el formato esperado.</dd>
+    <dt><code>.cat-form-error</code></dt>
+    <dd>Mensaje de error con colores adaptados al tema. Usa hidden hasta que haga falta.</dd>
+    <dt><code>aria-invalid="true"</code></dt>
+    <dd>
+      Identifica el campo como incorrecto y cambia el borde. Tu aplicación controla este estado.
+    </dd>
+    <dt>Controles de ancho completo</dt>
+    <dd>
+      Dentro de un formulario, select, textarea y los campos con tipo explícito
+      <code>text</code>, <code>email</code>, <code>password</code>, <code>tel</code>,
+      <code>url</code>, <code>search</code>, <code>number</code>.
+    </dd>
+  </dl>
+  <a href="../examples/playground/es.html#formularios">Abrir el playground</a>
+</section>

@@ -1,0 +1,78 @@
+<h1>Optimize CSS</h1>
+<p>
+  The full stylesheet is ready to use. For a smaller build, import only the modules you need or use
+  the optimizer in this development repository.
+</p>
+<section id="builds">
+  <h2>Choose a build</h2>
+  <p>
+    <code>dist/catcss.css</code> includes everything. Core contains the base and themes. Utilities
+    includes its own tokens. To load specific modules from source, keep their dependencies together.
+  </p>
+  <pre tabindex="0"><code>@import "./src/css/catcss-core.css";
+@import "./src/css/components/button.css" layer(cat-components);</code></pre>
+</section>
+<section id="cli">
+  <h2>Build from source files</h2>
+  <p>
+    From the repository root with development dependencies installed, run the following. Replace the
+    playground path with your HTML, templates and scripts. Pass files or directories separated by
+    spaces.
+  </p>
+  <pre tabindex="0"><code>npm run build
+npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger</code></pre>
+  <p>
+    Link the result instead of the full stylesheet. Run the command again when your content changes.
+    The optimizer keeps the base, tokens, themes, components and layout. It removes unused utility
+    selectors, including responsive and state variants.
+  </p>
+</section>
+<section id="dynamic">
+  <h2>Dynamic classes</h2>
+  <p>
+    The scanner reads literal names, including names in comments. It cannot infer
+    <code>'cat-bg-' + status</code>. Use complete names or list every possibility in
+    <code>--keep</code>. This guide retains all base utilities for its interactive examples and
+    explicitly keeps the four responsive row variants.
+  </p>
+</section>
+<section id="measure">
+  <h2>Measure before switching</h2>
+  <p>
+    This documentation runs on its own optimized build. At the time of this example the guide kept
+    216 of 815 utility names and variants. Its minified CatCSS file weighed 7.4 KiB with gzip,
+    compared with about 11 KiB for the full file. These figures exclude the editorial styles,
+    scripts and images.
+  </p>
+  <pre tabindex="0"><code>npm run size
+npm run optimize -- examples/templates --out dist/nido.min.css</code></pre>
+  <p>
+    Compare the gzip figure for catcss.min.css with the last line of the optimizer. Divide bytes by
+    1024 for KiB. A utility count is not a byte count. Shared rules stay in the file.
+  </p>
+</section>
+<section id="try">
+  <h2>Test without touching the original</h2>
+  <ol>
+    <li>
+      In examples/templates duplicate landing.html as trial.html. Open the copy in your editor.
+    </li>
+    <li>
+      Replace only the link to catcss.min.css with the line below. Keep nido.css, nido.js and
+      costa.svg.
+    </li>
+    <li>
+      Open the original and the copy side by side. Resize both, press Tab and try dark mode. If a
+      style is missing, check the scanned folders and add dynamic names with --keep.
+    </li>
+  </ol>
+  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="../../dist/nido.min.css"&gt;</code></pre>
+  <p>
+    For server templates, pass the view directory and the client scripts together. If the language
+    is unsupported, scan exported HTML or explicitly preserve the class names. This is a build step,
+    not a watcher.
+  </p>
+  <pre
+    tabindex="0"
+  ><code>npm run optimize -- examples/templates --out dist/nido.min.css --keep "cat-bg-success,cat-bg-danger"</code></pre>
+</section>

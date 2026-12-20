@@ -1,0 +1,42 @@
+<h1>Tooltips</h1>
+<p>
+  Add a short explanation to an already clear control. Keep required instructions outside the
+  tooltip so they remain available on touch screens.
+</p>
+<section id="demo">
+  <h2>Live example</h2>
+  <div class="component-sample" data-example="tooltip">
+    <button class="btn btn-primary tooltip" type="button" aria-describedby="hint">
+      Delivery time<span class="tooltip-text" id="hint" role="tooltip">Two business days</span>
+    </button>
+  </div>
+  <pre
+    tabindex="0"
+  ><code id="snippet">&lt;button class="btn btn-primary tooltip" type="button" aria-describedby="hint"&gt;Delivery time&lt;span class="tooltip-text" id="hint" role="tooltip"&gt;Two business days&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>Load the framework script once for this interaction.</p>
+  <pre
+    tabindex="0"
+  ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+</section>
+<section id="usage">
+  <h2>How it works</h2>
+  <p>
+    Hover over the trigger or reach it with Tab. Move the pointer over the hint to read it. Escape
+    dismisses it without moving focus.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessibility</h2>
+  <p>
+    Link the text to its control with aria-describedby. Keep interactive links and buttons out of
+    the tooltip. Place the control where there is room above it.
+  </p>
+</section>
+<section id="reference">
+  <h2>Reference</h2>
+  <p><code>.tooltip</code> · <code>.tooltip-text</code></p>
+  <a href="examples.html">Explore all examples</a>
+</section>

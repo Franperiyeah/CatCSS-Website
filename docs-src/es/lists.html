@@ -1,0 +1,60 @@
+<h1>Listas</h1>
+<p>
+  Agrupa elementos relacionados en una lista. Usa una lista ordenada cuando cambiar el orden
+  alteraría las instrucciones.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="numbered">Numerada</option>
+        <option value="bullet">Viñetas</option>
+        <option value="compact">Compacta</option>
+        <option value="horizontal">Horizontal</option>
+        <option value="icon">Iconos e insignias</option>
+      </select></label
+    >
+  </div>
+  <div class="component-sample" data-example="lists">
+    <ol class="list list-numbered">
+      <li class="list-item">Planificar</li>
+      <li class="list-item">Crear</li>
+      <li class="list-item">Publicar</li>
+    </ol>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;ol class="list list-numbered"&gt;
+&lt;li class="list-item"&gt;Planificar&lt;/li&gt;
+&lt;li class="list-item"&gt;Crear&lt;/li&gt;
+&lt;li class="list-item"&gt;Publicar&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Solo el editor necesita JavaScript. El ejemplo copiado funciona con la hoja de estilos completa.
+  </p>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Alterna entre pasos numerados y una lista compacta. En horizontal los elementos saltan de línea
+    si falta espacio. Usa un enlace real para abrir otra página.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Conserva los elementos li dentro de ul u ol. Usa aria-hidden en iconos decorativos y expresa el
+    estado con palabras.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.list</code> · <code>.list-item</code> · <code>.list-numbered</code> ·
+    <code>.list-bullet</code> · <code>.list-compact</code> · <code>.list-horizontal</code> ·
+    <code>.list-icon</code> · <code>.list-item-icon</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

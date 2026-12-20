@@ -1,0 +1,73 @@
+<h1>Migas de pan</h1>
+<p>
+  Muestra el recorrido desde el inicio hasta la página actual. La ruta refleja la jerarquía del
+  sitio, independientemente del historial del visitante.
+</p>
+<section id="demo">
+  <h2>Ejemplo interactivo</h2>
+  <div id="controls" hidden>
+    <label
+      >Variante
+      <select id="variant">
+        <option value="/">/</option>
+        <option value="›">›</option>
+        <option value="→">→</option>
+      </select></label
+    >
+  </div>
+  <div class="component-sample" data-example="breadcrumbs">
+    <nav aria-label="Migas de pan">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="es.html">Inicio</a>
+        </li>
+        <li class="breadcrumb-item">
+          <span aria-hidden="true" class="breadcrumb-separator">/</span>
+          <a href="examples-es.html">Ejemplos</a>
+        </li>
+        <li class="breadcrumb-item-active" aria-current="page">
+          <span class="breadcrumb-separator" aria-hidden="true">/</span> Migas de pan
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <pre tabindex="0"><code id="snippet">&lt;nav aria-label="Migas de pan"&gt;
+&lt;ol class="breadcrumb"&gt;
+&lt;li class="breadcrumb-item"&gt;
+&lt;a href="es.html"&gt;Inicio&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="breadcrumb-item"&gt;
+&lt;span aria-hidden="true" class="breadcrumb-separator"&gt;/&lt;/span&gt; &lt;a href="examples-es.html"&gt;Ejemplos&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="breadcrumb-item-active" aria-current="page"&gt;
+&lt;span class="breadcrumb-separator" aria-hidden="true"&gt;/&lt;/span&gt; Migas de pan&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+  <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+  <span id="feedback" role="status"></span>
+  <p>
+    Solo el editor necesita JavaScript. El ejemplo copiado funciona con la hoja de estilos completa.
+  </p>
+</section>
+<section id="usage">
+  <h2>Cómo funciona</h2>
+  <p>
+    Cambia el separador. Usa enlaces breves y deja el último elemento como texto. Sustituye las
+    rutas del ejemplo por las de tu sitio.
+  </p>
+</section>
+<section id="access">
+  <h2>Accesibilidad</h2>
+  <p>
+    Distingue esta zona del menú principal con un nombre propio. Marca la página actual con
+    aria-current y oculta los separadores decorativos a los lectores de pantalla.
+  </p>
+</section>
+<section id="reference">
+  <h2>Referencia</h2>
+  <p>
+    <code>.breadcrumb</code> · <code>.breadcrumb-item</code> ·
+    <code>.breadcrumb-item-active</code> · <code>.breadcrumb-separator</code>
+  </p>
+  <a href="examples-es.html">Explora todos los ejemplos</a>
+</section>

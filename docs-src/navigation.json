@@ -1,0 +1,393 @@
+[
+  {
+    "id": "intro",
+    "en": "Introduction",
+    "es": "Introducción",
+    "pages": [
+      {
+        "key": "index",
+        "en": "Home",
+        "es": "Inicio",
+        "scripts": ["redirect.js"]
+      },
+      {
+        "key": "choose",
+        "en": "Why CatCSS",
+        "es": "Por qué CatCSS"
+      },
+      {
+        "key": "start",
+        "en": "Get started",
+        "es": "Primeros pasos"
+      },
+      {
+        "key": "optimize",
+        "en": "Optimize CSS",
+        "es": "Optimizar CSS"
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "en": "Design system",
+    "es": "Sistema de diseño",
+    "pages": [
+      {
+        "key": "foundations",
+        "en": "Overview",
+        "es": "Vista general"
+      },
+      {
+        "key": "palette",
+        "en": "Color palette",
+        "es": "Paleta de colores",
+        "scripts": ["palette.js"]
+      },
+      {
+        "key": "semantic",
+        "en": "Semantic colors",
+        "es": "Colores semánticos"
+      },
+      {
+        "key": "typography",
+        "en": "Typography",
+        "es": "Tipografía"
+      },
+      {
+        "key": "spacing",
+        "en": "Spacing scale",
+        "es": "Escala de espaciado"
+      },
+      {
+        "key": "borders",
+        "en": "Borders and radii",
+        "es": "Bordes y radios"
+      },
+      {
+        "key": "shadows",
+        "en": "Elevation",
+        "es": "Elevación",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "themes",
+        "en": "Themes",
+        "es": "Temas"
+      }
+    ]
+  },
+  {
+    "id": "layout",
+    "en": "Layout",
+    "es": "Distribución",
+    "pages": [
+      {
+        "key": "composition",
+        "en": "Page structure",
+        "es": "Estructura de página"
+      },
+      {
+        "key": "responsive",
+        "en": "Responsive utilities",
+        "es": "Utilidades responsive",
+        "scripts": ["responsive.js"]
+      },
+      {
+        "key": "grid",
+        "en": "Grid",
+        "es": "Grid"
+      },
+      {
+        "key": "display",
+        "en": "Display",
+        "es": "Display"
+      },
+      {
+        "key": "flex",
+        "en": "Flexbox",
+        "es": "Flexbox"
+      },
+      {
+        "key": "position",
+        "en": "Positioning",
+        "es": "Posicionamiento",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "overflow",
+        "en": "Overflow",
+        "es": "Desbordamiento",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "visibility",
+        "en": "Visibility",
+        "es": "Visibilidad"
+      }
+    ]
+  },
+  {
+    "id": "utilities",
+    "en": "Utilities",
+    "es": "Utilidades",
+    "pages": [
+      {
+        "key": "colors",
+        "en": "Color utilities",
+        "es": "Utilidades de color",
+        "scripts": ["colors.js"]
+      },
+      {
+        "key": "margin",
+        "en": "Margin",
+        "es": "Margen"
+      },
+      {
+        "key": "padding",
+        "en": "Padding",
+        "es": "Relleno"
+      },
+      {
+        "key": "gap",
+        "en": "Gap",
+        "es": "Separación"
+      },
+      {
+        "key": "width",
+        "en": "Width",
+        "es": "Ancho"
+      },
+      {
+        "key": "height",
+        "en": "Height",
+        "es": "Alto"
+      },
+      {
+        "key": "font-size",
+        "en": "Font size",
+        "es": "Tamaño de letra"
+      },
+      {
+        "key": "font-weight",
+        "en": "Font weight",
+        "es": "Peso de letra"
+      },
+      {
+        "key": "text-align",
+        "en": "Text alignment",
+        "es": "Alineación de texto"
+      },
+      {
+        "key": "text-style",
+        "en": "Font and line height",
+        "es": "Fuente e interlineado"
+      },
+      {
+        "key": "border",
+        "en": "Border",
+        "es": "Borde"
+      },
+      {
+        "key": "radius",
+        "en": "Border radius",
+        "es": "Radio de borde"
+      },
+      {
+        "key": "box-shadow",
+        "en": "Box shadow",
+        "es": "Sombras"
+      },
+      {
+        "key": "opacity",
+        "en": "Opacity",
+        "es": "Opacidad",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "states",
+        "en": "Interactive states",
+        "es": "Estados interactivos",
+        "scripts": ["states.js"]
+      },
+      {
+        "key": "interaction",
+        "en": "Cursor",
+        "es": "Cursor",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "select",
+        "en": "User select",
+        "es": "Selección de texto"
+      },
+      {
+        "key": "pointer",
+        "en": "Pointer events",
+        "es": "Eventos del puntero"
+      },
+      {
+        "key": "scroll",
+        "en": "Scroll behavior",
+        "es": "Desplazamiento"
+      }
+    ]
+  },
+  {
+    "id": "movement",
+    "en": "Motion",
+    "es": "Movimiento",
+    "pages": [
+      {
+        "key": "motion",
+        "en": "Transitions",
+        "es": "Transiciones",
+        "scripts": ["utilities.js"]
+      },
+      {
+        "key": "animation",
+        "en": "Animations",
+        "es": "Animaciones"
+      },
+      {
+        "key": "reduced-motion",
+        "en": "Reduced motion",
+        "es": "Movimiento reducido"
+      }
+    ]
+  },
+  {
+    "id": "components",
+    "en": "Components",
+    "es": "Componentes",
+    "pages": [
+      {
+        "key": "buttons",
+        "en": "Buttons",
+        "es": "Botones",
+        "scripts": ["buttons.js"]
+      },
+      {
+        "key": "cards",
+        "en": "Cards",
+        "es": "Tarjetas",
+        "scripts": ["cards.js"]
+      },
+      {
+        "key": "forms",
+        "en": "Forms",
+        "es": "Formularios",
+        "scripts": ["forms.js"]
+      },
+      {
+        "key": "alerts",
+        "en": "Alerts",
+        "es": "Alertas",
+        "scripts": ["../dist/catcss.js", "notices.js"]
+      },
+      {
+        "key": "badges",
+        "en": "Badges",
+        "es": "Insignias",
+        "scripts": ["notices.js"]
+      },
+      {
+        "key": "lists",
+        "en": "Lists",
+        "es": "Listas",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "navbar",
+        "en": "Navigation bar",
+        "es": "Barra de navegación",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "breadcrumbs",
+        "en": "Breadcrumbs",
+        "es": "Migas de pan",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "accordion",
+        "en": "Accordion",
+        "es": "Acordeón",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "tabs",
+        "en": "Tabs",
+        "es": "Pestañas",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "modal",
+        "en": "Modal dialogs",
+        "es": "Modales",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "tooltip",
+        "en": "Tooltips",
+        "es": "Ayudas emergentes",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "spinner",
+        "en": "Loading indicators",
+        "es": "Indicadores de carga",
+        "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "workspace",
+        "en": "Project panels",
+        "es": "Paneles de proyecto",
+        "scripts": ["workspace.js"]
+      }
+    ]
+  },
+  {
+    "id": "access",
+    "en": "Accessibility",
+    "es": "Accesibilidad",
+    "pages": [
+      {
+        "key": "keyboard",
+        "en": "Keyboard and focus",
+        "es": "Teclado y foco"
+      },
+      {
+        "key": "contrast",
+        "en": "Contrast",
+        "es": "Contraste"
+      },
+      {
+        "key": "screen-readers",
+        "en": "Screen readers",
+        "es": "Lectores de pantalla"
+      }
+    ]
+  },
+  {
+    "id": "resources",
+    "en": "Resources",
+    "es": "Recursos",
+    "pages": [
+      {
+        "key": "examples",
+        "en": "Examples",
+        "es": "Ejemplos"
+      },
+      {
+        "key": "brand",
+        "en": "Brand",
+        "es": "Marca"
+      },
+      {
+        "key": "templates",
+        "en": "Templates",
+        "es": "Plantillas"
+      }
+    ]
+  }
+]
