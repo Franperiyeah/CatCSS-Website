@@ -9,12 +9,26 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "check": "npm run format:check && npm run typecheck",
+    "test": "playwright test"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "catcss": "https://github.com/Franperiyeah/CatCSS-Open-source/archive/edc6ddcc67a3c9a6cf8d8b71c7ba032603e62ae9.tar.gz"
   },
   "private": true,
   "description": "Official website and documentation for CatCSS",
-  "author": "Fran Santaclara"
+  "author": "Fran Santaclara",
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  }
 }
