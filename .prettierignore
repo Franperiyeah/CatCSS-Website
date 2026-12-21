@@ -12,3 +12,4 @@ AGENTS.md
 /public/docs/styles/catcss-guide.min.css
 /public/docs/search-index.js
 /public/dist/
+.vercel/
