@@ -15,6 +15,14 @@
   github.innerHTML =
     '<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5A10.7 10.7 0 0 0 8.6 22.35c.54.1.74-.23.74-.52v-2c-3 .65-3.63-1.26-3.63-1.26-.49-1.24-1.19-1.57-1.19-1.57-.98-.67.08-.66.08-.66 1.08.08 1.65 1.11 1.65 1.11.96 1.65 2.53 1.17 3.15.89.1-.7.38-1.17.69-1.44-2.39-.27-4.9-1.19-4.9-5.3 0-1.17.42-2.14 1.11-2.89-.11-.27-.48-1.36.1-2.84 0 0 .91-.29 2.96 1.1a10.3 10.3 0 0 1 5.4 0c2.06-1.39 2.96-1.1 2.96-1.1.59 1.48.22 2.57.11 2.84.69.75 1.11 1.72 1.11 2.89 0 4.12-2.52 5.02-4.92 5.29.39.34.73.99.73 2v2.94c0 .29.2.63.74.52A10.7 10.7 0 0 0 12 1.5Z"/></svg>';
   header.append(github);
+  const blog = make('a', 'guide-blog', 'Blog');
+  blog.href = es ? '/es/blog/' : '/blog/';
+  get('.gallery-link').after(blog);
+  const shell = header.parentElement;
+  new ResizeObserver(() =>
+    document.documentElement.style.setProperty('--nav-height', shell.offsetHeight + 'px'),
+  ).observe(shell);
+
   const components = make('a', 'guide-components', t('Components', 'Componentes'));
   components.href = es ? 'examples-es.html' : 'examples.html';
   get('.gallery-link').before(components);

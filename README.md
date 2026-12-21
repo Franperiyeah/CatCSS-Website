@@ -16,3 +16,9 @@ Run `npm run test:a11y` for the full guide and playground audit. Review incomple
 ## Production URL
 
 Set `CATCSS_SITE_URL` to the public HTTPS origin in the hosting environment before running `npm run build`. The website is designed to be served from the domain root. Without this setting the homepages omit canonical URLs and social images. Configure your host to serve `/404.html` with HTTP status 404 for missing pages.
+
+## Write a blog post
+
+Copy a Markdown file in `src/posts/en/` and give it a unique, lowercase, hyphenated filename. Use the same filename in `src/posts/es/` for its translation. Update the title, summary, category, author, tags and ISO date in the front matter. Set `draft: true` while writing. For a live local preview of a draft, temporarily use a past date and `draft: false` in your working copy. A future date requires a fresh build after that date (UTC). Mark one post per language as featured. Use level-two headings for the article outline.
+
+Run `npm run build` to generate both indexes, articles and RSS feeds. Configure `CATCSS_SITE_URL` for public feed links, canonical URLs and social images. Review the sample posts before deployment.

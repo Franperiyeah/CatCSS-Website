@@ -5,10 +5,13 @@ interface Props {
   title: string;
   description: string;
   missing?: boolean;
+  article?: boolean;
 }
-const { lang, title, description, missing = false } = Astro.props;
+const { lang, title, description, article = false, missing = false } = Astro.props;
 const url = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
-const canonical = url(lang === 'es' ? '/es/' : '/');
+const path = Astro.url.pathname;
+const enPath = path.replace(/^\/es\//, '/');
+const canonical = url(path);
 const image = url('/cover-' + lang + '.png');
 ---
 
@@ -17,6 +20,14 @@ const image = url('/cover-' + lang + '.png');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Astro.site && !missing && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="CatCSS Blog"
+        href={url(lang === 'es' ? '/es/blog/rss.xml' : '/blog/rss.xml')}
+      />
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" />
@@ -26,10 +37,10 @@ const image = url('/cover-' + lang + '.png');
       <meta name="robots" content="noindex" />
     ) : (
       <>
-        <link rel="alternate" hreflang="en" href={url('/')} />
-        <link rel="alternate" hreflang="es" href={url('/es/')} />
-        <link rel="alternate" hreflang="x-default" href={url('/')} />
-        <meta property="og:type" content="website" />
+        <link rel="alternate" hreflang="en" href={url(enPath)} />
+        <link rel="alternate" hreflang="es" href={url('/es' + enPath)} />
+        <link rel="alternate" hreflang="x-default" href={url(enPath)} />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
         <meta property="og:site_name" content="CatCSS" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
