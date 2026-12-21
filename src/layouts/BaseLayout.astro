@@ -29,6 +29,8 @@ const { lang, title, description } = Astro.props;
           ? 'dark'
           : 'light';
     </script>
+    <link rel="stylesheet" href="/docs/styles/reader.css" />
+    <script is:inline defer src="/docs/reader.js"></script>
   </head>
   <body>
     <slot />

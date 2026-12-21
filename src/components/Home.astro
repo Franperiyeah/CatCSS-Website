@@ -14,53 +14,111 @@ const summary = t(
   'Un framework CSS modular para crear interfaces adaptables con componentes, utilidades y variables CSS.',
 );
 const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
+
+import Icon from './Icon.astro';
+import '../styles/home.css';
+const doc = (key: string) =>
+  '/docs/' + (key === 'index' ? t('index', 'es') : key + t('', '-es')) + '.html';
+const features = [
+  [
+    'layers',
+    'cards',
+    t('Start with HTML', 'Empieza con HTML'),
+    t(
+      'Add the stylesheet and build your first card. Bring in JavaScript when you need interactive tabs or accordions.',
+      'Enlaza la hoja de estilos y monta tu primera tarjeta. Añade JavaScript cuando necesites pestañas o acordeones interactivos.',
+    ),
+    t('Build a card', 'Crear una tarjeta'),
+  ],
+  [
+    'tune',
+    'themes',
+    t('Make it yours', 'Dale tu estilo'),
+    t(
+      'Set your colors once with CSS variables. Try a different accent in the preview and see the exact HTML to reuse.',
+      'Define los colores con variables CSS. Prueba otro tono en la vista previa y copia el HTML con tus cambios.',
+    ),
+    t('Explore themes', 'Explorar temas'),
+  ],
+  [
+    'code',
+    'optimize',
+    t('Ship only what you use', 'Carga solo lo que uses'),
+    t(
+      'Choose the full stylesheet or combine the core with the utilities your layout needs.',
+      'Usa la hoja completa o combina la base con las utilidades que necesites para maquetar tu página.',
+    ),
+    t('Optimize CSS', 'Optimizar CSS'),
+  ],
+] as const;
 ---
 
 <BaseLayout lang={lang} title={'CatCSS — ' + first + ' ' + second} description={summary}>
-  <header>
-    <nav class="cat-flex cat-items-center cat-gap-md" aria-label={t('Main', 'Principal')}>
-      <img class="light" width="118" height="27" src="/branding/catcss.svg" alt="CatCSS" />
-      <img class="dark" width="118" height="27" src="/branding/catcss-dark.svg" alt="CatCSS" />
-      <a class="docs-link" href={es ? '/docs/es.html' : '/docs/index.html'}>
-        {t('Documentation', 'Documentación')}
+  <a class="cat-skip-link" href="#main">
+    {t('Skip to content', 'Saltar al contenido')}
+  </a>
+  <header class="top">
+    <div class="wrap cat-flex cat-items-center">
+      <a href="#main" class="brand">
+        <img class="light" width="118" height="27" src="/branding/catcss.svg" alt="CatCSS" />
+        <img class="dark" width="118" height="27" src="/branding/catcss-dark.svg" alt="CatCSS" />
       </a>
-      <a href={es ? '/' : '/es/'} lang={es ? 'en' : 'es'}>
-        {t('Español', 'English')}
+      <a class="docs-link" href={doc('index')}>
+        Docs
       </a>
-      <button id="mode" aria-label={t('Dark mode', 'Modo oscuro')}>
-        <svg
-          width="21"
-          height="21"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          aria-hidden="true"
+      <nav id="links" aria-label={t('Main', 'Principal')}>
+        <a href={doc('examples')}>{t('Components', 'Componentes')}</a>
+        <a class="gallery-link" href={doc('templates')}>
+          {t('Examples', 'Ejemplos')}
+        </a>
+      </nav>
+      <div class="tools cat-flex cat-items-center">
+        <a
+          href={t('/es/', '/')}
+          lang={t('es', 'en')}
+          aria-label={t('ES · Español', 'EN · English')}
         >
-          <path class="light" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-          <path
-            class="dark"
-            d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"
-          />
-        </svg>
-      </button>
-      <a href={repo}>GitHub</a>
-    </nav>
+          <Icon name="globe" />
+          {t('ES', 'EN')}
+        </a>
+        <button id="mode" aria-label={t('Dark mode', 'Modo oscuro')}>
+          <Icon name="moon" />
+          <Icon name="sun" />
+        </button>
+        <a aria-label="GitHub" href={repo}>
+          <Icon name="git" />
+        </a>
+        <button
+          id="menu"
+          aria-label={t('Menu', 'Menú')}
+          aria-controls="links"
+          aria-expanded="false"
+        >
+          <Icon name="menu" />
+        </button>
+      </div>
+    </div>
   </header>
-  <main>
-    <a class="version" href={`https://www.npmjs.com/package/catcss/v/${version}`}>
-      CatCSS {version} · npm ↗
-    </a>
-    <h1>
-      {first}
-      <span>{second}</span>
-    </h1>
-    <p>{summary}</p>
-    <div class="install cat-flex cat-items-center cat-justify-center cat-flex-wrap cat-gap-md">
-      <a class="btn btn-primary" href={es ? '/docs/start-es.html' : '/docs/start.html'}>
-        {t('Get started', 'Empezar')} →
+  <main id="main">
+    <section class="hero">
+      <a class="version release" href={'https://www.npmjs.com/package/catcss/v/' + version}>
+        <i></i>CatCSS {version} · npm <Icon name="arrow" />
       </a>
+      <h1>
+        {first}
+        <span>{second}</span>
+      </h1>
+      <p>{summary}</p>
+      <div class="install actions cat-flex cat-justify-center cat-flex-wrap cat-gap-sm">
+        <a class="btn btn-primary" href={doc('start')}>
+          {t('Get started', 'Empezar')}
+          <Icon name="arrow" />
+        </a>
+        <button class="btn btn-secondary" data-open-studio aria-haspopup="dialog">
+          <Icon name="code" />
+          {t('Open Studio', 'Abrir Studio')}
+        </button>
+      </div>
       <button
         id="install"
         data-copy={t('Copy command', 'Copiar comando')}
@@ -70,31 +128,107 @@ const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
         <code>npm install catcss</code>
         <span aria-live="polite">{t('Copy command', 'Copiar comando')}</span>
       </button>
-    </div>
-    <section class="cat-panel cat-p-lg">
-      <div class="cat-flex cat-justify-between cat-items-center">
-        <h2>{t('Website redesign', 'Rediseño web')}</h2>
-        <strong id="percent" aria-live="polite">
-          75%
-        </strong>
+    </section>
+
+    <section class="demo" aria-label={t('Interactive example', 'Ejemplo interactivo')}>
+      <div class="preview">
+        <div class="controls cat-flex cat-items-center cat-gap-sm">
+          {[
+            ['#007365', t('Mint', 'Menta')],
+            ['#5442bb', t('Indigo', 'Índigo')],
+            ['#b12860', t('Berry', 'Frambuesa')],
+          ].map(([color, label], i) => (
+            <button
+              data-color={color}
+              style={{ backgroundColor: color }}
+              aria-label={label}
+              aria-pressed={i === 0}
+            ></button>
+          ))}
+          <label>
+            {t('Radius', 'Radio')} <input type="range" min="0" max="36" value="16" id="radius" />
+          </label>
+        </div>
+        <div class="canvas">
+          <article class="cat-panel cat-p-lg">
+            <div class="cat-flex cat-justify-between cat-items-center">
+              <strong>{t('Website redesign', 'Rediseño web')}</strong>
+              <span id="percent" aria-live="polite">
+                75%
+              </span>
+            </div>
+            <progress
+              class="cat-progress cat-mt-md"
+              max="4"
+              value="3"
+              aria-label={t('Completed tasks', 'Tareas completadas')}
+            >
+              75%
+            </progress>
+          </article>
+          <button
+            id="task"
+            class="btn btn-primary"
+            data-reset={t('Reset example', 'Reiniciar ejemplo')}
+          >
+            {t('Complete last task', 'Completar última tarea')}
+          </button>
+        </div>
       </div>
-      <progress
-        class="cat-progress"
-        max="4"
-        value="3"
-        aria-label={t('Completed tasks', 'Tareas completadas')}
-      >
-        75%
-      </progress>
-      <button
-        id="task"
-        class="btn btn-primary"
-        data-reset={t('Reset example', 'Reiniciar ejemplo')}
-      >
-        {t('Complete last task', 'Completar última tarea')}
+      <pre data-file="index.html"><code id="source"></code></pre>
+    </section>
+    <section class="features" aria-label={t('Explore CatCSS', 'Explora CatCSS')}>
+      {features.map(([icon, key, title, body, label]) => (
+        <article>
+          <Icon name={icon} />
+          <h2>{title}</h2>
+          <p>{body}</p>
+          <a href={doc(key)}>
+            {label}
+            <Icon name="arrow" />
+          </a>
+        </article>
+      ))}
+    </section>
+    <section class="showcase">
+      <h2>{t('Built with CatCSS', 'Hecho con CatCSS')}</h2>
+      <div class="shots">
+        {[
+          ['landing', t('Landing page', 'Página de inicio')],
+          ['dashboard', t('Dashboard', 'Panel de control')],
+          ['pricing', t('Pricing', 'Planes y precios')],
+        ].map(([key, title]) => (
+          <a href={'/examples/templates/' + key + t('', '-es') + '.html'}>
+            <img loading="lazy" alt="" src={'/docs/assets/nido/' + key + t('', '-es') + '.jpg'} />
+            {title} ↗
+          </a>
+        ))}
+      </div>
+      <a href={doc('templates')}>{t('All templates', 'Todas las plantillas')} →</a>
+    </section>
+    <section class="lab cat-flex cat-items-center cat-justify-between cat-flex-wrap cat-gap-md">
+      <div>
+        <h2>CatCSS Studio</h2>
+        <p>
+          {t(
+            'Edit HTML and see the result as you type. No setup required.',
+            'Escribe HTML y ve el resultado al instante, sin instalar nada.',
+          )}
+        </p>
+      </div>
+      <button class="btn btn-primary" data-open-studio aria-haspopup="dialog">
+        {t('Open Studio', 'Abrir Studio')} →
       </button>
     </section>
   </main>
+  <footer>
+    <div class="wrap cat-flex cat-justify-center cat-flex-wrap cat-gap-lg">
+      <span>CatCSS · MIT</span>
+      <a href={doc('index')}>{t('Documentation', 'Documentación')}</a>
+      <a href={repo}>GitHub</a>
+      <a href="https://www.npmjs.com/package/catcss">npm</a>
+    </div>
+  </footer>
 </BaseLayout>
 <script>
   const install = document.querySelector<HTMLButtonElement>('#install')!;
@@ -139,142 +273,56 @@ const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
     document.querySelector('#percent')!.textContent = bar.textContent;
     task.textContent = bar.value === 4 ? task.dataset.reset! : initial;
   };
+
+  const panel = document.querySelector<HTMLElement>('.canvas article')!;
+  const radius = document.querySelector<HTMLInputElement>('#radius')!;
+  const swatches = document.querySelectorAll<HTMLButtonElement>('[data-color]');
+  function render() {
+    const color = document.querySelector<HTMLButtonElement>('[data-color][aria-pressed=true]')!
+      .dataset.color!;
+    panel.style.setProperty('--cat-progress-fill', color);
+    panel.style.setProperty('--cat-panel-radius', radius.value + 'px');
+    const clone = panel.cloneNode(true) as HTMLElement;
+    clone.querySelector('span')!.removeAttribute('id');
+    document.querySelector('#source')!.textContent = clone.outerHTML
+      .replace(/>\s*</g, '>\n<')
+      .replace(/\n(<\/?div|<progress)/g, '\n  $1')
+      .replace(/\n(<strong|<span)/g, '\n    $1')
+      .replace(' style=', '\n  style=')
+      .replace(' aria-label=', '\n    aria-label=');
+  }
+  for (const button of swatches)
+    button.onclick = () => {
+      for (const swatch of swatches) swatch.setAttribute('aria-pressed', String(button === swatch));
+      render();
+    };
+  radius.oninput = render;
+  task.addEventListener('click', render);
+  render();
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+  const links = document.querySelector('#links')!;
+  function expand(open: boolean) {
+    links.classList.toggle('expanded', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.onclick = () => expand(!links.classList.contains('expanded'));
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      links.classList.contains('expanded') &&
+      !document.querySelector('dialog[open]')
+    ) {
+      expand(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Node &&
+      !menu.contains(event.target) &&
+      !links.contains(event.target) &&
+      !document.querySelector('dialog[open]')
+    )
+      expand(false);
+  });
 </script>
-<style>
-  :global(html[data-cat-theme='dark']) .light,
-  :global(html:not([data-cat-theme='dark'])) .dark {
-    display: none;
-  }
-  header {
-    border-bottom: 1px solid var(--cat-color-border);
-  }
-  nav {
-    width: min(92%, 1150px);
-    margin: auto;
-    height: 70px;
-  }
-  nav img {
-    margin-right: auto;
-  }
-  a:not(.btn) {
-    color: inherit;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.925rem;
-  }
-  nav a,
-  #mode {
-    display: grid;
-    place-items: center;
-    min-height: 40px;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-  #mode {
-    color: inherit;
-    cursor: pointer;
-    background: none;
-    border: 0;
-  }
-  main {
-    text-align: center;
-    padding: clamp(3rem, 9vh, 7rem) 1rem;
-    background: radial-gradient(
-      ellipse at top,
-      color-mix(in srgb, var(--cat-color-primary) 8%, transparent),
-      transparent 65%
-    );
-  }
-  .version,
-  span,
-  strong {
-    color: var(--cat-color-primary);
-  }
-  h1 {
-    font-size: clamp(1.65rem, 7.8vw, 5.25rem);
-    line-height: 1.07;
-    letter-spacing: -0.05em;
-    margin: 28px 0;
-  }
-  span {
-    display: block;
-  }
-  p {
-    margin: auto;
-    max-width: 620px;
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    text-wrap: balance;
-  }
-  section {
-    max-width: 460px;
-    margin: 48px auto 0;
-    box-shadow: 0 12px 40px #00807012;
-  }
-  h2 {
-    font-size: 1.2rem;
-    letter-spacing: -0.035em;
-    margin: 0;
-  }
-  progress {
-    margin: 18px 0 24px;
-  }
-  .btn {
-    font-weight: 600;
-    border-radius: 8px;
-  }
-  @media (max-width: 360px) {
-    nav {
-      gap: 7px;
-    }
-    nav img {
-      width: 95px;
-    }
-  }
-  @media (max-width: 540px) {
-    nav {
-      flex-wrap: wrap;
-      height: auto;
-      padding-block: 12px;
-      row-gap: 6px;
-    }
-    .docs-link {
-      order: 1;
-      width: 100%;
-      border-top: 1px solid var(--cat-color-border);
-      padding-top: 6px;
-    }
-  }
-  .install {
-    margin-top: 28px;
-  }
-  .install a {
-    text-decoration: none;
-  }
-  .install a,
-  #install {
-    min-height: 48px;
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 16px;
-  }
-  #install {
-    background: var(--cat-color-surface);
-    border: 1px solid var(--cat-color-border);
-    border-radius: 8px;
-    cursor: pointer;
-    gap: 14px;
-    color: inherit;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 100%;
-  }
-  #install span {
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  #install code {
-    font-size: 0.9rem;
-    user-select: all;
-  }
-</style>

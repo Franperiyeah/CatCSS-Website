@@ -54,3 +54,28 @@ test('Stable npm install and getting started in both languages', async ({ page }
     );
   }
 });
+
+test('Customize the homepage panel and open Studio', async ({ page }) => {
+  await page.goto('/es/');
+  await page.locator('[data-color]').nth(1).click();
+  await page.locator('#radius').fill('24');
+  await page.click('#task');
+  await expect(page.locator('.canvas article')).toHaveCSS('border-radius', '24px');
+  for (const value of ['#5442bb', '24px', '100%'])
+    await expect(page.locator('#source')).toContainText(value);
+  await page.click('.open-studio');
+  await expect(page.locator('dialog[open]')).toBeVisible();
+  const preview = page.frameLocator('dialog iframe').locator('article');
+  await expect(preview).toContainText('100%');
+  await expect(preview).toHaveCSS('border-radius', '24px');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  if (await page.locator('#menu').isVisible()) {
+    await page.click('#menu');
+    await expect(page.locator('.studio-launch')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#menu')).toBeFocused();
+  }
+  await page.locator('[data-open-studio]').first().click();
+  await expect(page.locator('dialog[open]')).toBeVisible();
+});

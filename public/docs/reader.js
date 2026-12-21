@@ -30,12 +30,13 @@
       } catch {}
     });
   }
+  const editorURL = new URL('assets/editor.min.js', document.currentScript.src).href;
   let loading;
   async function launch(button, code) {
     if (!loading)
       loading = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'assets/editor.min.js';
+        script.src = editorURL;
         script.onload = resolve;
         script.onerror = () => {
           script.remove();
@@ -93,6 +94,8 @@
   <button class="btn btn-primary" data-cat-close>${t('Got it', 'Entendido')}</button>
 </dialog>`;
   studio.addEventListener('click', () => launch(studio, starter));
+  for (const opener of document.querySelectorAll('[data-open-studio]'))
+    opener.addEventListener('click', () => launch(opener, starter));
   const token =
     /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|<\/?[\w!-]+|[\w:-]+(?=\s*=)|"[^"]*"|'[^']*'|--[\w-]+|\.[\w-]+(?=\s*[{,])|[\w-]+(?=\s*:)|#[\da-f]+|\b\d+(?:\.\d+)?(?:px|rem|%)?|\bnpm\b|\/?>/gi;
   for (const pre of document.querySelectorAll('main pre')) {
