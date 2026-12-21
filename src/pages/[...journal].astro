@@ -30,7 +30,7 @@ const translated = (await published(other)).find((p) => p.slug === slug);
 const post = posts.find((p) => p.slug === slug);
 const rendered = post ? await render(post) : null;
 const Content = rendered?.Content;
-const title = post?.data.title || 'CatCSS Blog';
+const title = post?.data.title || t('Blog and tutorials', 'Blog y tutoriales');
 const summary =
   post?.data.summary ||
   t(

@@ -91,7 +91,7 @@ const related = {
   visibility: ['screen-readers'],
   keyboard: ['tabs', 'accordion'],
 };
-const sharedScripts = ['guide.js', 'search-index.js', 'explore.js', 'search.js'];
+const sharedScripts = ['guide.js', 'explore.js', 'search.js'];
 const link = (key, lang) =>
   '<a href="' + href(key, lang) + '">' + pages.find((p) => p.key === key)[lang] + '</a>';
 function pageHtml(page, lang, classes) {

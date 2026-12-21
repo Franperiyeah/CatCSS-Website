@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/production.mjs",
+    "audit:site": "npm run build && node scripts/audit.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",

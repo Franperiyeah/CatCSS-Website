@@ -81,21 +81,43 @@
       .toLowerCase()
       .trim()
       .replace(/^\./, '');
-  const items = window.catDocsIndex[lang].map(([href, label, tags, group]) => ({
-    group,
-    href,
-    label,
-    title: clean(label),
-    tags: clean(tags),
-  }));
-  items.unshift({
-    href: lang === 'es' ? '../es/?studio' : '../?studio',
-    group: 'resources',
-    title: 'catcss studio',
-    label: 'CatCSS Studio',
-    tags: 'studio editor codigo code html css',
-  });
+  let items;
+  let loading;
+  function loadIndex() {
+    if (loading) return loading;
+    loading = new Promise((resolve, reject) => {
+      if (window.catDocsIndex) {
+        resolve();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = new URL('search-index.js', base).href;
+      script.onload = resolve;
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('index'));
+      };
+      document.head.append(script);
+    }).then(() => {
+      items = window.catDocsIndex[lang].map(([href, label, tags, group]) => ({
+        group,
+        href,
+        label,
+        title: clean(label),
+        tags: clean(tags),
+      }));
+      items.unshift({
+        href: lang === 'es' ? '../es/?studio' : '../?studio',
+        group: 'resources',
+        title: 'catcss studio',
+        label: 'CatCSS Studio',
+        tags: 'studio editor codigo code html css',
+      });
+    });
+    return loading;
+  }
   function render() {
+    if (!items) return;
     const query = clean(input.value);
     const terms = query.split(/\s+/);
     const pool = items.filter((item) => !category.value || item.group === category.value);
@@ -157,7 +179,23 @@
     }
     results.scrollTop = 0;
   }
-  launch.onclick = () => {
+  launch.onclick = async () => {
+    launch.setAttribute('aria-busy', 'true');
+    try {
+      await loadIndex();
+    } catch {
+      loading = null;
+      count.textContent = t(
+        'Search unavailable. Close and retry.',
+        'Búsqueda no disponible. Cierra y vuelve a intentarlo.',
+      );
+      if (!document.querySelector('dialog[open]')) dialog.showModal();
+      return;
+    } finally {
+      launch.removeAttribute('aria-busy');
+    }
+    if (dialog.open || document.querySelector('dialog[open]')) return;
+
     category.value = '';
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
