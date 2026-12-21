@@ -1,3 +1,4 @@
+@import './search.css';
 body {
   color: #172131;
   background: #fff;
@@ -573,67 +574,15 @@ a:focus-visible {
   margin-inline-start: auto;
   text-align: end;
 }
-#doc-search {
-  width: min(38rem, 94vw);
-  max-height: 90dvh;
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  margin: auto;
-  background: var(--cat-color-surface);
-  color: inherit;
-  box-shadow: 0 1rem 5rem rgb(0 0 0 / 22%);
-}
-#doc-search::backdrop {
-  background: rgb(8 22 36 / 60%);
-}
-.lookup-top {
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  font-weight: 700;
-}
-.lookup-top button {
-  font-size: 1.4rem;
-  line-height: 1;
-  width: 44px;
-}
-#doc-search input {
-  width: 100%;
-  border-color: var(--muted);
-  padding: 0.75rem;
-}
-#doc-search input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-#lookup-count {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 1rem 0 0.4rem;
-}
-#lookup-results {
-  max-height: 48dvh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0.35rem;
-}
-#lookup-results a {
-  min-height: 44px;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 0.65rem;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-#lookup-results a:hover,
-#lookup-results a:focus-visible {
-  background: var(--soft);
-  text-decoration: underline;
-}
-.doc-tools :focus-visible,
-#doc-search :focus-visible {
+.doc-tools :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+.guide-shortcuts {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 1.5rem;
+  font-weight: 600;
 }
 .gallery-link {
   display: inline-flex;

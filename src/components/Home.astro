@@ -81,6 +81,27 @@ const features = [
           <Icon name="globe" />
           {t('ES', 'EN')}
         </a>
+        <button
+          id="find-doc"
+
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Control+k Meta+k"
+        >
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <span>{t('Search', 'Buscar')}</span>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
         <button id="mode" aria-label={t('Dark mode', 'Modo oscuro')}>
           <Icon name="moon" />
           <Icon name="sun" />

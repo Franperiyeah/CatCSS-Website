@@ -96,6 +96,8 @@
   studio.addEventListener('click', () => launch(studio, starter));
   for (const opener of document.querySelectorAll('[data-open-studio]'))
     opener.addEventListener('click', () => launch(opener, starter));
+  if (new URLSearchParams(location.search).has('studio'))
+    (document.querySelector('[data-open-studio]') || studio).click();
   const token =
     /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|<\/?[\w!-]+|[\w:-]+(?=\s*=)|"[^"]*"|'[^']*'|--[\w-]+|\.[\w-]+(?=\s*[{,])|[\w-]+(?=\s*:)|#[\da-f]+|\b\d+(?:\.\d+)?(?:px|rem|%)?|\bnpm\b|\/?>/gi;
   for (const pre of document.querySelectorAll('main pre')) {

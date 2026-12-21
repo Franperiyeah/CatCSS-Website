@@ -63,6 +63,9 @@ const sections = {
   borders: ['tokens/borders', 'utilities/borders'],
 };
 export function buildGuideIndex(files) {
+  const categories = new Map();
+  for (const group of JSON.parse(read('docs-src/navigation.json')))
+    for (const page of group.pages) categories.set(page.key, group.id);
   const index = { en: [], es: [] };
   for (const file of files.sort()) {
     const html = read('public/docs/' + file);
@@ -109,6 +112,34 @@ export function buildGuideIndex(files) {
         const tags = [];
         index[lang].push([href, 'Playground · ' + text(caption), [label, ...tags].join(' ')]);
       }
+    }
+  }
+  for (const lang of ['en', 'es']) {
+    for (const entry of index[lang]) {
+      const key = entry[0]
+        .split('#')[0]
+        .replace(/(-es)?\.html$/, '')
+        .replace(/^es$/, 'index');
+      entry.push(
+        entry[0].includes('/playground/') ? 'playground' : categories.get(key) || 'resources',
+      );
+    }
+    const es = lang === 'es';
+    for (const [key, en, sp] of [
+      ['landing', 'Landing page', 'Página de inicio'],
+      ['dashboard', 'Dashboard', 'Panel de control'],
+      ['pricing', 'Pricing', 'Planes y precios'],
+      ['login', 'Sign in', 'Iniciar sesión'],
+      ['settings', 'Settings', 'Configuración'],
+    ]) {
+      const href = '../examples/templates/' + key + (es ? '-es' : '') + '.html';
+      read('public/docs/' + href);
+      index[lang].push([
+        href,
+        'Nido · ' + (es ? sp : en),
+        [key, en, sp, 'template plantilla nido'].join(' '),
+        'templates',
+      ]);
     }
   }
   writeFileSync(
