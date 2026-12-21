@@ -176,6 +176,49 @@ const features = [
         {t('Open Studio', 'Abrir Studio')} →
       </button>
     </section>
+
+    <section class="evidence" aria-labelledby="performance-title">
+      <div>
+        <h2 id="performance-title">{t('How the homepage scored', 'La portada a prueba')}</h2>
+        <p>
+          {t(
+            'PageSpeed Insights · December 2026 · Mobile and desktop',
+            'PageSpeed Insights · Diciembre de 2026 · Móvil y escritorio',
+          )}
+        </p>
+        <a href={t('/blog/lighthouse/', '/es/blog/lighthouse/')}>
+          {t('How we measured it', 'Cómo lo medimos')} →
+        </a>
+      </div>
+      <dl>
+        {[
+          t('Performance', 'Rendimiento'),
+          t('Accessibility', 'Accesibilidad'),
+          t('Best practices', 'Prácticas recomendadas'),
+          'SEO',
+        ].map((label) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>100</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="community">
+      <h2>{t('Help shape CatCSS', 'Participa en CatCSS')}</h2>
+      <p>
+        {t(
+          'CatCSS is open source under the MIT license. Try a component, suggest a clearer example or tell us where you got stuck. We welcome feedback in English and Spanish.',
+          'CatCSS es de código abierto con licencia MIT. Prueba un componente, propón un ejemplo más claro o cuéntanos dónde te atascaste. Puedes participar en español o en inglés.',
+        )}
+      </p>
+      <div class="cat-flex cat-flex-wrap cat-gap-md">
+        <a href={repo + '/blob/main/CONTRIBUTING.md'}>
+          {t('How to contribute', 'Cómo colaborar')} ↗
+        </a>
+        <a href={repo + '/issues'}>{t('Report an issue', 'Comunicar un problema')} ↗</a>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap cat-flex cat-justify-center cat-flex-wrap cat-gap-lg">

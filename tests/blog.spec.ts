@@ -53,3 +53,17 @@ for (const scheme of ['dark', 'light'] as const)
       expect(report.violations.map((v) => [path, v.id, v.nodes.map((n) => n.target)])).toEqual([]);
     }
   });
+
+test('The homepage links to the localized Lighthouse article', async ({ page }) => {
+  for (const prefix of ['/', '/es/']) {
+    await page.goto(prefix);
+    await expect(page.locator('.evidence dd')).toHaveText(['100', '100', '100', '100']);
+    await page.click('.evidence a');
+    expect(new URL(page.url()).pathname).toBe(prefix + 'blog/lighthouse/');
+    await expect(page.locator('.story')).toContainText('search-index.js');
+    await expect(page.locator('.story')).toContainText('editor.min.js');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});
