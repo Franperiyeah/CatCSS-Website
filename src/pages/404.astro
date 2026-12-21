@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="en"
+  missing
+  title="404 · CatCSS"
+  description="Page not found · Página no encontrada"
+>
+  <main>
+    <img width="78" height="68" src="/favicon.svg" alt="CatCSS" />
+    <p>404</p>
+    <h1>
+      Page not found<span lang="es">Página no encontrada</span>
+    </h1>
+    <nav class="cat-flex cat-justify-center cat-flex-wrap cat-gap-md" aria-label="CatCSS">
+      <a class="btn btn-primary" href="/">
+        Home
+      </a>
+      <a href="/docs/index.html">Documentation</a>
+    </nav>
+    <nav
+      lang="es"
+      class="cat-flex cat-justify-center cat-flex-wrap cat-gap-md"
+      aria-label="CatCSS en español"
+    >
+      <a class="btn btn-primary" href="/es/">
+        Inicio
+      </a>
+      <a href="/docs/es.html">Documentación</a>
+    </nav>
+  </main>
+</BaseLayout>
+<style>
+  main {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--cat-color-primary) 12%, transparent),
+      transparent 70%
+    );
+  }
+  p {
+    font: 700 1.3rem monospace;
+    color: var(--cat-color-primary);
+    margin: 24px 0 0;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 4rem);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    margin: 16px 0 32px;
+  }
+  span {
+    display: block;
+    color: var(--cat-color-primary);
+  }
+  nav {
+    align-items: center;
+    margin: 8px 0;
+  }
+  a.btn {
+    color: var(--cat-color-on-primary);
+    text-decoration: none;
+    min-width: 100px;
+    padding: 12px;
+  }
+  a:not(.btn) {
+    color: inherit;
+    min-width: 140px;
+  }
+</style>
