@@ -12,15 +12,31 @@
     las flechas y pulsa Intro o Tab para insertar una clase, o toca la sugerencia. Esc cierra la
     lista.
   </p>
+  <h3>Con npm y un empaquetador</h3>
   <p>
-    Abre la carpeta del repositorio. Los archivos compilados ya están incluidos. Si falta dist,
-    ejecuta <code>npm ci</code> y <code>npm run build</code> en esa carpeta.
+    Abre una terminal en la carpeta que contiene el archivo <code>package.json</code> de tu
+    aplicación. Instala la versión que se usa en esta guía.
   </p>
+  <pre tabindex="0" data-file="Terminal"><code>npm install --save-exact catcss@2.0.0</code></pre>
   <p>
-    Crea <code>demo.html</code> en la raíz del repositorio. Enlaza la hoja completa en la cabecera y
-    coloca la tarjeta en el cuerpo.
+    Importa la hoja de estilos una sola vez en el archivo principal de la aplicación. La tarjeta
+    solo necesita CSS. Añade la segunda línea si vas a usar pestañas, acordeones o diálogos de
+    CatCSS.
   </p>
-  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+  <pre tabindex="0" data-file="main.js"><code>import 'catcss/dist/catcss.min.css';
+import 'catcss/dist/catcss.min.js';</code></pre>
+  <h3>Con HTML sin empaquetador</h3>
+  <p>
+    También puedes descargar <a href="../dist/catcss.min.css" download>catcss.min.css</a> y
+    guardarlo junto a <code>demo.html</code>. En ese caso, coloca este enlace dentro de
+    <code>&lt;head&gt;</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./catcss.min.css" /&gt;</code></pre>
+  <h3>Prueba la tarjeta</h3>
+  <p>
+    Coloca este bloque dentro de <code>&lt;body&gt;</code>. Al abrir la página verás la tarjeta con
+    borde y espaciado interior.
+  </p>
   <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
   &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
   &lt;p class="card-body"&gt;Mi primera tarjeta&lt;/p&gt;

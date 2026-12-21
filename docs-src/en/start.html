@@ -11,15 +11,29 @@
     responsive options. Press Ctrl + Space to open the list. Use the arrow keys and press Enter or
     Tab to insert a class, or tap a suggestion. Escape closes the list.
   </p>
+  <h3>With npm and a bundler</h3>
   <p>
-    Open the repository folder. The compiled files are included. If dist is missing, run
-    <code>npm ci</code> and <code>npm run build</code> in that folder.
+    Open a terminal in the folder containing your app’s <code>package.json</code>. Install the
+    version used in this guide.
   </p>
+  <pre tabindex="0" data-file="Terminal"><code>npm install --save-exact catcss@2.0.0</code></pre>
   <p>
-    Create <code>demo.html</code> in the repository root. Link the full stylesheet in the head and
-    place the card inside the body.
+    Import the stylesheet once in your app entry point. The card only needs CSS. Add the second line
+    for CatCSS tabs, accordions or dialogs.
   </p>
-  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+  <pre tabindex="0" data-file="main.js"><code>import 'catcss/dist/catcss.min.css';
+import 'catcss/dist/catcss.min.js';</code></pre>
+  <h3>With plain HTML</h3>
+  <p>
+    Alternatively, download <a href="../dist/catcss.min.css" download>catcss.min.css</a> next to
+    <code>demo.html</code>. Then add this link to <code>&lt;head&gt;</code>.
+  </p>
+  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="./catcss.min.css" /&gt;</code></pre>
+  <h3>Try the card</h3>
+  <p>
+    Place this block inside <code>&lt;body&gt;</code>. Open the page to see the card with a border
+    and padding.
+  </p>
   <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
   &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
   &lt;p class="card-body"&gt;My first card&lt;/p&gt;

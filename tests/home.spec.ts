@@ -27,3 +27,30 @@ for (const path of ['/', '/es/'])
         .analyze();
       expect(report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
     });
+
+test('Stable npm install and getting started in both languages', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (value: string) => {
+          document.body.dataset.copied = value;
+        },
+      },
+    }),
+  );
+  for (const path of ['/', '/es/']) {
+    await page.goto(path);
+    await expect(page.locator('.version')).toHaveAttribute(
+      'href',
+      'https://www.npmjs.com/package/catcss/v/2.0.0',
+    );
+    await page.click('#install');
+    await expect(page.locator('body')).toHaveAttribute('data-copied', 'npm install catcss');
+    await page.click('.install a');
+    await expect(page.locator('main')).toContainText('npm install --save-exact catcss@2.0.0');
+    await expect(page.locator('main a[download]')).toHaveAttribute(
+      'href',
+      '../dist/catcss.min.css',
+    );
+  }
+});
