@@ -1,0 +1,78 @@
+<h1>Tablas</h1>
+<p>
+  Usa una tabla para comparar los mismos datos entre proyectos. En Nido, cada fila identifica un
+  proyecto y cada columna responde a una pregunta concreta.
+</p>
+<section id="demo">
+  <h2>Actividad del equipo</h2>
+  <p>
+    En pantallas estrechas, desliza el dedo dentro de la tabla o enfoca su marco y usa las flechas.
+    El resto de la página permanece en su sitio.
+  </p>
+  <div class="cat-table-scroll" role="region" aria-labelledby="team-caption" tabindex="0">
+    <table class="cat-table cat-table-striped cat-table-hover">
+      <caption id="team-caption">
+        Nido · Actividad del equipo
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Proyecto</th>
+          <th scope="col">Responsable</th>
+          <th scope="col">Estado</th>
+          <th scope="col" class="cat-table-number">Tareas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Atlas</th>
+          <td>Ana Ruiz</td>
+          <td>En curso</td>
+          <td class="cat-table-number">12</td>
+        </tr>
+        <tr>
+          <th scope="row">Orbit</th>
+          <td>Leo Chen</td>
+          <td>En revisión</td>
+          <td class="cat-table-number">5</td>
+        </tr>
+        <tr>
+          <th scope="row">Delta</th>
+          <td>Eva Costa</td>
+          <td>Finalizado</td>
+          <td class="cat-table-number">103</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">Total</th>
+          <td class="cat-table-number">120</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+<section id="markup">
+  <h2>Ejemplo HTML</h2>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+</section>
+<section id="variants">
+  <h2>Densidad y alineación</h2>
+  <p>
+    Empieza con <code>.cat-table</code>. Añade <code>.cat-table-compact</code> para reducir el
+    espacio interior en informes largos. Aplica <code>.cat-table-number</code> al encabezado, los
+    valores y el total para alinear los dígitos. Tu aplicación debe calcular los totales.
+  </p>
+  <p>
+    <code>.cat-table-striped</code> alterna el fondo de las filas.
+    <code>.cat-table-hover</code> resalta la fila al pasar el puntero o enfocar un enlace de su
+    interior. La fila sigue sin ser un botón.
+  </p>
+</section>
+<section id="access">
+  <h2>Desplazamiento accesible</h2>
+  <p>
+    Envuelve la tabla en <code>.cat-table-scroll</code>. Dale a cada caption un identificador único
+    y reutilízalo en aria-labelledby. Mantén scope="col" en los encabezados de columna y scope="row"
+    en los nombres de proyecto para que se pueda identificar qué significa cada valor.
+  </p>
+</section>

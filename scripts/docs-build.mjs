@@ -100,6 +100,39 @@ function pageHtml(page, lang, classes) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'tables') {
+    const sample = body.match(/<div class="cat-table-scroll"[\s\S]*?<\/div>/)[0];
+    body = body.replace(
+      '<code id="snippet"></code>',
+      () => '<code id="snippet">' + escape(sample.replace(/^  /gm, '')) + '</code>',
+    );
+    if (!read('node_modules/catcss/dist/catcss.css').includes('.cat-table-scroll')) {
+      body = body.replace(
+        sample,
+        () =>
+          '<p>' +
+          t(
+            'This example requires the development build of CatCSS 2.1.',
+            'Este ejemplo requiere la versión de desarrollo de CatCSS 2.1.',
+          ) +
+          '</p>',
+      );
+    }
+  }
+  if (key === 'forms') {
+    const supported = read('node_modules/catcss/dist/catcss.css').includes('.cat-switch');
+    body = body.replace(/<section id="project">[\s\S]*?<\/section>/, (section) => {
+      if (!supported) return '';
+      const sample = section
+        .match(/<form id="project-settings">[\s\S]*?<\/form>/)[0]
+        .replace(/^  /gm, '');
+      const code = sample.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      return section.replace(
+        '<!-- project-code -->',
+        () => '<pre tabindex="0"><code>' + code + '</code></pre>',
+      );
+    });
+  }
   if (key === 'states')
     body = body
       .replace('<!-- state-options -->', states.map((v) => '<option>' + v + '</option>').join(''))

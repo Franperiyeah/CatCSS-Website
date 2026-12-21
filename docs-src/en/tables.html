@@ -1,0 +1,78 @@
+<h1>Tables</h1>
+<p>
+  Use a table to compare the same measures across projects. In Nido, each row identifies a project
+  and each column answers a specific question.
+</p>
+<section id="demo">
+  <h2>Team activity</h2>
+  <p>
+    On narrow screens, swipe inside the table or focus its frame and use the arrow keys. The rest of
+    the page stays in place.
+  </p>
+  <div class="cat-table-scroll" role="region" aria-labelledby="team-caption" tabindex="0">
+    <table class="cat-table cat-table-striped cat-table-hover">
+      <caption id="team-caption">
+        Nido · Team activity
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="cat-table-number">Tasks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Atlas</th>
+          <td>Ana Ruiz</td>
+          <td>In progress</td>
+          <td class="cat-table-number">12</td>
+        </tr>
+        <tr>
+          <th scope="row">Orbit</th>
+          <td>Leo Chen</td>
+          <td>In review</td>
+          <td class="cat-table-number">5</td>
+        </tr>
+        <tr>
+          <th scope="row">Delta</th>
+          <td>Eva Costa</td>
+          <td>Completed</td>
+          <td class="cat-table-number">103</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">Total</th>
+          <td class="cat-table-number">120</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+<section id="markup">
+  <h2>HTML example</h2>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+</section>
+<section id="variants">
+  <h2>Density and alignment</h2>
+  <p>
+    Start with <code>.cat-table</code>. Add <code>.cat-table-compact</code> to reduce cell padding
+    on long reports. Apply <code>.cat-table-number</code> to the heading, values and total to line
+    up digits. Totals must be calculated by your application.
+  </p>
+  <p>
+    <code>.cat-table-striped</code> alternates row backgrounds.
+    <code>.cat-table-hover</code> highlights a row on hover or when a link inside receives focus. It
+    does not make the row clickable.
+  </p>
+</section>
+<section id="access">
+  <h2>Accessible scrolling</h2>
+  <p>
+    Wrap the table in <code>.cat-table-scroll</code>. Give each caption a unique ID and reuse it in
+    aria-labelledby. Keep scope="col" for column headers and scope="row" for project names so
+    readers can identify what each value means.
+  </p>
+</section>

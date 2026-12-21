@@ -57,6 +57,75 @@
   Incluye una @ y un dominio, por ejemplo ana@example.com.
 &lt;/span&gt;</code></pre>
 </section>
+<section id="project">
+  <h2>Ajustes de un proyecto</h2>
+  <p>
+    Cambia la visibilidad de Nido a público y pulsa la barra espaciadora con el foco en el
+    interruptor. Restablece los ajustes y comprueba qué opciones vuelven a su estado inicial. La
+    imagen se queda en tu dispositivo.
+  </p>
+  <form id="project-settings">
+    <div class="cat-field">
+      <label for="project-name">Nombre del proyecto</label>
+      <input
+        class="cat-control"
+        id="project-name"
+        name="project"
+        type="text"
+        value="Nido"
+        aria-describedby="project-help"
+      />
+      <small class="cat-form-help" id="project-help">Aparece en el panel del equipo.</small>
+    </div>
+    <div class="cat-field">
+      <label for="launch">Fecha de lanzamiento</label>
+      <input class="cat-control" type="date" id="launch" name="launch" />
+    </div>
+    <fieldset class="cat-field">
+      <legend>Visibilidad</legend>
+      <label class="cat-choice"
+        ><input type="radio" name="access" value="team" checked /> Solo el equipo</label
+      >
+      <label class="cat-choice"><input type="radio" name="access" value="public" /> Público</label>
+    </fieldset>
+    <div class="cat-field">
+      <label for="cover">Imagen de portada</label>
+      <input
+        class="cat-control"
+        id="cover"
+        name="cover"
+        type="file"
+        accept="image/png,image/jpeg"
+      />
+    </div>
+    <label class="cat-choice"
+      ><input type="checkbox" class="cat-switch" role="switch" name="updates" checked /> Resumen
+      semanal</label
+    >
+    <button type="reset">Restablecer ajustes</button>
+  </form>
+  <h3>Cómo adaptarlo</h3>
+  <ol>
+    <li>
+      Agrupa cada etiqueta, campo y pista en <code>.cat-field</code>. Si cambias el identificador de
+      un campo, actualiza también el atributo <code>for</code> de la etiqueta.
+    </li>
+    <li>
+      Añade <code>.cat-control</code> a los campos de texto, fecha y archivo. El navegador abre su
+      propio calendario y selector de archivos.
+    </li>
+    <li>
+      Usa <code>.cat-choice</code> en cada etiqueta de opción. Los botones de radio comparten
+      <code>name</code> para que solo puedas seleccionar uno.
+    </li>
+    <li>
+      Para una preferencia independiente, añade <code>.cat-switch</code> y
+      <code>role="switch"</code> a una casilla. El atributo <code>checked</code> define el valor
+      inicial que recupera el botón de restablecer.
+    </li>
+  </ol>
+  <!-- project-code -->
+</section>
 <section id="style">
   <h2>Estilos locales</h2>
   <p>

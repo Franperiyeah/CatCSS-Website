@@ -34,6 +34,8 @@ const concepts = {
   tabs: 'tabs pestañas teclado keyboard',
   modal: 'dialog ventana diálogo',
   navbar: 'menu menú navegación mobile móvil',
+  tables:
+    'tabla table responsive cat-table cat-table-scroll cat-table-compact cat-table-striped cat-table-number cat-table-hover',
   forms: 'validación validation email correo error input',
   spinner: 'loading carga espera',
   tooltip: 'ayuda emergente pistas',

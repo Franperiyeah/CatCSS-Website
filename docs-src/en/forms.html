@@ -55,6 +55,74 @@
   Include an @ and a domain, for example ana@example.com.
 &lt;/span&gt;</code></pre>
 </section>
+<section id="project">
+  <h2>Project settings</h2>
+  <p>
+    Make Nido public and press Space with the switch focused. Reset the settings and see which
+    options return to their initial state. The image stays on your device.
+  </p>
+  <form id="project-settings">
+    <div class="cat-field">
+      <label for="project-name">Project name</label>
+      <input
+        class="cat-control"
+        id="project-name"
+        name="project"
+        type="text"
+        value="Nido"
+        aria-describedby="project-help"
+      />
+      <small class="cat-form-help" id="project-help">Shown in the team dashboard.</small>
+    </div>
+    <div class="cat-field">
+      <label for="launch">Launch date</label>
+      <input class="cat-control" type="date" id="launch" name="launch" />
+    </div>
+    <fieldset class="cat-field">
+      <legend>Visibility</legend>
+      <label class="cat-choice"
+        ><input type="radio" name="access" value="team" checked /> Team only</label
+      >
+      <label class="cat-choice"><input type="radio" name="access" value="public" /> Public</label>
+    </fieldset>
+    <div class="cat-field">
+      <label for="cover">Cover image</label>
+      <input
+        class="cat-control"
+        id="cover"
+        name="cover"
+        type="file"
+        accept="image/png,image/jpeg"
+      />
+    </div>
+    <label class="cat-choice"
+      ><input type="checkbox" class="cat-switch" role="switch" name="updates" checked /> Weekly
+      summary</label
+    >
+    <button type="reset">Reset settings</button>
+  </form>
+  <h3>Adapt the example</h3>
+  <ol>
+    <li>
+      Wrap each label, control and hint in <code>.cat-field</code>. If you change a field ID, update
+      the label’s <code>for</code> attribute too.
+    </li>
+    <li>
+      Apply <code>.cat-control</code> to text, date and file inputs. The browser provides its own
+      calendar and file picker.
+    </li>
+    <li>
+      Wrap each option in a <code>.cat-choice</code> label. The radio buttons share a
+      <code>name</code> so only one can be selected.
+    </li>
+    <li>
+      For an independent setting, add <code>.cat-switch</code> and <code>role="switch"</code> to a
+      checkbox. The <code>checked</code> attribute sets the initial state restored by the reset
+      button.
+    </li>
+  </ol>
+  <!-- project-code -->
+</section>
 <section id="style">
   <h2>Local styles</h2>
   <p>

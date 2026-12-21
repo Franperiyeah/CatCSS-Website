@@ -384,7 +384,9 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(62);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(
+        require('../docs-src/navigation.json').flatMap((group) => group.pages).length,
+      );
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -1066,3 +1068,21 @@ test('Studio keeps editing when storage is denied', async ({ page }) => {
   await page.click('.studio-launch');
   await expect(page.locator('#studio-code')).toHaveValue('<p>Memory</p>');
 });
+
+for (const suffix of ['', '-es'])
+  test('Table guide ' + (suffix || 'en'), async ({ page }) => {
+    await page.goto(local('docs/tables' + suffix + '.html'));
+    await expect(page.locator('#snippet')).toContainText('cat-table-number');
+    const region = page.locator('.cat-table-scroll');
+    if (
+      require('node:fs')
+        .readFileSync('node_modules/catcss/dist/catcss.css', 'utf8')
+        .includes('.cat-table-scroll')
+    ) {
+      await expect(region).toHaveCSS('overflow-x', 'auto');
+      await expect(region.locator('tbody tr')).toHaveCount(3);
+      await expect(region.locator('tfoot td')).toHaveText('120');
+    } else {
+      await expect(region).toHaveCount(0);
+    }
+  });

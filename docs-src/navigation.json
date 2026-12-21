@@ -279,6 +279,11 @@
         "scripts": ["forms.js"]
       },
       {
+        "key": "tables",
+        "en": "Tables",
+        "es": "Tablas"
+      },
+      {
         "key": "alerts",
         "en": "Alerts",
         "es": "Alertas",

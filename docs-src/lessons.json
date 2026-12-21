@@ -297,5 +297,10 @@
     "en": "Change value from 75 to 30. Update the percentage next to the project name too. Try adding your initials to the group.",
     "es": "Cambia value de 75 a 30. Actualiza también el porcentaje junto al nombre del proyecto. Añade tus iniciales al grupo.",
     "sample": ""
+  },
+  "tables": {
+    "sample": "",
+    "es": "Busca la fila de Atlas. Cambia 12 por 15 y actualiza el total a 123. Después añade cat-table-compact a la etiqueta table y compara el espacio entre filas. En una pantalla estrecha, pulsa Tab hasta enfocar la tabla y usa las flechas para ver las últimas columnas.",
+    "en": "Find Atlas. Change 12 to 15 and update the total to 123. Add cat-table-compact to the table element and compare row spacing. On a narrow screen, press Tab to focus the table and use the arrow keys to reach the last columns."
   }
 }
