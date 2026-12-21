@@ -10,3 +10,5 @@ Run `npm ci` and `npm run dev`. The English and Spanish homepages link to
 - Shared browser scripts and styles live in `public/docs/`. Examples and templates live in `public/examples/`. Studio sources live in `scripts/`.
 - Generated HTML, the search index, Studio bundle, optimized guide CSS and distribution assets are ignored. The build reads the installed CatCSS dependency. No sibling repository is required.
 - Run `npm run check` and `npm test` before committing. Tests build the site and start a temporary preview on port 4387. They use Edge on Windows and Playwright Chromium elsewhere.
+
+Run `npm run test:a11y` for the full guide and playground audit. Review incomplete checks in `test-results/axe.json`.
