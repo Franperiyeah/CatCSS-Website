@@ -1012,3 +1012,237 @@ main section {
     font-size: 0.85rem;
   }
 }
+
+/* Reading and navigation */
+body > header nav.cat-cluster {
+  padding-block: 12px;
+  gap: 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+body > header nav :is(a, .studio-launch) {
+  text-decoration: none;
+  color: inherit;
+}
+body > header nav a:hover {
+  text-decoration: underline;
+  color: var(--brand);
+}
+body > header nav .studio-launch {
+  background: none;
+  color: var(--brand);
+  padding-inline: 3px;
+}
+body > header nav .studio-launch:hover {
+  box-shadow: none;
+  text-decoration: underline;
+}
+body > header nav :is(.gallery-link span, .studio-launch span, b) {
+  display: none;
+}
+body > header nav .guide-github {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+}
+body > header nav .doc-tools {
+  margin: 0;
+  gap: 12px;
+}
+body > header #find-doc {
+  min-width: 9rem;
+}
+body > header nav .doc-tools :is(button, select) {
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+body > header nav .doc-tools label {
+  font-size: 0.82rem;
+}
+.guide-filter {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: inherit;
+  background: var(--soft);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  margin: 4px 0 14px;
+}
+.guide-filter::placeholder {
+  color: var(--muted);
+}
+.guide-filter:focus-visible,
+.section-toggle:focus-visible,
+.copy-section:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+#guide-links summary {
+  list-style: none;
+  font-size: 0.93rem;
+}
+#guide-links summary::-webkit-details-marker {
+  display: none;
+}
+#guide-links summary::after {
+  content: '›';
+  float: right;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+#guide-links details[open] summary::after {
+  transform: rotate(90deg);
+}
+#guide-links a[aria-current] {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.guide-toc nav[hidden],
+.section-toggle[hidden] {
+  display: none;
+}
+.guide-toc a[aria-current] {
+  box-shadow: inset 3px 0 var(--brand);
+  font-weight: 650;
+  text-decoration: none;
+  padding-left: 12px;
+}
+.section-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-toggle::after {
+  content: '+';
+}
+.section-toggle[aria-expanded='true']::after {
+  content: '−';
+}
+.guide-layout h2.shareable {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: calc(100% - 44px);
+}
+.copy-section {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-section:hover {
+  color: var(--brand);
+  background: var(--soft);
+}
+.reading-status:not(:empty) {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--brand);
+  color: var(--cat-color-on-primary);
+  padding: 10px 20px;
+  border-radius: 10px;
+  z-index: 20;
+}
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brand);
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 25;
+}
+.guide-shortcuts {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+.doc-pager a {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.doc-pager a:hover,
+.doc-pager a:focus-visible {
+  background: var(--soft);
+  border-color: var(--brand);
+}
+.doc-pager span {
+  margin-bottom: 5px;
+}
+@media (min-width: 1161px) and (min-height: 620px) {
+  body > header {
+    position: sticky;
+    top: 0;
+    background: var(--cat-color-background);
+    z-index: 10;
+  }
+  .guide-layout :is(.guide-nav, .guide-toc) {
+    top: 5rem;
+    max-height: calc(100dvh - 6rem);
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+@media (max-width: 1160px) {
+  .guide-toc nav strong {
+    display: none;
+  }
+  .guide-toc nav {
+    padding-block: 8px;
+  }
+  .guide-toc {
+    margin-block: 4px;
+  }
+  .guide-toc a {
+    padding: 10px 0;
+  }
+}
+@media (max-width: 1100px) {
+  body > header nav.cat-cluster {
+    gap: 10px;
+  }
+  body > header #find-doc {
+    min-width: 0;
+  }
+}
+@media (max-width: 740px) {
+  body > header nav .guide-components,
+  body > header nav .guide-github {
+    display: none;
+  }
+  .guide-nav {
+    padding-inline: 1.25rem;
+  }
+  body > header nav.cat-cluster {
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+}
+@media (max-width: 390px) {
+  body > header nav.cat-cluster {
+    gap: 4px;
+  }
+  .guide-shortcuts {
+    font-size: 0.8rem;
+  }
+}

@@ -699,3 +699,16 @@ body:has(.cat-studio[open]) {
     font-size: 0.74rem;
   }
 }
+
+/* Match the Studio toolbar to the documentation palette. */
+.cat-studio .studio-head {
+  background: linear-gradient(110deg, #edfcf7, #fff 60%);
+  border-bottom-color: #cfe4df;
+}
+.cat-studio .studio-head h2 {
+  color: #006354;
+}
+.cat-studio .studio-head button:focus-visible {
+  outline: 2px solid #006354;
+  outline-offset: 2px;
+}

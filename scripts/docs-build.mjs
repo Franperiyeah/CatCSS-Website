@@ -233,7 +233,7 @@ function pageHtml(page, lang, classes) {
   const scripts = [...sharedScripts, ...(page.scripts || []).filter((s) => s !== 'redirect.js')];
   if (body.includes('class="utility-lab"') && !scripts.includes('utilities.js'))
     scripts.push('utilities.js');
-  scripts.push('reader.js');
+  scripts.push('reader.js', 'reading.js');
   const list = Array.from(new Set(scripts))
     .map((s) => '<script defer src="' + s + '"></script>')
     .join('');

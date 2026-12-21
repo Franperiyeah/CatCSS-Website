@@ -15,6 +15,7 @@ for (const group of links.querySelectorAll('details')) {
     } catch {}
   }
   group.addEventListener('toggle', () => {
+    if (links.dataset.filtered) return;
     try {
       localStorage.setItem(key, group.open ? 'open' : 'closed');
     } catch {}
@@ -49,11 +50,15 @@ syncSection();
 
 const tocLinks = [...document.querySelectorAll('.guide-toc a')];
 function updateLocation() {
-  const active = tocLinks
-    .filter(
-      (link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 110,
-    )
-    .at(-1);
+  const active =
+    window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      ? tocLinks.at(-1)
+      : tocLinks
+          .filter(
+            (link) =>
+              document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 120,
+          )
+          .at(-1);
   for (const link of tocLinks) {
     if (link === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
