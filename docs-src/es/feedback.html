@@ -3,55 +3,75 @@
   En Nido, un equipo puede estar sin informes, esperando una exportación o con un informe listo.
   Explica qué ocurre en cada estado y qué puede hacer la persona a continuación.
 </p>
+
 <section id="demo">
-  <h2>Prueba una exportación</h2>
+  <h2>Exporta el informe semanal</h2>
   <p>
-    Prueba el aviso y ciérralo. Después simula una exportación de dos segundos. No se crean ni se
-    suben archivos.
+    Prueba un aviso o prepara el informe. La espera de dos segundos es simulada. El CSV contiene
+    datos de ejemplo de tres proyectos de Nido y se genera en tu navegador.
   </p>
   <!-- feedback-start -->
-  <div class="cat-empty">
-    <strong>Todavía no hay informes</strong>
-    <p>Exporta tu primer informe para compartirlo con tu equipo.</p>
-    <button
-      type="button"
-      class="btn btn-primary"
-      data-cat-toast="Informe listo"
-      data-cat-dismiss-label="Cerrar aviso"
-    >
-      Probar aviso
-    </button>
+  <div class="cat-panel cat-p-md" id="report" lang="es">
+    <div class="cat-cluster cat-justify-between">
+      <div class="cat-cluster">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#332850" />
+          <path d="M11 31V21h5v10zm9 0V12h5v19zm9 0V17h5v14z" fill="#ffb28e" />
+        </svg>
+        <div><small>STUDIO ALTO · NIDO</small><br /><strong>Avance de proyectos</strong></div>
+      </div>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        data-cat-toast="Los avisos del informe semanal funcionan."
+        data-cat-dismiss-label="Cerrar aviso"
+      >
+        Probar aviso
+      </button>
+    </div>
+    <div class="cat-mt-md">
+      <div class="cat-empty" id="report-empty">
+        <strong>Aún no hay exportaciones</strong>
+        <span>Costa Brava · Forma Studio · Orbit®</span>
+      </div>
+      <div id="report-preview" hidden>
+        <label for="report-progress">Preparando CSV</label>
+        <progress
+          class="cat-progress cat-progress-lg"
+          id="report-progress"
+          value="0"
+          max="100"
+        ></progress>
+        <div aria-hidden="true">
+          <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
+        </div>
+      </div>
+      <div id="report-ready" hidden>
+        <div class="cat-cluster cat-justify-between cat-p-md">
+          <strong>nido.csv</strong><a id="report-download" download="nido.csv">Descargar CSV ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="cat-cluster cat-justify-between cat-mt-md">
+      <span id="export-state" role="status">3 proyectos · CSV</span>
+      <button type="button" class="btn btn-primary" id="try-export">Preparar informe</button>
+    </div>
   </div>
   <div class="cat-toasts" role="status" aria-atomic="false"></div>
-  <label for="report-progress">Progreso de la exportación</label>
-  <progress class="cat-progress cat-progress-lg" id="report-progress" value="0" max="100">
-    0%
-  </progress>
-  <p id="export-state" role="status">0%</p>
-  <div id="report-preview" hidden aria-hidden="true">
-    <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
-  </div>
-  <button type="button" class="btn btn-primary" id="try-export">Simular exportación</button>
   <!-- feedback-end -->
 </section>
 <section id="markup">
-  <h2>Copia los estados</h2>
+  <h2>Reproduce la exportación</h2>
   <p>
-    El ejemplo muestra un estado fijo al 60 %. Carga catcss.css y catcss.js para el aviso. El
-    temporizador pertenece a la guía. En tu aplicación, actualiza value y el porcentaje visible
-    según el avance real.
+    Carga catcss.css y catcss.js. Copia el HTML dentro de body y guarda el segundo bloque como
+    report.js junto al HTML. Studio permite previsualizar el marcado. Abre la página guardada para
+    ejecutar el temporizador y descargar el archivo.
   </p>
-  <pre tabindex="0"><code id="snippet">&lt;div class="cat-empty"&gt;
-&lt;strong&gt;Todavía no hay informes&lt;/strong&gt;
-&lt;p&gt;Exporta tu primer informe para compartirlo con tu equipo.&lt;/p&gt;
-&lt;button type="button" class="btn btn-primary" data-cat-toast="Informe listo" data-cat-dismiss-label="Cerrar aviso"&gt;Probar aviso&lt;/button&gt;
-&lt;/div&gt;
-&lt;div class="cat-toasts" role="status" aria-atomic="false"&gt;&lt;/div&gt;
-&lt;label for="report-progress"&gt;Progreso de la exportación&lt;/label&gt;
-&lt;progress class="cat-progress cat-progress-lg" id="report-progress" value="60" max="100"&gt;60%&lt;/progress&gt;
-&lt;p&gt;60% · 3 de 5 archivos&lt;/p&gt;
-&lt;div aria-hidden="true"&gt;&lt;span class="cat-skeleton"&gt;&lt;/span&gt;&lt;span class="cat-skeleton cat-skeleton-short"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;button type="button" class="btn btn-primary" disabled aria-busy="true"&gt;Exportando…&lt;/button&gt;</code></pre>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+  <details>
+    <summary>Ver el JavaScript de la exportación</summary>
+    <pre tabindex="0" data-file="report.js"><code id="report-source"></code></pre>
+  </details>
 </section>
 <section id="notifications">
   <h2>Notificaciones</h2>

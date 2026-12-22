@@ -1131,6 +1131,14 @@ for (const suffix of ['', '-es'])
     await expect(page.locator('#export-state')).toContainText('100%');
     await expect(run).toBeEnabled();
     await expect(page.locator('#report-preview')).toBeHidden();
+    await expect(page.locator('#report-empty')).toBeHidden();
+    const link = page.locator('#report-download');
+    await expect(link).toBeVisible();
+    expect(decodeURIComponent(await link.getAttribute('href'))).toContain('Forma Studio,48%');
+    await expect(page.locator('#snippet')).toContainText('report.js');
+    await expect(page.locator('#report-source')).toContainText('encodeURIComponent');
+    await run.press('Enter');
+    await expect(link).toBeHidden();
   });
 
 for (const lang of ['en', 'es'])
@@ -1166,4 +1174,29 @@ for (const lang of ['en', 'es'])
     await page.goto(local('dist/nido-' + lang + '.html'));
     await expect(page.locator('#create')).toBeVisible();
     await expect(page.getByText('Nido review')).toBeVisible();
+  });
+
+for (const es of [false, true])
+  test('Visible active example and named close buttons ' + (es ? 'es' : 'en'), async ({ page }) => {
+    await page.goto(local('examples/playground/' + (es ? 'es' : 'index') + '.html') + '#modal');
+    const active = page.locator('#menu [aria-current=page]');
+    await expect(active).toHaveAttribute('href', '#modal');
+    if (page.viewportSize().width < 500) await expect(active).toBeInViewport({ ratio: 1 });
+    await page.goto(local('docs/alerts' + (es ? '-es' : '') + '.html'));
+    await page.check('#dismiss');
+    const alert = page.getByRole('button', {
+      name: es ? 'Cerrar alerta' : 'Close alert',
+      exact: true,
+    });
+    await expect(alert.locator('[aria-hidden=true]')).toHaveText('×');
+    await alert.press('Enter');
+    await expect(page.locator('#restore')).toBeFocused();
+    await page.click('#find-doc');
+    const close = page.getByRole('button', {
+      name: es ? 'Cerrar búsqueda' : 'Close search',
+      exact: true,
+    });
+    await expect(close.locator('[aria-hidden=true]')).toHaveText('×');
+    await close.press('Space');
+    await expect(page.locator('#find-doc')).toBeFocused();
   });

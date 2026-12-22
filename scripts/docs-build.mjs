@@ -100,6 +100,17 @@ function pageHtml(page, lang, classes, frameworkCSS) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'feedback') {
+    const block = body.match(/<!-- feedback-start -->([\s\S]*?)<!-- feedback-end -->/)[1];
+    const html = block.replace(/^  /gm, '').trim() + '\n<script defer src="report.js"></script>';
+    body = body
+      .replace('<code id="snippet"></code>', () => '<code id="snippet">' + escape(html) + '</code>')
+      .replace(
+        '<code id="report-source"></code>',
+        () =>
+          '<code id="report-source">' + escape(read('public/docs/feedback.js').trim()) + '</code>',
+      );
+  }
   if (key === 'feedback' && !frameworkCSS.includes('.cat-toasts')) {
     body = body.replace(
       /<!-- feedback-start -->[\s\S]*?<!-- feedback-end -->/,

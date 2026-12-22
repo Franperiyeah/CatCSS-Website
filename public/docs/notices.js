@@ -21,7 +21,10 @@ function renderNotice() {
         'aria-label',
         document.documentElement.lang === 'es' ? 'Cerrar alerta' : 'Close alert',
       );
-      close.textContent = '×';
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '×';
+      close.append(icon);
       preview.append(close);
     }
   } else {

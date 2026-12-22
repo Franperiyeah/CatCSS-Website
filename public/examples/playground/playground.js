@@ -58,6 +58,16 @@ for (const [category, id, title, , html] of catalog) {
   };
   get('pages').append(section);
 }
+function revealMenuItem() {
+  const menu = get('menu');
+  const active = menu.querySelector('[aria-current="page"]');
+  if (!active || active.hidden || menu.scrollWidth <= menu.clientWidth) return;
+  const item = active.getBoundingClientRect();
+  const bounds = menu.getBoundingClientRect();
+  if (item.left < bounds.left || item.right > bounds.right)
+    menu.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+}
+window.addEventListener('resize', revealMenuItem);
 function show() {
   const [category, id, title, intro] =
     catalog.find((x) => x[1] === location.hash.slice(1)) || catalog[0];
@@ -70,6 +80,7 @@ function show() {
     if (item.hash === '#' + id) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
+  revealMenuItem();
   for (const section of get('pages').children) section.hidden = section.dataset.page !== id;
 }
 function theme() {
@@ -133,6 +144,7 @@ get('filter').oninput = () => {
   for (const a of get('menu').querySelectorAll('a'))
     a.hidden = !clean(a.textContent).includes(clean(get('filter').value));
   for (const h of get('menu').querySelectorAll('h2')) h.hidden = Boolean(get('filter').value);
+  revealMenuItem();
 };
 document.querySelector('a[href="#main"]').onclick = (event) => {
   event.preventDefault();

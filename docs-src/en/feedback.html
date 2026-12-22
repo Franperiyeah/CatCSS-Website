@@ -3,55 +3,75 @@
   In Nido, a team can have no reports, be waiting for an export or have a report ready. Give each
   state a clear message and an appropriate next action.
 </p>
+
 <section id="demo">
-  <h2>Try a report export</h2>
+  <h2>Export the weekly report</h2>
   <p>
-    Try the notification and close it. Then simulate a two-second export. No files are created or
-    uploaded.
+    Try a notification or prepare the report. The two-second wait is simulated. The CSV contains
+    sample data from three Nido projects and is created in your browser.
   </p>
   <!-- feedback-start -->
-  <div class="cat-empty">
-    <strong>No reports yet</strong>
-    <p>Export your first report to share it with your team.</p>
-    <button
-      type="button"
-      class="btn btn-primary"
-      data-cat-toast="Report ready"
-      data-cat-dismiss-label="Dismiss notification"
-    >
-      Try notification
-    </button>
+  <div class="cat-panel cat-p-md" id="report" lang="en">
+    <div class="cat-cluster cat-justify-between">
+      <div class="cat-cluster">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#332850" />
+          <path d="M11 31V21h5v10zm9 0V12h5v19zm9 0V17h5v14z" fill="#ffb28e" />
+        </svg>
+        <div><small>STUDIO ALTO · NIDO</small><br /><strong>Project progress</strong></div>
+      </div>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        data-cat-toast="Weekly report notifications are working."
+        data-cat-dismiss-label="Dismiss notification"
+      >
+        Try notification
+      </button>
+    </div>
+    <div class="cat-mt-md">
+      <div class="cat-empty" id="report-empty">
+        <strong>No export yet</strong>
+        <span>Costa Brava · Forma Studio · Orbit®</span>
+      </div>
+      <div id="report-preview" hidden>
+        <label for="report-progress">Preparing CSV</label>
+        <progress
+          class="cat-progress cat-progress-lg"
+          id="report-progress"
+          value="0"
+          max="100"
+        ></progress>
+        <div aria-hidden="true">
+          <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
+        </div>
+      </div>
+      <div id="report-ready" hidden>
+        <div class="cat-cluster cat-justify-between cat-p-md">
+          <strong>nido.csv</strong><a id="report-download" download="nido.csv">Download CSV ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="cat-cluster cat-justify-between cat-mt-md">
+      <span id="export-state" role="status">3 projects · CSV</span>
+      <button type="button" class="btn btn-primary" id="try-export">Prepare report</button>
+    </div>
   </div>
   <div class="cat-toasts" role="status" aria-atomic="false"></div>
-  <label for="report-progress">Export progress</label>
-  <progress class="cat-progress cat-progress-lg" id="report-progress" value="0" max="100">
-    0%
-  </progress>
-  <p id="export-state" role="status">0%</p>
-  <div id="report-preview" hidden aria-hidden="true">
-    <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
-  </div>
-  <button type="button" class="btn btn-primary" id="try-export">Simulate export</button>
   <!-- feedback-end -->
 </section>
 <section id="markup">
-  <h2>Copy the states</h2>
+  <h2>Recreate the export</h2>
   <p>
-    This sample shows a fixed 60% snapshot. Load catcss.css and catcss.js for the notification. The
-    demo timer belongs to this guide. In an application, update value and the visible percentage
-    from your task.
+    Load catcss.css and catcss.js. Copy the HTML into the body and save the second block as
+    report.js next to your HTML. Studio previews the markup only. Open the saved page to run the
+    timer and download the file.
   </p>
-  <pre tabindex="0"><code id="snippet">&lt;div class="cat-empty"&gt;
-&lt;strong&gt;No reports yet&lt;/strong&gt;
-&lt;p&gt;Export your first report to share it with your team.&lt;/p&gt;
-&lt;button type="button" class="btn btn-primary" data-cat-toast="Report ready" data-cat-dismiss-label="Dismiss notification"&gt;Try notification&lt;/button&gt;
-&lt;/div&gt;
-&lt;div class="cat-toasts" role="status" aria-atomic="false"&gt;&lt;/div&gt;
-&lt;label for="report-progress"&gt;Export progress&lt;/label&gt;
-&lt;progress class="cat-progress cat-progress-lg" id="report-progress" value="60" max="100"&gt;60%&lt;/progress&gt;
-&lt;p&gt;60% · 3 of 5 files&lt;/p&gt;
-&lt;div aria-hidden="true"&gt;&lt;span class="cat-skeleton"&gt;&lt;/span&gt;&lt;span class="cat-skeleton cat-skeleton-short"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;button type="button" class="btn btn-primary" disabled aria-busy="true"&gt;Exporting…&lt;/button&gt;</code></pre>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+  <details>
+    <summary>Show the JavaScript for the export</summary>
+    <pre tabindex="0" data-file="report.js"><code id="report-source"></code></pre>
+  </details>
 </section>
 <section id="notifications">
   <h2>Notifications</h2>

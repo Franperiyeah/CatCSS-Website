@@ -310,8 +310,8 @@
   },
   "feedback": {
     "sample": "",
-    "es": "Pulsa Probar aviso. Cambia el texto de data-cat-toast y vuelve a probar. El botón de cierre tiene su propia etiqueta. Usa un único contenedor cat-toasts por página. El resto del ejemplo muestra cómo se ve una exportación al 60 %.",
-    "en": "Press Try notification. Change the data-cat-toast text and try again. The close button has its own label. Use one cat-toasts container per page. The remaining example shows an export at 60%."
+    "es": "Copia el ejemplo completo en demo.html. En la vista técnica abre el bloque de JavaScript y guárdalo como report.js en la misma carpeta. Abre demo.html, prepara el informe y descarga nido.csv.",
+    "en": "Copy the complete example into demo.html. In the technical view, open the JavaScript block and save it as report.js in the same folder. Open demo.html, prepare the report and download nido.csv."
   },
   "dashboard": {
     "sample": "",

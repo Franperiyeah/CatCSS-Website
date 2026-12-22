@@ -19,7 +19,7 @@
     t('Search CatCSS', 'Buscar en CatCSS') +
     '</label><button type="button" aria-label="' +
     t('Close search', 'Cerrar búsqueda') +
-    '">×</button></div><input id="lookup" type="search" autofocus autocomplete="off" placeholder="' +
+    '"><span aria-hidden="true">×</span></button></div><input id="lookup" type="search" autofocus autocomplete="off" placeholder="' +
     t('Try tabs, .btn or spacing', 'Prueba pestañas, .btn o espaciado') +
     '"><div id="lookup-count" role="status"></div><div id="lookup-results"></div>';
   document.body.append(dialog);
