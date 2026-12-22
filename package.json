@@ -24,6 +24,7 @@
     "test:a11y": "npm run build && node tests/accessibility.cjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.5.2",
     "catcss": "2.1.0"
   },
@@ -34,12 +35,12 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
-    "prettier": "3.10.3",
-    "prettier-plugin-astro": "1.1.2",
-    "typescript": "6.0.3",
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "postcss": "8.5.35",
-    "axe-core": "4.14.1"
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
   },
   "overrides": {
     "svgo": {
