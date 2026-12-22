@@ -12,12 +12,16 @@
     las flechas y pulsa Intro o Tab para insertar una clase, o toca la sugerencia. Esc cierra la
     lista.
   </p>
+  <!-- local-build -->
   <h3>Con npm y un empaquetador</h3>
   <p>
     Abre una terminal en la carpeta que contiene el archivo <code>package.json</code> de tu
-    aplicación. Instala la versión que se usa en esta guía.
+    aplicación. Instala la versión de npm indicada a continuación.
   </p>
-  <pre tabindex="0" data-file="Terminal"><code>npm install --save-exact catcss@2.0.0</code></pre>
+  <pre
+    tabindex="0"
+    data-file="Terminal"
+  ><code>npm install --save-exact catcss@{{npmVersion}}</code></pre>
   <p>
     Importa la hoja de estilos una sola vez en el archivo principal de la aplicación. La tarjeta
     solo necesita CSS. Añade la segunda línea si vas a usar pestañas, acordeones o diálogos de

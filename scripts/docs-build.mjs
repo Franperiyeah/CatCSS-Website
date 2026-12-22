@@ -94,12 +94,33 @@ const related = {
 const sharedScripts = ['guide.js', 'explore.js', 'search.js'];
 const link = (key, lang) =>
   '<a href="' + href(key, lang) + '">' + pages.find((p) => p.key === key)[lang] + '</a>';
-function pageHtml(page, lang, classes, frameworkCSS) {
+function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
   const es = lang === 'es',
     t = (en, sp) => (es ? sp : en),
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  const npmVersion = require('catcss/package.json').version;
+  const release = localBuild
+    ? t('a local CatCSS build', 'una compilación local de CatCSS')
+    : '<a href="https://www.npmjs.com/package/catcss/v/' +
+      npmVersion +
+      '">CatCSS ' +
+      npmVersion +
+      '</a>';
+  const notice = localBuild
+    ? '<p class="cat-panel cat-p-md">' +
+      t(
+        'Local preview. The download uses your local CSS. The npm command installs the version configured for this website.',
+        'Vista previa local. La descarga usa tu CSS local. El comando de npm instala la versión configurada para esta web.',
+      ) +
+      '</p>'
+    : '';
+  body = body
+    .replace('<!-- catcss-release -->', release)
+    .replaceAll('{{npmVersion}}', npmVersion)
+    .replace('<!-- local-build -->', notice);
+
   if (key === 'feedback') {
     const block = body.match(/<!-- feedback-start -->([\s\S]*?)<!-- feedback-end -->/)[1];
     const html = block.replace(/^  /gm, '').trim() + '\n<script defer src="report.js"></script>';
@@ -375,6 +396,7 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
     if (/^catcss[\w.-]*\.(css|js)$/.test(name))
       copyFileSync(directory + '/' + name, 'public/dist/' + name);
   const frameworkCSS = read(directory + '/catcss.css');
+  const localBuild = directory !== 'node_modules/catcss/dist';
 
   // Preserve the original FW-018 preview URLs without maintaining a second dashboard.
   for (const lang of ['en', 'es']) {
@@ -404,7 +426,7 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
   for (const lang of ['en', 'es'])
     for (const page of pages) {
       const file = href(page.key, lang);
-      const html = await prettier.format(pageHtml(page, lang, classes, frameworkCSS), {
+      const html = await prettier.format(pageHtml(page, lang, classes, frameworkCSS, localBuild), {
         ...settings,
         parser: 'html',
       });

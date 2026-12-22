@@ -1,5 +1,8 @@
+import catcss from 'catcss/package.json' with { type: 'json' };
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+const catcssVersion = catcss.version;
+
 test('CatCSS loads, switches languages and remembers the theme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
@@ -42,12 +45,14 @@ test('Stable npm install and getting started in both languages', async ({ page }
     await page.goto(path);
     await expect(page.locator('.version')).toHaveAttribute(
       'href',
-      'https://www.npmjs.com/package/catcss/v/2.0.0',
+      'https://www.npmjs.com/package/catcss/v/' + catcssVersion,
     );
     await page.click('#install');
     await expect(page.locator('body')).toHaveAttribute('data-copied', 'npm install catcss');
     await page.click('.install a');
-    await expect(page.locator('main')).toContainText('npm install --save-exact catcss@2.0.0');
+    await expect(page.locator('main')).toContainText(
+      'npm install --save-exact catcss@' + catcssVersion,
+    );
     await expect(page.locator('main a[download]')).toHaveAttribute(
       'href',
       '../dist/catcss.min.css',

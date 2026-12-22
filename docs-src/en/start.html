@@ -11,12 +11,16 @@
     responsive options. Press Ctrl + Space to open the list. Use the arrow keys and press Enter or
     Tab to insert a class, or tap a suggestion. Escape closes the list.
   </p>
+  <!-- local-build -->
   <h3>With npm and a bundler</h3>
   <p>
-    Open a terminal in the folder containing your app’s <code>package.json</code>. Install the
-    version used in this guide.
+    Open a terminal in the folder containing your app’s <code>package.json</code>. Install the npm
+    version shown below.
   </p>
-  <pre tabindex="0" data-file="Terminal"><code>npm install --save-exact catcss@2.0.0</code></pre>
+  <pre
+    tabindex="0"
+    data-file="Terminal"
+  ><code>npm install --save-exact catcss@{{npmVersion}}</code></pre>
   <p>
     Import the stylesheet once in your app entry point. The card only needs CSS. Add the second line
     for CatCSS tabs, accordions or dialogs.
