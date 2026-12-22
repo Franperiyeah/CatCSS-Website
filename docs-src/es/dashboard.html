@@ -1,0 +1,52 @@
+<h1>Paneles de control</h1>
+<p>
+  Empieza por una pregunta. Nido ayuda al equipo a decidir qué revisar hoy. Las cifras resumen todo
+  el equipo y se mantienen al filtrar la lista de proyectos.
+</p>
+<section id="demo">
+  <h2>Explora Nido</h2>
+  <p>
+    Prueba la segunda página, filtra por estado y cambia el tema. Los seis proyectos son datos de
+    ejemplo. Al recargar se restablece la vista.
+  </p>
+  <!-- nido-link -->
+</section>
+<section id="markup">
+  <h2>Tu primera métrica</h2>
+  <p>
+    Incluye una etiqueta, un valor y un periodo de comparación. Una subida puede ser buena para las
+    tareas cerradas y mala para las vencidas. Elige el color según lo que signifique el cambio.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;div class="cat-stats"&gt;
+  &lt;div class="cat-stat cat-panel"&gt;
+    Tareas cerradas
+    &lt;strong class="cat-stat-value"&gt;128&lt;/strong&gt;
+    &lt;span class="cat-trend cat-positive"&gt;↑ 12% vs. semana anterior&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="layout">
+  <h2>Distribución</h2>
+  <p>
+    Dale a <code>.cat-dashboard</code> dos hijos. Coloca un nav con
+    <code>.cat-sidebar</code> primero y después main. Desde 60rem la navegación se coloca al lado.
+    Ajusta <code>--cat-sidebar-width</code> para cambiar su ancho predeterminado de 14rem.
+  </p>
+  <p>
+    <code>.cat-page-header</code> alinea el título con un grupo de acciones. Agrúpalas en
+    <code>.cat-toolbar</code>.
+  </p>
+</section>
+<section id="states">
+  <h2>Estado y actividad</h2>
+  <p>
+    Combina <code>.cat-status</code> con <code>.cat-positive</code> o <code>.cat-attention</code>.
+    Escribe siempre el estado. Añade <code>.cat-presence</code> al avatar e indica la disponibilidad
+    con texto. Usa una lista ordenada con <code>.cat-timeline</code> para los eventos recientes.
+  </p>
+  <p>
+    <code>.cat-pagination</code> da estilo a botones o enlaces. Usa aria-current="page" en la página
+    activa. Tu aplicación gestiona los filtros y los datos. Nido vuelve a la primera página al
+    cambiar de filtro.
+  </p>
+</section>

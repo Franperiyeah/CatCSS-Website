@@ -94,13 +94,31 @@ const related = {
 const sharedScripts = ['guide.js', 'explore.js', 'search.js'];
 const link = (key, lang) =>
   '<a href="' + href(key, lang) + '">' + pages.find((p) => p.key === key)[lang] + '</a>';
-function pageHtml(page, lang, classes) {
+function pageHtml(page, lang, classes, frameworkCSS) {
   const es = lang === 'es',
     t = (en, sp) => (es ? sp : en),
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
-  if (key === 'feedback' && !read('node_modules/catcss/dist/catcss.css').includes('.cat-toasts')) {
+  if (key === 'dashboard') {
+    const supported = frameworkCSS.includes('.cat-dashboard');
+    body = body.replace(
+      '<!-- nido-link -->',
+      supported
+        ? '<a class="btn btn-primary" href="../dist/nido-' +
+            lang +
+            '.html">' +
+            t('Open Nido', 'Abrir Nido') +
+            '</a>'
+        : '<p>' +
+            t(
+              'The full demo requires the CatCSS 2.1 development build.',
+              'La demo completa requiere la versión de desarrollo de CatCSS 2.1.',
+            ) +
+            '</p>',
+    );
+  }
+  if (key === 'feedback' && !frameworkCSS.includes('.cat-toasts')) {
     body = body.replace(
       /<!-- feedback-start -->[\s\S]*?<!-- feedback-end -->/,
       () =>
@@ -119,7 +137,7 @@ function pageHtml(page, lang, classes) {
       '<code id="snippet"></code>',
       () => '<code id="snippet">' + escape(sample) + '</code>',
     );
-    if (!read('node_modules/catcss/dist/catcss.css').includes('.cat-dropdown-panel'))
+    if (!frameworkCSS.includes('.cat-dropdown-panel'))
       body = body.replace(
         block,
         () =>
@@ -137,7 +155,7 @@ function pageHtml(page, lang, classes) {
       '<code id="snippet"></code>',
       () => '<code id="snippet">' + escape(sample.replace(/^  /gm, '')) + '</code>',
     );
-    if (!read('node_modules/catcss/dist/catcss.css').includes('.cat-table-scroll')) {
+    if (!frameworkCSS.includes('.cat-table-scroll')) {
       body = body.replace(
         sample,
         () =>
@@ -151,7 +169,7 @@ function pageHtml(page, lang, classes) {
     }
   }
   if (key === 'forms') {
-    const supported = read('node_modules/catcss/dist/catcss.css').includes('.cat-switch');
+    const supported = frameworkCSS.includes('.cat-switch');
     body = body.replace(/<section id="project">[\s\S]*?<\/section>/, (section) => {
       if (!supported) return '';
       const sample = section
@@ -363,13 +381,21 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
   for (const name of readdirSync(directory))
     if (/^catcss[\w.-]*\.(css|js)$/.test(name))
       copyFileSync(directory + '/' + name, 'public/dist/' + name);
+  const frameworkCSS = read(directory + '/catcss.css');
+  if (frameworkCSS.includes('.cat-dashboard')) {
+    for (const lang of ['en', 'es'])
+      copyFileSync(
+        'docs-src/' + lang + '/nido-dashboard.html',
+        'public/dist/nido-' + lang + '.html',
+      );
+  }
   const classes = utilityRules();
   const settings = JSON.parse(read('.prettierrc'));
   const outputs = new Map();
   for (const lang of ['en', 'es'])
     for (const page of pages) {
       const file = href(page.key, lang);
-      const html = await prettier.format(pageHtml(page, lang, classes), {
+      const html = await prettier.format(pageHtml(page, lang, classes, frameworkCSS), {
         ...settings,
         parser: 'html',
       });
@@ -423,4 +449,5 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
   );
   console.log('Generated ' + outputs.size + ' HTML pages and the search index.');
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await buildDocs();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await buildDocs(process.argv[2]);

@@ -356,6 +356,11 @@
         "scripts": ["../dist/catcss.js", "samples.js"]
       },
       {
+        "key": "dashboard",
+        "en": "Dashboards",
+        "es": "Paneles de control"
+      },
+      {
         "key": "workspace",
         "en": "Project panels",
         "es": "Paneles de proyecto",

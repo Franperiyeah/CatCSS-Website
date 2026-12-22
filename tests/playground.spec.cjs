@@ -1132,3 +1132,38 @@ for (const suffix of ['', '-es'])
     await expect(run).toBeEnabled();
     await expect(page.locator('#report-preview')).toBeHidden();
   });
+
+for (const lang of ['en', 'es'])
+  test('Nido dashboard ' + lang, async ({ page }) => {
+    await page.goto(local('docs/dashboard' + (lang === 'es' ? '-es' : '') + '.html'));
+    const link = page.locator('#demo a[href*="nido-"]');
+    if (
+      !require('node:fs')
+        .readFileSync('node_modules/catcss/dist/catcss.css', 'utf8')
+        .includes('.cat-dashboard')
+    ) {
+      await expect(link).toHaveCount(0);
+      return;
+    }
+    await link.click();
+    await expect(page.locator('tbody tr:visible')).toHaveCount(3);
+    if (page.viewportSize().width < 500) {
+      const region = page.locator('.cat-table-scroll');
+      await region.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    }
+    await page.locator('.cat-pagination button').last().click();
+    await expect(page.getByText('Vega')).toBeVisible();
+    await page.locator('#filters button').last().click();
+    await expect(page.locator('tbody tr:visible')).toHaveCount(2);
+    await expect(page.locator('.cat-pagination button:visible')).toHaveCount(1);
+    await expect(page.locator('#count')).toContainText('1–2');
+    const theme = page.locator('#theme');
+    const previous = await theme.getAttribute('aria-pressed');
+    await theme.click();
+    await expect(theme).not.toHaveAttribute('aria-pressed', previous);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  });

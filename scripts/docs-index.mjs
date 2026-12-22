@@ -38,6 +38,8 @@ const concepts = {
     'dropdown desplegable account cuenta menú menu cat-dropdown cat-dropdown-panel cat-dropdown-end cat-dropdown-up cat-dropdown-group',
   feedback:
     'toast aviso notificación notification loading carga progreso progress cat-toasts cat-toast cat-skeleton cat-skeleton-short cat-progress-lg cat-empty aria-busy',
+  dashboard:
+    'nido dashboard panel estadísticas métricas paginación sidebar cat-dashboard cat-sidebar cat-stat cat-stats cat-stat-value cat-pagination cat-toolbar cat-trend cat-status cat-positive cat-attention cat-presence cat-timeline cat-page-header',
   tables:
     'tabla table responsive cat-table cat-table-scroll cat-table-compact cat-table-striped cat-table-number cat-table-hover',
   forms: 'validación validation email correo error input',

@@ -1,0 +1,52 @@
+<h1>Dashboards</h1>
+<p>
+  Start with a question. Nido helps a team decide what to review today. The totals cover the whole
+  team. Filtering the project list leaves those totals unchanged.
+</p>
+<section id="demo">
+  <h2>Explore Nido</h2>
+  <p>
+    Try the second page, filter by status and change the theme. The six projects are sample data.
+    Reloading resets the view.
+  </p>
+  <!-- nido-link -->
+</section>
+<section id="markup">
+  <h2>Your first metric</h2>
+  <p>
+    Use a label, a value and a comparison period. An increase can be good for completed tasks and
+    bad for overdue tasks. Choose the tone accordingly.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;div class="cat-stats"&gt;
+  &lt;div class="cat-stat cat-panel"&gt;
+    Tasks closed
+    &lt;strong class="cat-stat-value"&gt;128&lt;/strong&gt;
+    &lt;span class="cat-trend cat-positive"&gt;↑ 12% vs. last week&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section id="layout">
+  <h2>Page layout</h2>
+  <p>
+    Give <code>.cat-dashboard</code> two children. Place a nav with <code>.cat-sidebar</code> first,
+    then main. From 60rem the navigation moves to the side. Set <code>--cat-sidebar-width</code> to
+    change its default width of 14rem.
+  </p>
+  <p>
+    <code>.cat-page-header</code> aligns the title with a group of actions. Wrap the actions in
+    <code>.cat-toolbar</code>.
+  </p>
+</section>
+<section id="states">
+  <h2>Status and activity</h2>
+  <p>
+    Pair <code>.cat-status</code> with <code>.cat-positive</code> or <code>.cat-attention</code>.
+    Always name the state. Add <code>.cat-presence</code> to an avatar and include the availability
+    in text. Use an ordered list with <code>.cat-timeline</code> for recent events.
+  </p>
+  <p>
+    <code>.cat-pagination</code> styles page buttons or links. Set aria-current="page" on the active
+    page. Your app handles filtering and data updates. Nido resets to page one after a filter
+    change.
+  </p>
+</section>

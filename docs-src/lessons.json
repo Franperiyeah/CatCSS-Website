@@ -312,5 +312,10 @@
     "sample": "",
     "es": "Pulsa Probar aviso. Cambia el texto de data-cat-toast y vuelve a probar. El botón de cierre tiene su propia etiqueta. Usa un único contenedor cat-toasts por página. El resto del ejemplo muestra cómo se ve una exportación al 60 %.",
     "en": "Press Try notification. Change the data-cat-toast text and try again. The close button has its own label. Use one cat-toasts container per page. The remaining example shows an export at 60%."
+  },
+  "dashboard": {
+    "sample": "",
+    "es": "Copia el ejemplo y sustituye 128 por tus datos. Añade otra tarjeta dentro de cat-stats. Estrecha la ventana y observa cómo se reorganizan las columnas. En Nido, pulsa Finalizados y comprueba que solo quedan dos proyectos.",
+    "en": "Copy the example and replace 128 with your own data. Add another card inside cat-stats. Narrow the window and watch the columns rearrange. In Nido, select Done to see the two completed projects."
   }
 }
