@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-const site = process.env.CATCSS_SITE_URL?.trim().replace(/\/$/, '');
+const site =
+  process.env.CATCSS_SITE_URL?.trim().replace(/\/$/, '') ||
+  (process.env.VERCEL_ENV === 'production' ? 'https://catcss.org' : undefined);
 const preview = process.env.VERCEL_ENV === 'preview';
 const paths = [];
 const clean = (s) =>

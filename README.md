@@ -15,7 +15,7 @@ Run `npm run test:a11y` for the full guide and playground audit. Review incomple
 
 ## Production URL
 
-Set `CATCSS_SITE_URL` to the public HTTPS origin in the hosting environment before running `npm run build`. The website is designed to be served from the domain root. Without this setting the homepages omit canonical URLs and social images. Configure your host to serve `/404.html` with HTTP status 404 for missing pages.
+Vercel production defaults to `https://catcss.org`. An explicit `CATCSS_SITE_URL` takes precedence. For other hosts, set `CATCSS_SITE_URL` to the public HTTPS origin in the hosting environment before running `npm run build`. The website is designed to be served from the domain root. Without this setting the homepages omit canonical URLs and social images. Configure your host to serve `/404.html` with HTTP status 404 for missing pages.
 
 ## Write a blog post
 

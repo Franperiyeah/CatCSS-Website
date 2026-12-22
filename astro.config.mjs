@@ -3,10 +3,13 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 const runtime =
-  /** @type {typeof globalThis & { process: { env: { CATCSS_SITE_URL?: string } } }} */ (
+  /** @type {typeof globalThis & { process: { env: { CATCSS_SITE_URL?: string, VERCEL_ENV?: string } } }} */ (
     globalThis
   );
-const origin = runtime.process.env.CATCSS_SITE_URL?.trim();
+const env = runtime.process.env;
+const origin =
+  env.CATCSS_SITE_URL?.trim() ||
+  (env.VERCEL_ENV === 'production' ? 'https://catcss.org' : undefined);
 if (
   origin &&
   (new URL(origin).protocol !== 'https:' || new URL(origin).origin !== origin.replace(/\/$/, ''))
