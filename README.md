@@ -32,3 +32,11 @@ Run `npm ci`, `npm run check`, `npm test`, `npm run audit:site` and `npm run tes
 Use the repository root, Node 24.x, and the settings in `vercel.json`. The build runs the npm lifecycle so generated documentation and postbuild metadata are included. Preserve .html URLs. Use `main` for production and test `develop` as a preview. Check which commit is on main before connecting a public domain. Set `CATCSS_SITE_URL` to the final HTTPS origin in Production and rebuild to enable the sitemap, canonical URLs, RSS links and social cards. Preview builds set noindex, which does not restrict access. Keep unpublished posts marked as drafts.
 
 Before promoting a build, check both languages, /docs/buttons-es.html#access, Studio, /es/blog/rss.xml, /sitemap.xml and an unknown URL. Confirm a real 404 response. If necessary restore the previous production deployment and revert the change in Git.
+
+## Website analytics
+
+Enable Web Analytics for the website project in Vercel. Production builds for
+`https://catcss.org` load Web Analytics and Speed Insights on top-level pages,
+including the static guides and examples. The 404 page, embedded previews,
+local builds and Vercel previews skip measurement. Both integrations strip query
+strings and fragments from the event URL. No custom events are sent.

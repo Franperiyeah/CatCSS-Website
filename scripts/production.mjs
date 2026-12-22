@@ -1,8 +1,33 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { build } from 'esbuild';
 const site =
   process.env.CATCSS_SITE_URL?.trim().replace(/\/$/, '') ||
   (process.env.VERCEL_ENV === 'production' ? 'https://catcss.org' : undefined);
 const preview = process.env.VERCEL_ENV === 'preview';
+const metrics = process.env.VERCEL_ENV === 'production' && site === 'https://catcss.org';
+if (metrics) {
+  await build({
+    stdin: { contents: readFileSync('scripts/metrics.js', 'utf8'), sourcefile: 'metrics.js' },
+    plugins: [
+      {
+        name: 'vercel-sdk',
+        setup(build) {
+          build.onResolve({ filter: /^@vercel\// }, ({ path }) => ({
+            path: import.meta.resolve(path),
+            namespace: 'sdk',
+          }));
+          build.onLoad({ filter: /.*/, namespace: 'sdk' }, ({ path }) => ({
+            contents: readFileSync(new URL(path), 'utf8'),
+          }));
+        },
+      },
+    ],
+    outfile: 'dist/catcss-metrics.js',
+    bundle: true,
+    minify: true,
+    define: { 'process.env.NODE_ENV': '"production"' },
+  });
+}
 const paths = [];
 const clean = (s) =>
   s
@@ -24,6 +49,8 @@ for (const file of readdirSync('dist', { recursive: true }).sort()) {
   const es = html.includes('lang="es"') && /<html[^>]*lang="es"/.test(html);
   const canonical = guide || example ? path : path.replace(/index\.html$/, '');
   const tags = [];
+  if (metrics && path !== '/404.html')
+    tags.push('<script defer src="/catcss-metrics.js"></script>');
   if (!example && path !== '/404.html') paths.push(canonical);
   if (guide || example) {
     const title = clean(html.match(/<title>(.*?)<\/title>/s)[1]);
