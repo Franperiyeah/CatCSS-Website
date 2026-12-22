@@ -1086,3 +1086,25 @@ for (const suffix of ['', '-es'])
       await expect(region).toHaveCount(0);
     }
   });
+
+for (const suffix of ['', '-es'])
+  test('Dropdown guide ' + (suffix || 'en'), async ({ page }) => {
+    await page.goto(local('docs/dropdowns' + suffix + '.html'));
+    await expect(page.locator('#snippet')).toContainText('cat-dropdown-group');
+    const triggers = page.locator('#demo details.cat-dropdown > summary');
+    if (
+      !require('node:fs')
+        .readFileSync('node_modules/catcss/dist/catcss.css', 'utf8')
+        .includes('.cat-dropdown-panel')
+    ) {
+      await expect(triggers).toHaveCount(0);
+      return;
+    }
+    await expect(triggers).toHaveCount(2);
+    await triggers.first().press('ArrowDown');
+    await expect(page.locator('#demo .cat-dropdown-panel a').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(triggers.first()).toBeFocused();
+    await triggers.last().click();
+    await expect(page.locator('#demo .cat-dropdown-panel').last()).toBeInViewport();
+  });

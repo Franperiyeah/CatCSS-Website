@@ -1,0 +1,54 @@
+<h1>Dropdowns</h1>
+<p>
+  Keep frequent actions visible and group secondary links under a short label. In Nido, opening a
+  project is the primary action. Account links and project settings can stay folded away.
+</p>
+<section id="demo">
+  <h2>Account and project actions</h2>
+  <p>Try both controls. These links lead to sections of this guide.</p>
+  <!-- dropdown-start -->
+  <details class="cat-dropdown">
+    <summary class="btn btn-primary">My account</summary>
+    <div class="cat-dropdown-panel">
+      <a href="#keyboard">Keyboard shortcuts</a><a href="#position">Display settings</a>
+    </div>
+  </details>
+  <div class="cat-dropdown-group">
+    <a class="btn btn-primary" href="#markup">View code</a>
+    <details class="cat-dropdown cat-dropdown-end">
+      <summary class="btn btn-secondary">More</summary>
+      <div class="cat-dropdown-panel">
+        <a href="#position">Placement</a><a href="#keyboard">Keyboard</a>
+      </div>
+    </details>
+  </div>
+  <!-- dropdown-end -->
+</section>
+<section id="markup">
+  <h2>HTML example</h2>
+  <p>
+    Load catcss.css and include catcss.js once with defer. The native summary opens the details
+    element even without scripts. Replace the example links before using them on another page.
+  </p>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+</section>
+<section id="position">
+  <h2>Placement</h2>
+  <p>
+    Add <code>.cat-dropdown-end</code> to details near the right edge in a left-to-right layout. Use
+    <code>.cat-dropdown-up</code> near the bottom. With JavaScript, the panel opens upward when it
+    fits better there. Check that containers with overflow do not clip the panel.
+  </p>
+  <p>
+    Inside a navbar, place details in a list item. Group a main link and a dropdown with
+    <code>.cat-dropdown-group</code>.
+  </p>
+</section>
+<section id="keyboard">
+  <h2>Keyboard</h2>
+  <p>
+    Use Tab to reach the trigger and Enter or Space to open it. With CatCSS JavaScript, the arrow
+    keys cycle through links and enabled buttons. Home and End jump to the first and last actions.
+    Escape returns focus to the trigger. Clicking or moving focus outside closes the panel.
+  </p>
+</section>

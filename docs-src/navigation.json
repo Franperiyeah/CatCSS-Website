@@ -302,6 +302,12 @@
         "scripts": ["../dist/catcss.js", "samples.js"]
       },
       {
+        "key": "dropdowns",
+        "en": "Dropdowns",
+        "es": "Desplegables",
+        "scripts": ["../dist/catcss.js"]
+      },
+      {
         "key": "navbar",
         "en": "Navigation bar",
         "es": "Barra de navegación",

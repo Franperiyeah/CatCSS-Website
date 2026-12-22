@@ -100,6 +100,25 @@ function pageHtml(page, lang, classes) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'dropdowns') {
+    const block = body.match(/<!-- dropdown-start -->[\s\S]*?<!-- dropdown-end -->/)[0];
+    const sample = block.split('\n').slice(1, -1).join('\n').replace(/^  /gm, '');
+    body = body.replace(
+      '<code id="snippet"></code>',
+      () => '<code id="snippet">' + escape(sample) + '</code>',
+    );
+    if (!read('node_modules/catcss/dist/catcss.css').includes('.cat-dropdown-panel'))
+      body = body.replace(
+        block,
+        () =>
+          '<p>' +
+          t(
+            'Live demo requires the CatCSS 2.1 development build.',
+            'La demo requiere la versión de desarrollo de CatCSS 2.1.',
+          ) +
+          '</p>',
+      );
+  }
   if (key === 'tables') {
     const sample = body.match(/<div class="cat-table-scroll"[\s\S]*?<\/div>/)[0];
     body = body.replace(

@@ -1,0 +1,57 @@
+<h1>Desplegables</h1>
+<p>
+  Mantén visibles las acciones frecuentes y agrupa los enlaces secundarios bajo una etiqueta breve.
+  En Nido, abrir el proyecto es la acción principal. Los enlaces de cuenta y los ajustes pueden
+  quedar recogidos.
+</p>
+<section id="demo">
+  <h2>Cuenta y acciones del proyecto</h2>
+  <p>Prueba los dos controles. Los enlaces llevan a apartados de esta guía.</p>
+  <!-- dropdown-start -->
+  <details class="cat-dropdown">
+    <summary class="btn btn-primary">Mi cuenta</summary>
+    <div class="cat-dropdown-panel">
+      <a href="#keyboard">Atajos de teclado</a><a href="#position">Ajustes de visualización</a>
+    </div>
+  </details>
+  <div class="cat-dropdown-group">
+    <a class="btn btn-primary" href="#markup">Ver código</a>
+    <details class="cat-dropdown cat-dropdown-end">
+      <summary class="btn btn-secondary">Más</summary>
+      <div class="cat-dropdown-panel">
+        <a href="#position">Posición</a><a href="#keyboard">Teclado</a>
+      </div>
+    </details>
+  </div>
+  <!-- dropdown-end -->
+</section>
+<section id="markup">
+  <h2>Ejemplo HTML</h2>
+  <p>
+    Carga catcss.css e incluye catcss.js una sola vez con defer. El elemento summary abre details
+    incluso sin scripts. Sustituye los enlaces de ejemplo antes de usarlos en otra página.
+  </p>
+  <pre tabindex="0"><code id="snippet"></code></pre>
+</section>
+<section id="position">
+  <h2>Posición</h2>
+  <p>
+    Añade <code>.cat-dropdown-end</code> a details cerca del borde derecho en diseños de izquierda a
+    derecha. Usa <code>.cat-dropdown-up</code> cerca del borde inferior. Con JavaScript, el panel se
+    abre hacia arriba si hay más espacio allí. Comprueba que los contenedores con overflow no
+    recorten el panel.
+  </p>
+  <p>
+    Dentro de una barra de navegación, coloca details en un elemento de lista. Agrupa el enlace
+    principal y el desplegable con <code>.cat-dropdown-group</code>.
+  </p>
+</section>
+<section id="keyboard">
+  <h2>Teclado</h2>
+  <p>
+    Usa Tab para llegar al control e Intro o Espacio para abrirlo. Con el JavaScript de CatCSS, las
+    flechas recorren los enlaces y botones habilitados. Inicio y Fin saltan a la primera y última
+    acción. Escape devuelve el foco al control. El panel se cierra al hacer clic o mover el foco
+    fuera.
+  </p>
+</section>
