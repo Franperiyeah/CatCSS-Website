@@ -22,6 +22,10 @@
   function apply() {
     document.documentElement.dataset.catTheme =
       prefs.theme === 'system' ? (scheme.matches ? 'dark' : 'light') : prefs.theme;
+    $('#theme-switch')?.setAttribute(
+      'aria-pressed',
+      String(document.documentElement.dataset.catTheme === 'dark'),
+    );
     document.body.classList.toggle('compact', prefs.compact);
     document
       .querySelectorAll('[data-name]')
@@ -40,6 +44,11 @@
   }
   scheme.addEventListener('change', apply);
   apply();
+  $('#theme-switch')?.addEventListener('click', () => {
+    prefs.theme = document.documentElement.dataset.catTheme === 'dark' ? 'light' : 'dark';
+    set('prefs', prefs);
+    apply();
+  });
   if ($('#settings')) {
     $('#alias').value = prefs.alias;
     $('#theme').value = prefs.theme;
@@ -92,19 +101,48 @@
     }
     custom.forEach(add);
     for (const c of rows.querySelectorAll('input')) c.checked = states[c.dataset.task] ?? c.checked;
+    const size = 5;
+    let page = 0;
     function update() {
+      const matches = [];
       let count = 0;
       for (const c of rows.querySelectorAll('input')) {
         states[c.dataset.task] = c.checked;
         if (c.checked) count++;
-        c.closest('label').hidden =
-          filter.value === 'done' ? !c.checked : filter.value === 'open' && c.checked;
+        const row = c.closest('label');
+        row.hidden = true;
+        if (filter.value === 'all' || (filter.value === 'done' ? c.checked : !c.checked))
+          matches.push(row);
       }
+      const total = Math.ceil(matches.length / size);
+      page = Math.max(0, Math.min(page, total - 1));
+      matches.slice(page * size, (page + 1) * size).forEach((row) => (row.hidden = false));
+      $('#task-pages').hidden = total < 2;
+      $('#task-page').textContent = page + 1 + ' / ' + total;
+      $('#task-prev').disabled = page === 0;
+      $('#task-next').disabled = page >= total - 1;
       $('#count').textContent =
         count + ' / ' + rows.children.length + t(' complete', ' completadas');
       set('checks', states);
     }
-    rows.onchange = filter.onchange = update;
+    rows.onchange = (event) => {
+      update();
+      if (event.target.closest('label').hidden) filter.focus();
+    };
+    filter.onchange = () => {
+      page = 0;
+      update();
+    };
+    for (const [id, delta] of [
+      ['#task-prev', -1],
+      ['#task-next', 1],
+    ]) {
+      $(id).onclick = () => {
+        page += delta;
+        update();
+        rows.querySelector('label:not([hidden]) input')?.focus();
+      };
+    }
     update();
     $('#create').onclick = () => dialog.showModal();
     $('#dismiss').onclick = () => dialog.close();
@@ -120,6 +158,7 @@
       custom.push(data);
       set('custom', custom);
       filter.value = 'all';
+      page = 0;
       update();
       dialog.close();
       e.target.reset();

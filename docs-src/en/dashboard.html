@@ -1,15 +1,38 @@
 <h1>Dashboards</h1>
 <p>
-  Start with a question. Nido helps a team decide what to review today. The totals cover the whole
-  team. Filtering the project list leaves those totals unchanged.
+  Studio Alto tracks three client projects in Nido. The project cards show progress and deadlines.
+  The task list shows what needs doing next.
 </p>
 <section id="demo">
   <h2>Explore Nido</h2>
+  <a class="nido-card" href="../examples/templates/dashboard.html">
+    <img
+      src="assets/nido/dashboard.jpg"
+      alt="Studio Alto dashboard with project covers, tasks and weekly deliveries"
+    />
+    <strong>Open the interactive dashboard →</strong></a
+  >
   <p>
-    Try the second page, filter by status and change the theme. The six projects are sample data.
-    Reloading resets the view.
+    Create a task for Costa Brava, mark it complete and filter by completed tasks. Preferences and
+    tasks stay in this browser when local storage is available. The weekly chart uses example data.
   </p>
-  <!-- nido-link -->
+</section>
+<section id="project-card">
+  <h2>Build a project card</h2>
+  <p>
+    CatCSS provides the panel, spacing, avatars and progress bar. Nido sets its palette and
+    typography in nido.css, adds the cover illustrations and handles tasks in nido.js. This compact
+    example works with CatCSS alone.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;article class="cat-panel cat-p-md"&gt;
+  &lt;div class="cat-cluster cat-justify-between"&gt;
+    &lt;strong&gt;Costa Brava&lt;/strong&gt;
+    &lt;span&gt;75%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Art direction&lt;/p&gt;
+  &lt;progress class="cat-progress" aria-label="Costa Brava"
+    value="75" max="100"&gt;75%&lt;/progress&gt;
+&lt;/article&gt;</code></pre>
 </section>
 <section id="markup">
   <h2>Your first metric</h2>
@@ -17,7 +40,7 @@
     Use a label, a value and a comparison period. An increase can be good for completed tasks and
     bad for overdue tasks. Choose the tone accordingly.
   </p>
-  <pre tabindex="0"><code id="snippet">&lt;div class="cat-stats"&gt;
+  <pre tabindex="0"><code class="metric-example">&lt;div class="cat-stats"&gt;
   &lt;div class="cat-stat cat-panel"&gt;
     Tasks closed
     &lt;strong class="cat-stat-value"&gt;128&lt;/strong&gt;

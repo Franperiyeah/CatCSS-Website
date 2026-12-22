@@ -100,24 +100,6 @@ function pageHtml(page, lang, classes, frameworkCSS) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
-  if (key === 'dashboard') {
-    const supported = frameworkCSS.includes('.cat-dashboard');
-    body = body.replace(
-      '<!-- nido-link -->',
-      supported
-        ? '<a class="btn btn-primary" href="../dist/nido-' +
-            lang +
-            '.html">' +
-            t('Open Nido', 'Abrir Nido') +
-            '</a>'
-        : '<p>' +
-            t(
-              'The full demo requires the CatCSS 2.1 development build.',
-              'La demo completa requiere la versión de desarrollo de CatCSS 2.1.',
-            ) +
-            '</p>',
-    );
-  }
   if (key === 'feedback' && !frameworkCSS.includes('.cat-toasts')) {
     body = body.replace(
       /<!-- feedback-start -->[\s\S]*?<!-- feedback-end -->/,
@@ -382,12 +364,28 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
     if (/^catcss[\w.-]*\.(css|js)$/.test(name))
       copyFileSync(directory + '/' + name, 'public/dist/' + name);
   const frameworkCSS = read(directory + '/catcss.css');
-  if (frameworkCSS.includes('.cat-dashboard')) {
-    for (const lang of ['en', 'es'])
-      copyFileSync(
-        'docs-src/' + lang + '/nido-dashboard.html',
-        'public/dist/nido-' + lang + '.html',
-      );
+
+  // Preserve the original FW-018 preview URLs without maintaining a second dashboard.
+  for (const lang of ['en', 'es']) {
+    const es = lang === 'es';
+    const target = '../examples/templates/dashboard' + (es ? '-es' : '') + '.html';
+    const label = es ? 'Abrir Nido' : 'Open Nido';
+    writeFileSync(
+      'public/dist/nido-' + lang + '.html',
+      '<!doctype html><html lang="' +
+        lang +
+        '"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="description" content="' +
+        label +
+        '"><meta http-equiv="refresh" content="0;url=' +
+        target +
+        '"><title>' +
+        label +
+        ' · CatCSS</title></head><body><a href="' +
+        target +
+        '">' +
+        label +
+        '</a></body></html>',
+    );
   }
   const classes = utilityRules();
   const settings = JSON.parse(read('.prettierrc'));

@@ -1053,3 +1053,36 @@ form button {
     display: none;
   }
 }
+
+#task-pages[hidden] {
+  display: none;
+}
+#task-pages:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#theme-switch,
+#task-pages button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+#theme-switch:hover,
+#task-pages button:enabled:hover {
+  background: var(--tint);
+}
+#task-pages button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#task-page {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}

@@ -315,7 +315,7 @@
   },
   "dashboard": {
     "sample": "",
-    "es": "Copia el ejemplo y sustituye 128 por tus datos. Añade otra tarjeta dentro de cat-stats. Estrecha la ventana y observa cómo se reorganizan las columnas. En Nido, pulsa Finalizados y comprueba que solo quedan dos proyectos.",
-    "en": "Copy the example and replace 128 with your own data. Add another card inside cat-stats. Narrow the window and watch the columns rearrange. In Nido, select Done to see the two completed projects."
+    "es": "Abre Nido y busca Costa Brava. En el ejemplo, cambia a 90 tanto el porcentaje visible como el valor de progress. Duplica el artículo y usa el nombre de otro proyecto en el título y en aria-label.",
+    "en": "Open Nido and find Costa Brava. In the example, change both the visible percentage and the progress value to 90. Duplicate the article and use the name of a second project in its heading and aria-label."
   }
 }

@@ -1,15 +1,39 @@
 <h1>Paneles de control</h1>
 <p>
-  Empieza por una pregunta. Nido ayuda al equipo a decidir qué revisar hoy. Las cifras resumen todo
-  el equipo y se mantienen al filtrar la lista de proyectos.
+  Studio Alto gestiona tres encargos en Nido. Las tarjetas muestran el avance y las fechas de
+  entrega. La lista de tareas indica qué queda por hacer.
 </p>
 <section id="demo">
   <h2>Explora Nido</h2>
+  <a class="nido-card" href="../examples/templates/dashboard-es.html">
+    <img
+      src="assets/nido/dashboard-es.jpg"
+      alt="Panel de Studio Alto con portadas de proyectos, tareas y entregas semanales"
+    />
+    <strong>Abrir el panel interactivo →</strong></a
+  >
   <p>
-    Prueba la segunda página, filtra por estado y cambia el tema. Los seis proyectos son datos de
-    ejemplo. Al recargar se restablece la vista.
+    Crea una tarea para Costa Brava, márcala como hecha y filtra por tareas completadas. Las
+    preferencias y tareas se conservan en este navegador si el almacenamiento local está disponible.
+    El gráfico semanal usa datos de ejemplo.
   </p>
-  <!-- nido-link -->
+</section>
+<section id="project-card">
+  <h2>Construye una tarjeta de proyecto</h2>
+  <p>
+    CatCSS aporta el panel, el espaciado, los avatares y la barra de progreso. Nido define su paleta
+    y tipografía en nido.css, añade las ilustraciones de portada y gestiona las tareas con nido.js.
+    Este ejemplo reducido funciona solo con CatCSS.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;article class="cat-panel cat-p-md"&gt;
+  &lt;div class="cat-cluster cat-justify-between"&gt;
+    &lt;strong&gt;Costa Brava&lt;/strong&gt;
+    &lt;span&gt;75%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Dirección de arte&lt;/p&gt;
+  &lt;progress class="cat-progress" aria-label="Costa Brava"
+    value="75" max="100"&gt;75%&lt;/progress&gt;
+&lt;/article&gt;</code></pre>
 </section>
 <section id="markup">
   <h2>Tu primera métrica</h2>
@@ -17,7 +41,7 @@
     Incluye una etiqueta, un valor y un periodo de comparación. Una subida puede ser buena para las
     tareas cerradas y mala para las vencidas. Elige el color según lo que signifique el cambio.
   </p>
-  <pre tabindex="0"><code id="snippet">&lt;div class="cat-stats"&gt;
+  <pre tabindex="0"><code class="metric-example">&lt;div class="cat-stats"&gt;
   &lt;div class="cat-stat cat-panel"&gt;
     Tareas cerradas
     &lt;strong class="cat-stat-value"&gt;128&lt;/strong&gt;
