@@ -36,6 +36,8 @@ const concepts = {
   navbar: 'menu menú navegación mobile móvil',
   dropdowns:
     'dropdown desplegable account cuenta menú menu cat-dropdown cat-dropdown-panel cat-dropdown-end cat-dropdown-up cat-dropdown-group',
+  feedback:
+    'toast aviso notificación notification loading carga progreso progress cat-toasts cat-toast cat-skeleton cat-skeleton-short cat-progress-lg cat-empty aria-busy',
   tables:
     'tabla table responsive cat-table cat-table-scroll cat-table-compact cat-table-striped cat-table-number cat-table-hover',
   forms: 'validación validation email correo error input',

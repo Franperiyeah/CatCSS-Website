@@ -307,5 +307,10 @@
     "sample": "",
     "es": "Abre Mi cuenta. Cada enlace lleva a otra sección de esta guía. Cambia el texto de un enlace y sustituye su href por la dirección de tu página. Pulsa Escape para volver al botón. Si solo tienes una acción, deja un enlace visible.",
     "en": "Open My account. Each link leads to a section of this guide. Rename a link and replace its href with your page URL. Press Escape to return to the trigger. For a single action, keep a visible link."
+  },
+  "feedback": {
+    "sample": "",
+    "es": "Pulsa Probar aviso. Cambia el texto de data-cat-toast y vuelve a probar. El botón de cierre tiene su propia etiqueta. Usa un único contenedor cat-toasts por página. El resto del ejemplo muestra cómo se ve una exportación al 60 %.",
+    "en": "Press Try notification. Change the data-cat-toast text and try again. The close button has its own label. Use one cat-toasts container per page. The remaining example shows an export at 60%."
   }
 }

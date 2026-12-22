@@ -344,6 +344,12 @@
         "scripts": ["../dist/catcss.js", "samples.js"]
       },
       {
+        "key": "feedback",
+        "en": "Notifications and states",
+        "es": "Notificaciones y estados",
+        "scripts": ["../dist/catcss.js", "feedback.js"]
+      },
+      {
         "key": "spinner",
         "en": "Loading indicators",
         "es": "Indicadores de carga",

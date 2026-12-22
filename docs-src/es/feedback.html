@@ -1,0 +1,84 @@
+<h1>Notificaciones y estados</h1>
+<p>
+  En Nido, un equipo puede estar sin informes, esperando una exportación o con un informe listo.
+  Explica qué ocurre en cada estado y qué puede hacer la persona a continuación.
+</p>
+<section id="demo">
+  <h2>Prueba una exportación</h2>
+  <p>
+    Prueba el aviso y ciérralo. Después simula una exportación de dos segundos. No se crean ni se
+    suben archivos.
+  </p>
+  <!-- feedback-start -->
+  <div class="cat-empty">
+    <strong>Todavía no hay informes</strong>
+    <p>Exporta tu primer informe para compartirlo con tu equipo.</p>
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-cat-toast="Informe listo"
+      data-cat-dismiss-label="Cerrar aviso"
+    >
+      Probar aviso
+    </button>
+  </div>
+  <div class="cat-toasts" role="status" aria-atomic="false"></div>
+  <label for="report-progress">Progreso de la exportación</label>
+  <progress class="cat-progress cat-progress-lg" id="report-progress" value="0" max="100">
+    0%
+  </progress>
+  <p id="export-state" role="status">0%</p>
+  <div id="report-preview" hidden aria-hidden="true">
+    <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
+  </div>
+  <button type="button" class="btn btn-primary" id="try-export">Simular exportación</button>
+  <!-- feedback-end -->
+</section>
+<section id="markup">
+  <h2>Copia los estados</h2>
+  <p>
+    El ejemplo muestra un estado fijo al 60 %. Carga catcss.css y catcss.js para el aviso. El
+    temporizador pertenece a la guía. En tu aplicación, actualiza value y el porcentaje visible
+    según el avance real.
+  </p>
+  <pre tabindex="0"><code id="snippet">&lt;div class="cat-empty"&gt;
+&lt;strong&gt;Todavía no hay informes&lt;/strong&gt;
+&lt;p&gt;Exporta tu primer informe para compartirlo con tu equipo.&lt;/p&gt;
+&lt;button type="button" class="btn btn-primary" data-cat-toast="Informe listo" data-cat-dismiss-label="Cerrar aviso"&gt;Probar aviso&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="cat-toasts" role="status" aria-atomic="false"&gt;&lt;/div&gt;
+&lt;label for="report-progress"&gt;Progreso de la exportación&lt;/label&gt;
+&lt;progress class="cat-progress cat-progress-lg" id="report-progress" value="60" max="100"&gt;60%&lt;/progress&gt;
+&lt;p&gt;60% · 3 de 5 archivos&lt;/p&gt;
+&lt;div aria-hidden="true"&gt;&lt;span class="cat-skeleton"&gt;&lt;/span&gt;&lt;span class="cat-skeleton cat-skeleton-short"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;button type="button" class="btn btn-primary" disabled aria-busy="true"&gt;Exportando…&lt;/button&gt;</code></pre>
+</section>
+<section id="notifications">
+  <h2>Notificaciones</h2>
+  <p>
+    Coloca un único contenedor vacío <code>.cat-toasts</code> con role="status" al final del cuerpo
+    de la página. Un botón con data-cat-toast añade un mensaje de texto. Traduce
+    data-cat-dismiss-label. Los avisos permanecen hasta que se cierran. Mantén los errores que
+    requieren corrección junto al campo afectado.
+  </p>
+</section>
+<section id="loading">
+  <h2>Cómo elegir el estado</h2>
+  <ul>
+    <li>
+      <code>.cat-empty</code> explica por qué una lista está vacía. Ofrece una primera acción útil.
+    </li>
+    <li>
+      <code>.cat-skeleton</code> reserva espacio durante la carga. Oculta las líneas decorativas a
+      los lectores de pantalla y ofrece un mensaje de estado.
+    </li>
+    <li>
+      <code>.cat-progress-lg</code> aumenta la altura de .cat-progress. Omite value si desconoces el
+      avance.
+    </li>
+    <li>
+      <code>aria-busy="true"</code> añade un indicador a .btn. Usa disabled para evitar envíos
+      duplicados y reactiva el botón tanto si la tarea termina bien como si falla.
+    </li>
+  </ul>
+</section>

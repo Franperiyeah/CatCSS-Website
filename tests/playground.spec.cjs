@@ -1108,3 +1108,27 @@ for (const suffix of ['', '-es'])
     await triggers.last().click();
     await expect(page.locator('#demo .cat-dropdown-panel').last()).toBeInViewport();
   });
+
+for (const suffix of ['', '-es'])
+  test('Feedback guide ' + (suffix || 'en'), async ({ page }) => {
+    await page.goto(local('docs/feedback' + suffix + '.html'));
+    await expect(page.locator('#snippet')).toContainText('cat-skeleton');
+    const run = page.locator('#try-export');
+    if (
+      !require('node:fs')
+        .readFileSync('node_modules/catcss/dist/catcss.css', 'utf8')
+        .includes('.cat-toasts')
+    ) {
+      await expect(run).toHaveCount(0);
+      return;
+    }
+    await page.locator('#demo [data-cat-toast]').click();
+    await page.locator('#demo .cat-toast button').click();
+    await expect(page.locator('#demo .cat-toasts')).toBeEmpty();
+    await run.click();
+    await expect(run).toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('#report-preview')).toBeVisible();
+    await expect(page.locator('#export-state')).toContainText('100%');
+    await expect(run).toBeEnabled();
+    await expect(page.locator('#report-preview')).toBeHidden();
+  });

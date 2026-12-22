@@ -100,6 +100,18 @@ function pageHtml(page, lang, classes) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'feedback' && !read('node_modules/catcss/dist/catcss.css').includes('.cat-toasts')) {
+    body = body.replace(
+      /<!-- feedback-start -->[\s\S]*?<!-- feedback-end -->/,
+      () =>
+        '<p>' +
+        t(
+          'Live demo requires the CatCSS 2.1 development build.',
+          'La demo requiere la versión de desarrollo de CatCSS 2.1.',
+        ) +
+        '</p>',
+    );
+  }
   if (key === 'dropdowns') {
     const block = body.match(/<!-- dropdown-start -->[\s\S]*?<!-- dropdown-end -->/)[0];
     const sample = block.split('\n').slice(1, -1).join('\n').replace(/^  /gm, '');
