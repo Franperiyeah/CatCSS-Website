@@ -39,13 +39,30 @@ for (const es of [false, true])
     const feed = await request.get(base + 'rss.xml');
     expect(await feed.text()).toContain('<item>');
     await page.goto(base);
-    await page.selectOption('.filters select', { index: 1 });
-    await expect(page.locator('.entry:visible')).toHaveCount(1);
+    await page.selectOption('.filters select', es ? 'Novedades' : 'Releases');
+    await expect(page.locator('.entry:visible')).toHaveCount(2);
+    await page.locator('.entry.featured').click();
+    await expect(page).toHaveURL(new RegExp(base + 'catcss-2-1/$'));
+    await expect(page.locator('.story')).toContainText('npm install --save-exact catcss@2.1.0');
+    await page.locator('.story img').scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        page.locator('.story img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    await page.click('header a[lang]');
+    await expect(page).toHaveURL(es ? /\/blog\/catcss-2-1\/$/ : /\/es\/blog\/catcss-2-1\/$/);
   });
 for (const scheme of ['dark', 'light'] as const)
   test('Blog accessibility ' + scheme, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
-    for (const path of ['/es/blog/', '/blog/catcss-2/', '/docs/buttons-es.html']) {
+    for (const path of [
+      '/es/blog/',
+      '/blog/catcss-2/',
+      '/blog/catcss-2-1/',
+      '/es/blog/catcss-2-1/',
+      '/docs/buttons-es.html',
+    ]) {
       await page.goto(path);
       const report = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

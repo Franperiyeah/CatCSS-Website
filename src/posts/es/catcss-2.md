@@ -5,7 +5,7 @@ category: Novedades
 author: CatCSS
 date: 2026-12-21
 tags: [CatCSS, CSS]
-featured: true
+featured: false
 draft: false
 ---
 

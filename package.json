@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "astro": "^7.5.2",
-    "catcss": "2.0.0"
+    "catcss": "2.1.0"
   },
   "private": true,
   "description": "Official website and documentation for CatCSS",
