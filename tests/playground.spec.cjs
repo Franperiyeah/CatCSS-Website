@@ -972,7 +972,7 @@ test('Studio inserts components without losing the draft', async ({ page }) => {
     await ed.evaluate((e) => e.setSelectionRange(9, 9));
     await page.click('#studio-insert');
     const picker = page.locator('#studio-picker');
-    await expect(picker.locator('.picker-grid button')).toHaveCount(12);
+    await expect(picker.locator('.picker-grid button')).toHaveCount(14);
     await page.keyboard.press('Escape');
     await expect(ed).toBeVisible();
     await page.click('#studio-insert');
@@ -1043,6 +1043,40 @@ test('Studio saves code and theme locally and exports a project', async ({ page 
     'Diseño',
   ])
     expect(zip.includes(text)).toBeTruthy();
+  const fs = require('node:fs');
+  const files = new Map();
+  for (let i = 0; zip.readUInt32LE(i) === 0x04034b50;) {
+    expect(zip.readUInt16LE(i + 8)).toBe(0);
+    const end = i + 30 + zip.readUInt16LE(i + 26);
+    const start = end + zip.readUInt16LE(i + 28);
+    const next = start + zip.readUInt32LE(i + 18);
+    files.set(zip.toString('utf8', i + 30, end), zip.subarray(start, next));
+    i = next;
+  }
+  for (const name of [
+    'index.html',
+    'css/theme.css',
+    'css/catcss.min.css',
+    'js/catcss.min.js',
+    'LICENSE-CatCSS.txt',
+  ]) {
+    const target = info.outputPath('offline', name);
+    fs.mkdirSync(require('node:path').dirname(target), { recursive: true });
+    fs.writeFileSync(target, files.get(name));
+    if (name.includes('catcss.min.')) {
+      const original = fs.readFileSync(
+        resolve('node_modules/catcss/dist', name.split('/')[1]),
+        'utf8',
+      );
+      expect(
+        files.get(name).toString().trim() === original.replaceAll('\r\n', '\n').trim(),
+      ).toBeTruthy();
+    }
+  }
+  const offline = await page.context().newPage();
+  await offline.goto(pathToFileURL(info.outputPath('offline', 'index.html')).href);
+  await expect(offline.locator('button')).toHaveCSS('background-color', 'rgb(102, 51, 153)');
+  await offline.close();
   await page.click('#studio-customize');
   await page.click('#studio-defaults');
   await expect(b).toHaveCSS('border-radius', '4px');

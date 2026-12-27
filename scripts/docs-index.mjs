@@ -1,5 +1,5 @@
 import { states, stateNames } from './states.mjs';
-import { points, names } from './responsive.mjs';
+import { points, names, utilities } from './responsive.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = (file) => readFileSync(file, 'utf8');
 const text = (html) =>
@@ -84,6 +84,8 @@ export function buildGuideIndex(files) {
     const classes = componentFiles[id] ? classNames('components/' + componentFiles[id]) : [];
 
     const tags = [id, concepts[id], ...classes];
+    if (id === 'queries')
+      tags.push('container queries contenedor', ...utilities.filter((n) => n.startsWith('cq-')));
     if (id === 'grid') tags.push(...classNames('layout/grid'));
     for (const path of (sections[id] || []).filter((p) => !p.startsWith('utilities/'))) {
       tags.push(

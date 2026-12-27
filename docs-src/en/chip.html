@@ -1,0 +1,19 @@
+<h1>Filter chips</h1>
+<p>Use a pressed button for a reversible filter and a badge for a static label.</p>
+<section id="demo">
+  <h2>Try it</h2>
+  <p>Press Space twice. The app toggles aria-pressed. The disabled option cannot be toggled.</p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button type="button" class="cat-chip" aria-pressed="false" id="pending">Pending</button>
+      <button type="button" class="cat-chip" disabled>Archived</button>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button type="button" class="cat-chip" aria-pressed="false" id="pending"&gt;Pending&lt;/button&gt; &lt;button type="button" class="cat-chip" disabled&gt;Archived&lt;/button&gt;</code></pre>
+  <pre data-file="main.js"><code>document.querySelector("#pending").onclick = function () {
+  this.ariaPressed = String(this.ariaPressed !== "true")
+}</code></pre>
+</section>

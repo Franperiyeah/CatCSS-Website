@@ -86,3 +86,25 @@
   </dl>
   <a href="../examples/playground/es.html#botones">Compara los botones en ambos temas</a>
 </section>
+
+<section id="v22">
+  <h2>Acciones con iconos</h2>
+  <p>
+    Prioriza 44 px. Compact usa 32 px con raíz de 16 px. Confirma la acción destructiva. aria-busy
+    por sí solo permite pulsaciones.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button class="cat-btn cat-btn-ghost cat-btn-icon" aria-label="Editar">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M1 15l1-4L12 1l3 3L5 14z" />
+        </svg>
+      </button>
+      <button class="cat-btn cat-btn-danger cat-btn-compact" data-confirm22>Eliminar…</button>
+      <button class="cat-btn" aria-busy="true" disabled>Guardando</button>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;button class="cat-btn cat-btn-ghost cat-btn-icon" aria-label="Editar"&gt;&lt;svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"&gt;&lt;path fill="currentColor" d="M1 15l1-4L12 1l3 3L5 14z"/&gt;&lt;/svg&gt;&lt;/button&gt; &lt;button class="cat-btn cat-btn-danger cat-btn-compact" data-confirm22&gt;Eliminar…&lt;/button&gt; &lt;button class="cat-btn" aria-busy="true" disabled&gt;Guardando&lt;/button&gt;</code></pre>
+</section>

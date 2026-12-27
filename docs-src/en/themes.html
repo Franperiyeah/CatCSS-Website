@@ -17,3 +17,47 @@
   background: var(--cat-color-surface);
 }</code></pre>
 </section>
+
+<section id="v22">
+  <h2>A brand per project</h2>
+  <p>
+    Remove the attribute to inherit. On the root, omission follows the device. Auto follows it even
+    inside a fixed theme. Custom colors set primary, hover, foreground and link. Check contrast in
+    each state. Without light-dark() the default palette remains.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <label
+      >Palette
+      <select
+        data-brand22
+        data-custom="--cat-brand-primary:light-dark(#4338ca,#a5b4fc);--cat-brand-hover:light-dark(#3730a3,#c7d2fe);--cat-brand-on-primary:light-dark(#fff,#0f172a);--cat-brand-link:light-dark(#3730a3,#c7d2fe)"
+      >
+        <option value="">CatCSS</option>
+        <option>ocean</option>
+        <option>violet</option>
+        <option>coral</option>
+        <option>forest</option>
+        <option>rose</option>
+        <option>amber</option>
+        <option>custom</option>
+      </select></label
+    ><label
+      >Theme
+      <select data-theme22>
+        <option>light</option>
+        <option>dark</option>
+        <option>auto</option>
+      </select></label
+    >
+    <div data-preview>
+      <section class="cat-surface cat-p-4" data-cat-theme="light">
+        <label>Project <input class="cat-control" value="Nido" /></label>
+        <button class="cat-btn cat-btn-primary">Save</button>
+        <a style="color: var(--cat-color-link)" href="#v22">Back</a>
+      </section>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;section class="cat-surface cat-p-4" data-cat-theme="light"&gt;&lt;label&gt;Project &lt;input class="cat-control" value="Nido"&gt;&lt;/label&gt; &lt;button class="cat-btn cat-btn-primary"&gt;Save&lt;/button&gt; &lt;a style="color: var(--cat-color-link)" href="#v22"&gt;Back&lt;/a&gt;&lt;/section&gt;</code></pre>
+</section>

@@ -3,12 +3,12 @@ const catalog = [
     'Inicio',
     'resumen',
     'Vista general',
-    'Prueba los estilos de la distribución local. Cambia el tema y copia el HTML de cada ejemplo. Las clases de los componentes aún conservan los nombres originales.',
-    `<article class="card">
+    'Cambia el ancho de la tarjeta para ver cómo se adaptan las acciones al contenedor. Prueba otro tema y copia el HTML.',
+    `<article class="card cat-query">
   <header class="card-header">Fácil para empezar. Potente para crecer.</header>
   <div class="card-body">
     <p>Combina una tarjeta con utilidades de espaciado y alineación.</p>
-    <div class="cat-flex cat-gap-sm cat-flex-wrap">
+    <div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cat-gap-2">
       <a class="btn btn-primary" href="#botones">Ver botones</a>
       <a class="btn btn-secondary" href="#grid">Explorar grid</a>
     </div>

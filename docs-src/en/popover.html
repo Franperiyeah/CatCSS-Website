@@ -1,0 +1,23 @@
+<h1>Popover</h1>
+<p>Keep a short hint beside an action. Use a dialog for a decision that blocks the page.</p>
+<section id="demo">
+  <h2>Try it</h2>
+  <p>
+    Match popovertarget to a unique id. Escape or an outside click closes it. Without CSS anchors it
+    appears centered. cat-popover-center forces the fallback.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button type="button" class="cat-btn cat-btn-primary" popovertarget="proof">
+        File details
+      </button>
+      <div id="proof" popover class="cat-popover" style="--cat-popover-size: 18rem">
+        Costa Brava · PDF · 8 MB
+      </div>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button type="button" class="cat-btn cat-btn-primary" popovertarget="proof"&gt;File details&lt;/button&gt;&lt;div id="proof" popover class="cat-popover" style="--cat-popover-size:18rem"&gt;Costa Brava · PDF · 8 MB&lt;/div&gt;</code></pre>
+</section>

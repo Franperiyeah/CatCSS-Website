@@ -1,9 +1,12 @@
+import { join } from 'node:path';
+import { extraGuide } from './extra-guide.mjs';
 import { suggestions } from './suggestions.mjs';
 import { createHash } from 'node:crypto';
 import { lesson } from './lesson.mjs';
-import { generate } from './optimize.mjs';
+import { generate as previewGenerate } from './optimize.mjs';
 import { states, stateNames } from './states.mjs';
-import { points, names } from './responsive.mjs';
+import { optimize } from 'catcss/scripts/optimize.mjs';
+import { points, utilities, modules } from './responsive.mjs';
 import {
   copyFileSync,
   readFileSync,
@@ -30,22 +33,23 @@ const href = (key, lang) =>
 
 // Match class prefixes to dedicated reference pages. Fail on missing or ambiguous coverage.
 const references = {
-  composition: /^(container|cluster|grid|skip-link)$/,
-  margin: /^m[xybt]?-/,
+  composition: /^(container|cluster|stack|center|isolate|grid|skip-link)$/,
+  grid: /^(auto-grid$|cols-|span-|row-span-|flow-|place-)/,
+  margin: /^m[xybtse]?-/,
   padding: /^p[xybt]?-/,
   gap: /^gap-/,
   width: /^(max-|min-)?w-/,
-  height: /^h-/,
+  height: /^(resize-|safe-bottom$|(?:max-|min-)?h-|aspect-|object-)/,
   display: /^(inline|inline-block|block|flex|inline-flex|hidden)$/,
-  flex: /^(flex-|items-|justify-)/,
+  flex: /^(flex-|items-|justify-|grow|shrink|basis-|self-|order-)/,
   visibility: /^(visible|invisible|sr-only)$/,
   border: /^border(-0)?$/,
-  colors: /^(bg-|border-[a-z]|text-(on-|default$|link$))/,
+  colors: /^(surface$|page$|bg-|border-[a-z]|text-(on-|default$|link$))/,
   radius: /^rounded-/,
   'font-size': /^text-(xs|sm|base|lg|[2-4]?xl)$/,
-  'font-weight': /^text-(medium|semibold|bold)$/,
+  'font-weight': /^text-(medium|semibold|bold|normal|light)$/,
   'text-align': /^text-(start|end|center)$/,
-  'text-style': /^(text-mono|leading-)/,
+  'text-style': /^(clamp-|tabular$|text-(mono|balance|pretty|nowrap|wrap|break|truncate)|leading-)/,
   'box-shadow': /^shadow-/,
   opacity: /^opacity-/,
   motion: /^transition/,
@@ -54,18 +58,17 @@ const references = {
   select: /^select-/,
   pointer: /^pointer-events-/,
   overflow: /^overflow-/,
-  scroll: /^scroll-/,
+  queries: /^query$/,
+  print: /^(print-|avoid-break|page-before)/,
+  scroll: /^(scroll-|snap-)/,
   position: /^(relative|absolute|fixed|sticky|static|inset-|top-|right-|bottom-|left-)/,
 };
-function utilityRules() {
+function utilityRules(folder) {
   const result = new Map();
-  for (const file of readdirSync('node_modules/catcss/src/css/utilities')
+  for (const file of readdirSync(folder)
     .filter((f) => f.endsWith('.css'))
     .sort()) {
-    const css = read('node_modules/catcss/src/css/utilities/' + file).replace(
-      /\/\*[\s\S]*?\*\//g,
-      '',
-    );
+    const css = read(join(folder, file)).replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [, name, selector, body] of css.matchAll(/\.(cat-[\w-]+)([^{}]*)\{([^{}]+)\}/g)) {
       const keys = Object.keys(references).filter((key) => references[key].test(name.slice(4)));
       if (keys.length !== 1 || !ids.has(keys[0]))
@@ -94,7 +97,7 @@ const related = {
 const sharedScripts = ['guide.js', 'explore.js', 'search.js'];
 const link = (key, lang) =>
   '<a href="' + href(key, lang) + '">' + pages.find((p) => p.key === key)[lang] + '</a>';
-function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
+function pageHtml(page, lang, classes, frameworkCSS, localBuild, names) {
   const es = lang === 'es',
     t = (en, sp) => (es ? sp : en),
     other = es ? 'en' : 'es',
@@ -138,8 +141,8 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
       () =>
         '<p>' +
         t(
-          'Live demo requires the CatCSS 2.1 development build.',
-          'La demo requiere la versión de desarrollo de CatCSS 2.1.',
+          'Live demo requires the full CatCSS stylesheet.',
+          'La demo requiere la hoja completa de CatCSS.',
         ) +
         '</p>',
     );
@@ -157,8 +160,8 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
         () =>
           '<p>' +
           t(
-            'Live demo requires the CatCSS 2.1 development build.',
-            'La demo requiere la versión de desarrollo de CatCSS 2.1.',
+            'Live demo requires the full CatCSS stylesheet.',
+            'La demo requiere la hoja completa de CatCSS.',
           ) +
           '</p>',
       );
@@ -176,7 +179,7 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
           '<p>' +
           t(
             'This example requires the development build of CatCSS 2.1.',
-            'Este ejemplo requiere la versión de desarrollo de CatCSS 2.1.',
+            'Este ejemplo requiere la hoja completa de CatCSS.',
           ) +
           '</p>',
       );
@@ -250,6 +253,11 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
         )
         .join(''),
     );
+  body += extraGuide(
+    key,
+    lang,
+    ['.cat-auto-grid', '.cat-cols-1', '.cat-btn'].every((name) => frameworkCSS.includes(name)),
+  );
   const rules = classes.get(key);
   if (rules) {
     const rows = [...rules]
@@ -326,7 +334,11 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild) {
   const toc = [...body.matchAll(/<section id="([^"]+)">\s*<h2>(.*?)<\/h2>/gs)]
     .map(([, id, title]) => '<a href="#' + id + '">' + title + '</a>')
     .join('');
-  const scripts = [...sharedScripts, ...(page.scripts || []).filter((s) => s !== 'redirect.js')];
+  const scripts = [
+    ...sharedScripts,
+    ...(body.includes('data-lab22') ? ['lab22.js'] : []),
+    ...(page.scripts || []).filter((s) => s !== 'redirect.js'),
+  ];
   if (body.includes('class="utility-lab"') && !scripts.includes('utilities.js'))
     scripts.push('utilities.js');
   scripts.push('reader.js', 'reading.js');
@@ -420,16 +432,25 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
         '</a></body></html>',
     );
   }
-  const classes = utilityRules();
+  const folder = join(directory, '..', 'src', 'css', 'utilities');
+  const classes = utilityRules(
+    existsSync(folder) ? folder : 'node_modules/catcss/src/css/utilities',
+  );
+  const names = !localBuild
+    ? utilities.filter((n) => n.startsWith('md:')).map((n) => n.slice(3))
+    : [...new Set([...frameworkCSS.matchAll(/\.md\\:(cat-[\w-]+)/g)].map((m) => m[1]))];
   const settings = JSON.parse(read('.prettierrc'));
   const outputs = new Map();
   for (const lang of ['en', 'es'])
     for (const page of pages) {
       const file = href(page.key, lang);
-      const html = await prettier.format(pageHtml(page, lang, classes, frameworkCSS, localBuild), {
-        ...settings,
-        parser: 'html',
-      });
+      const html = await prettier.format(
+        pageHtml(page, lang, classes, frameworkCSS, localBuild, names),
+        {
+          ...settings,
+          parser: 'html',
+        },
+      );
       outputs.set(file, html);
     }
   mkdirSync('public/docs', { recursive: true });
@@ -443,7 +464,7 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
     .trim();
   const assets = {
     license: read('node_modules/catcss/LICENSE').replaceAll('\r\n', '\n'),
-    catalog: suggestions(read(directory + '/catcss.css')),
+    catalog: suggestions(frameworkCSS, localBuild ? null : utilities),
     css: read(directory + '/catcss.min.css').replaceAll('\r\n', '\n'),
     js,
     hash: createHash('sha256').update(js).digest('base64'),
@@ -466,19 +487,24 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
   mkdirSync('public/docs/assets', { recursive: true });
   writeFileSync('public/docs/assets/editor.min.js', compiled);
   buildGuideIndex([...outputs.keys()]);
-  generate(
-    [...outputs.keys()]
-      .map((f) => 'public/docs/' + f)
-      .concat(
-        readdirSync('public/docs')
-          .filter((f) => f.endsWith('.js') && f !== 'search-index.js')
-          .map((f) => 'public/docs/' + f),
-      ),
-    'public/docs/styles/catcss-guide.min.css',
-    points.map(([p]) => p + ':cat-flex-row'),
-    directory + '/catcss.css',
-  );
+  const inputs = [...outputs.keys()]
+    .map((f) => 'public/docs/' + f)
+    .concat(
+      readdirSync('public/docs')
+        .filter((f) => f.endsWith('.js') && f !== 'search-index.js')
+        .map((f) => 'public/docs/' + f),
+    );
+  const out = 'public/docs/styles/catcss-guide.min.css';
+  const keep = points.map(([p]) => p + ':cat-flex-row');
+  if (localBuild) previewGenerate(inputs, out, keep, directory + '/catcss.css');
+  else {
+    const result = optimize(read(directory + '/catcss.min.css'), inputs.map(read).join('\n'), keep);
+    writeFileSync(out, result.css);
+    console.log(utilities.length, 'utilities and variants,', modules.length, 'component modules');
+  }
   console.log('Generated ' + outputs.size + ' HTML pages and the search index.');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  await buildDocs(process.argv[2]);
+  await buildDocs(
+    process.argv[2] || (!process.env.VERCEL && process.env.CATCSS_PREVIEW_DIST) || undefined,
+  );

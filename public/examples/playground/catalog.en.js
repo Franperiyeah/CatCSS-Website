@@ -3,12 +3,12 @@ const catalog = [
     'Home',
     'resumen',
     'Overview',
-    'Try the local build. Switch themes and copy the HTML. Components still use their original class names.',
-    `<article class="card">
+    'Resize the card to see the actions adapt to their container. Try a different theme and copy the HTML.',
+    `<article class="card cat-query">
   <header class="card-header">Simple to start. Powerful to grow.</header>
   <div class="card-body">
     <p>Combine a card with spacing and alignment utilities.</p>
-    <div class="cat-flex cat-gap-sm cat-flex-wrap">
+    <div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cat-gap-2">
       <a class="btn btn-primary" href="#botones">View buttons</a>
       <a class="btn btn-secondary" href="#grid">Explore grid</a>
     </div>

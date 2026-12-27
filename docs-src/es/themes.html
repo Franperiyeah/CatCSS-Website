@@ -18,3 +18,47 @@
   background: var(--cat-color-surface);
 }</code></pre>
 </section>
+
+<section id="v22">
+  <h2>Una marca por proyecto</h2>
+  <p>
+    Sin atributo, la sección hereda y la raíz sigue al sistema. Auto sigue al sistema incluso en un
+    tema fijo. Personaliza fondo, hover, texto y enlace. Mide el contraste en cada estado. Sin
+    light-dark() se conserva la paleta inicial.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <label
+      >Paleta
+      <select
+        data-brand22
+        data-custom="--cat-brand-primary:light-dark(#4338ca,#a5b4fc);--cat-brand-hover:light-dark(#3730a3,#c7d2fe);--cat-brand-on-primary:light-dark(#fff,#0f172a);--cat-brand-link:light-dark(#3730a3,#c7d2fe)"
+      >
+        <option value="">CatCSS</option>
+        <option>ocean</option>
+        <option>violet</option>
+        <option>coral</option>
+        <option>forest</option>
+        <option>rose</option>
+        <option>amber</option>
+        <option>custom</option>
+      </select></label
+    ><label
+      >Tema
+      <select data-theme22>
+        <option>light</option>
+        <option>dark</option>
+        <option>auto</option>
+      </select></label
+    >
+    <div data-preview>
+      <section class="cat-surface cat-p-4" data-cat-theme="light">
+        <label>Proyecto <input class="cat-control" value="Nido" /></label>
+        <button class="cat-btn cat-btn-primary">Guardar</button>
+        <a style="color: var(--cat-color-link)" href="#v22">Volver</a>
+      </section>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;section class="cat-surface cat-p-4" data-cat-theme="light"&gt;&lt;label&gt;Proyecto &lt;input class="cat-control" value="Nido"&gt;&lt;/label&gt; &lt;button class="cat-btn cat-btn-primary"&gt;Guardar&lt;/button&gt; &lt;a style="color: var(--cat-color-link)" href="#v22"&gt;Volver&lt;/a&gt;&lt;/section&gt;</code></pre>
+</section>

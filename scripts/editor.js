@@ -47,7 +47,7 @@ ${button('clear', t('Delete draft', 'Borrar borrador'))}
   <label>${t('Theme', 'Tema')} <select id="studio-theme"><option value="light">${t('Light', 'Claro')}</option><option value="dark">${t('Dark', 'Oscuro')}</option></select></label></div>
  </div>
 </div>
-<div class="studio-status"><span id="studio-note">${t('Type cat- inside class="..." or press Ctrl + Space. Only CatCSS scripts run. External requests and form submissions are disabled.', 'Escribe cat- dentro de class="..." o pulsa Ctrl + Espacio. Solo se ejecuta CatCSS. Sin recursos externos ni envío de formularios.')}</span>
+<div class="studio-status"><span id="studio-note">${t('Type cat- inside class="..." or press Ctrl + Space. Combined prefixes like md:hover: require a CLI build. Only CatCSS scripts run. External requests and form submissions are disabled.', 'Escribe cat- dentro de class="..." o pulsa Ctrl + Espacio. Prefijos combinados como md:hover: requieren la CLI. Solo se ejecuta CatCSS. Sin recursos externos ni envío de formularios.')}</span>
 <span role="status"></span></div>`;
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
@@ -83,7 +83,7 @@ function renderable(raw) {
     for (const attr of [...el.attributes]) {
       if (attr.name === 'href' && /^#[\w-]*$/.test(attr.value)) continue;
       if (
-        !/^(?:id|class|type|title|role|lang|dir|tabindex|for|style|hidden|open|disabled|checked|selected|required|readonly|multiple|placeholder|min|max|step|value|name|rows|cols|colspan|rowspan|scope|pattern|maxlength|minlength|autocomplete|datetime|aria-[\w-]+|data-[\w-]+)$/.test(
+        !/^(?:popover|popovertarget|id|class|type|title|role|lang|dir|tabindex|for|style|hidden|open|disabled|checked|selected|required|readonly|multiple|placeholder|min|max|step|value|name|rows|cols|colspan|rowspan|scope|pattern|maxlength|minlength|autocomplete|datetime|aria-[\w-]+|data-[\w-]+)$/.test(
           attr.name,
         )
       ) {
@@ -361,6 +361,16 @@ ${[
     'variants',
   ],
 ];
+blocks.push(
+  [
+    t('Delivery details', 'Detalles de entrega'),
+    '<details class="cat-disclosure"><summary>Costa Brava</summary><p>PDF · 8 MB</p></details>',
+  ],
+  [
+    t('Project grid', 'Cuadrícula de proyectos'),
+    '<section class="cat-query"><div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cat-gap-4"><article class="cat-panel cat-p-4">Orbit</article><article class="cat-panel cat-p-4">Forma</article></div></section>',
+  ],
+);
 const search = picker.querySelector('input');
 const categories = [
   ['all', t('All', 'Todo')],

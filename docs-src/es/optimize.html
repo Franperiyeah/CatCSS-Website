@@ -1,81 +1,61 @@
 <h1>Optimizar CSS</h1>
 <p>
-  La hoja completa está lista para usar. Para reducir el tamaño, importa solo los módulos que
-  necesites o usa el optimizador del repositorio de desarrollo.
+  El CSS completo funciona sin Node. Para generar una hoja más pequeña empieza con un demo.html que
+  use nombres de clase completos.
 </p>
 <section id="builds">
-  <h2>Elige una compilación</h2>
+  <h2>Elige un archivo</h2>
   <p>
-    <code>dist/catcss.css</code> incluye todo. Core contiene la base y los temas. Utilities incluye
-    sus propias variables. Al importar módulos concretos desde el código fuente, conserva sus
-    dependencias.
+    La hoja completa incluye todo. Core ofrece estilos base y temas. Utilities incluye utilidades y
+    sus variables. Enlaza una sola hoja.
   </p>
-  <pre tabindex="0"><code>@import "./src/css/catcss-core.css";
-@import "./src/css/components/button.css" layer(cat-components);</code></pre>
 </section>
 <section id="cli">
-  <h2>Genera CSS a partir de archivos</h2>
+  <h2>CLI</h2>
   <p>
-    Desde la raíz del repositorio con las dependencias de desarrollo instaladas, ejecuta estos
-    comandos. Sustituye la ruta del playground por tus archivos HTML, plantillas y scripts. Separa
-    archivos o carpetas con espacios.
+    Ejecuta desde la raíz del proyecto. Inicializa una vez. Las rutas parten de esa carpeta. Usa
+    Node 22.14 o superior para patrones glob.
   </p>
-  <pre tabindex="0"><code>npm run build
-npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger</code></pre>
-  <p>
-    Enlaza el resultado en lugar de la hoja completa. Repite el comando cuando cambie el contenido.
-    El optimizador conserva la base, las variables, los temas, los componentes y la distribución.
-    Elimina selectores de utilidades sin usar, incluidas variantes responsive y de estado.
-  </p>
+  <pre data-file="Terminal"><code>npm install --save-exact catcss@{{npmVersion}}
+npx catcss init
+npx catcss components
+npx catcss build demo.html --out dist/site.min.css
+npx catcss build demo.html --components button,form --keep cat-bg-success,cat-bg-danger --out dist/form.min.css
+npx catcss build demo.html --no-components --out dist/utilities-site.css</code></pre>
 </section>
 <section id="dynamic">
-  <h2>Clases dinámicas</h2>
+  <h2>Conserva las clases dinámicas</h2>
   <p>
-    El detector lee nombres literales, incluidos los comentarios. No puede deducir
-    <code>'cat-bg-' + status</code>. Usa nombres completos o enumera cada posibilidad en
-    <code>--keep</code>. Esta guía conserva las utilidades base para sus ejemplos interactivos y
-    mantiene explícitamente las cuatro variantes responsive de fila.
+    El escáner lee clases literales. Usa keep para nombres construidos. Un prefijo combinado como
+    md:hover: requiere esta compilación.
   </p>
+  <pre
+    data-file="catcss.config.json"
+  ><code>{"content":["demo.html","src/**/*.tsx"],"output":"dist/site.min.css","components":["button","form","controls"],"keep":["cat-bg-success","md:hover:cat-bg-primary"]}</code></pre>
 </section>
 <section id="measure">
-  <h2>Mide antes de sustituir la hoja</h2>
+  <p>Compara los tamaños gzip antes y después de compilar con el mismo HTML.</p>
+  <h2>Elige componentes</h2>
   <p>
-    Esta documentación utiliza su propia compilación optimizada. En esta medición conservó 216 de
-    815 utilidades y variantes. El CatCSS minificado de la guía pesó 7,4 KiB con gzip frente a unos
-    11 KiB de la hoja completa. Las cifras excluyen los estilos editoriales, el JavaScript y las
-    imágenes.
+    Omite components para conservar todos los módulos. Un array vacío conserva base, layout, temas y
+    utilidades utilizadas. La terminal tiene prioridad. Elige módulos explícitamente. Se rechazan
+    nombres desconocidos y la escritura sobre hojas ajenas.
   </p>
-  <pre tabindex="0"><code>npm run size
-npm run optimize -- examples/templates --out dist/nido.min.css</code></pre>
+  <p>controls → modal · button → feedback + spinner · feedback → spinner</p>
   <p>
-    Compara el valor gzip de catcss.min.css con la última línea del optimizador. Divide los bytes
-    entre 1024 para obtener KiB. El porcentaje de clases eliminadas no equivale al ahorro en bytes
-    porque se conservan reglas compartidas.
+    <code
+      >accordion, alert, badge, breadcrumb, button, card, form, list, modal, navbar, spinner, tabs,
+      tooltip, code, workspace, table, dropdown, feedback, dashboard, controls</code
+    >
   </p>
 </section>
 <section id="try">
-  <h2>Prueba sin tocar el original</h2>
-  <ol>
-    <li>
-      Dentro de examples/templates duplica landing-es.html con el nombre prueba.html. Abre la copia
-      en tu editor.
-    </li>
-    <li>
-      Sustituye solo el enlace a catcss.min.css por la línea siguiente. Conserva nido.css, nido.js y
-      costa.svg.
-    </li>
-    <li>
-      Abre el original y la copia en paralelo. Cambia el ancho, pulsa Tab y prueba el modo oscuro.
-      Si falta un estilo, revisa las carpetas analizadas y añade los nombres dinámicos con --keep.
-    </li>
-  </ol>
-  <pre tabindex="0"><code>&lt;link rel="stylesheet" href="../../dist/nido.min.css"&gt;</code></pre>
-  <p>
-    Si tu servidor genera HTML, incluye las vistas y los scripts del navegador en el mismo comando.
-    Para formatos no admitidos, analiza el HTML exportado o conserva las clases explícitamente.
-    Repite el comando tras cada cambio.
-  </p>
+  <h2>Watch</h2>
   <pre
-    tabindex="0"
-  ><code>npm run optimize -- examples/templates --out dist/nido.min.css --keep "cat-bg-success,cat-bg-danger"</code></pre>
+    data-file="Terminal"
+  ><code>npx catcss watch "views/**/*.{html,php}" --out dist/views.min.css</code></pre>
+  <p>
+    Guarda una plantilla en views. Se reutilizan las coincidencias sin cambios. Detén el proceso con
+    Ctrl+C.
+  </p>
 </section>

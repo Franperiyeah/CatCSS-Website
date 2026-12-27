@@ -1,0 +1,22 @@
+<h1>Filtros con chips</h1>
+<p>Usa un botón con estado para filtrar y una insignia para una etiqueta fija.</p>
+<section id="demo">
+  <h2>Pruébalo</h2>
+  <p>
+    Pulsa Espacio dos veces. La aplicación cambia aria-pressed. La opción desactivada queda
+    bloqueada.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button type="button" class="cat-chip" aria-pressed="false" id="pending">Pendientes</button>
+      <button type="button" class="cat-chip" disabled>Archivados</button>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button type="button" class="cat-chip" aria-pressed="false" id="pending"&gt;Pendientes&lt;/button&gt; &lt;button type="button" class="cat-chip" disabled&gt;Archivados&lt;/button&gt;</code></pre>
+  <pre data-file="main.js"><code>document.querySelector("#pending").onclick = function () {
+  this.ariaPressed = String(this.ariaPressed !== "true")
+}</code></pre>
+</section>

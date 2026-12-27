@@ -1,0 +1,57 @@
+<h1>Upgrade from 2.1</h1>
+<p>
+  Keep the existing markup and switch both assets together. Test one page before changing the rest.
+</p>
+<section id="demo">
+  <h2>Try it</h2>
+  <p>
+    Try replacing btn with cat-btn. Check local overrides, form widths, both themes and keyboard
+    focus.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button class="btn btn-primary">Classic</button>
+      <button class="cat-btn cat-btn-primary">Prefixed</button>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button class="btn btn-primary"&gt;Classic&lt;/button&gt; &lt;button class="cat-btn cat-btn-primary"&gt;Prefixed&lt;/button&gt;</code></pre>
+  <pre data-file="Terminal"><code>npm install --save-exact catcss@2.2.0</code></pre>
+  <p>
+    Refresh optimized CSS and call window.CatCSS.init(root) after inserting tabs, navigation or
+    accordions. The app handles persistence. <a href="optimize.html">CLI</a>
+  </p>
+</section>
+<section id="compatibility">
+  <h2>What can stay?</h2>
+  <p>
+    Existing names still work. Both buttons above use the same stylesheet. Choose prefixed names
+    when another library already owns a class. Migrate one component at a time, including its child
+    elements.
+  </p>
+  <pre data-file="demo.html"><code>&lt;article class="cat-card"&gt;
+  &lt;div class="cat-card-body"&gt;Nido&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+  <p>
+    btn → cat-btn · card → cat-card · tabs → cat-tabs · navbar → cat-navbar · accordion →
+    cat-accordion
+  </p>
+  <h3>Adopt forms gradually</h3>
+  <p>
+    Set data-cat-forms="explicit" on a wrapper. Only forms with cat-form inside it opt in. To leave
+    a single legacy form alone, use cat-unstyled on that form.
+  </p>
+  <pre data-file="demo.html"><code>&lt;section data-cat-forms="explicit"&gt;
+  &lt;form class="cat-form"&gt;
+    &lt;label&gt;Email &lt;input type="email" name="email"&gt;&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+  <h3>Who handles interaction?</h3>
+  <p>
+    The browser opens details and popovers. The optional script manages automatic tabs. If your
+    application already controls them, set data-cat-tabs="manual" and update selection, focus and
+    panel visibility together.
+  </p>
+</section>

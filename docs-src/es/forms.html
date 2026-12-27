@@ -157,3 +157,27 @@
   </dl>
   <a href="../examples/playground/es.html#formularios">Abrir el playground</a>
 </section>
+
+<section id="v22">
+  <h2>Opciones de entrega</h2>
+  <p>Agrupa los controles con legend. Escucha input para actualizar el valor.</p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <fieldset class="cat-fieldset">
+        <legend>PDF</legend>
+        <label for="estimate">USD</label>
+        <div class="cat-input-group">
+          <span class="cat-addon">$</span
+          ><input id="estimate" type="number" class="cat-control" value="125" />
+        </div>
+        <label>Calidad<input class="cat-range" type="range" value="80" data-quality /></label
+        ><output>80%</output
+        ><label>Entrega<input type="datetime-local" class="cat-control" /></label
+        ><label>Notas<textarea class="cat-control cat-resize-y"></textarea></label>
+      </fieldset>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;fieldset class="cat-fieldset"&gt;&lt;legend&gt;PDF&lt;/legend&gt;&lt;label for="estimate"&gt;USD&lt;/label&gt;&lt;div class="cat-input-group"&gt;&lt;span class="cat-addon"&gt;$&lt;/span&gt;&lt;input id="estimate" type="number" class="cat-control" value="125"&gt;&lt;/div&gt;&lt;label&gt;Calidad&lt;input class="cat-range" type="range" value="80" data-quality&gt;&lt;/label&gt;&lt;output&gt;80%&lt;/output&gt;&lt;label&gt;Entrega&lt;input type="datetime-local" class="cat-control"&gt;&lt;/label&gt;&lt;label&gt;Notas&lt;textarea class="cat-control cat-resize-y"&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/fieldset&gt;</code></pre>
+</section>

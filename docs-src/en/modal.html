@@ -54,3 +54,54 @@
   </p>
   <a href="examples.html">Explore all examples</a>
 </section>
+<section id="wide">
+  <h2>Wide dialog</h2>
+  <p>Scroll the body on short screens. The external save action targets the form by id.</p>
+  <div data-lab22>
+    <button type="button" class="cat-btn cat-btn-primary" data-open22="review-wide">
+      Review delivery
+    </button>
+    <dialog
+      id="review-wide"
+      class="cat-dialog cat-dialog-wide"
+      style="--cat-dialog-wide-width: 52rem"
+      aria-labelledby="review-wide-title"
+    >
+      <header class="cat-dialog-header">
+        <strong id="review-wide-title">Review delivery</strong
+        ><button type="button" data-close22>Close</button>
+      </header>
+      <div class="cat-dialog-body">
+        <form method="dialog" class="cat-unstyled" id="review-wide-form">
+          <label>Notes<textarea class="cat-control">Costa Brava</textarea></label>
+        </form>
+        <p>Proof 1 · Costa Brava</p>
+        <p>Proof 2 · Costa Brava</p>
+        <p>Proof 3 · Costa Brava</p>
+        <p>Proof 4 · Costa Brava</p>
+        <p>Proof 5 · Costa Brava</p>
+        <p>Proof 6 · Costa Brava</p>
+        <p>Proof 7 · Costa Brava</p>
+        <p>Proof 8 · Costa Brava</p>
+        <p>Proof 9 · Costa Brava</p>
+        <p>Proof 10 · Costa Brava</p>
+        <p>Proof 11 · Costa Brava</p>
+        <p>Proof 12 · Costa Brava</p>
+        <p>Proof 13 · Costa Brava</p>
+        <p>Proof 14 · Costa Brava</p>
+        <p>Proof 15 · Costa Brava</p>
+      </div>
+      <footer class="cat-dialog-footer">
+        <button type="button" data-close22>Cancel</button
+        ><button class="cat-btn cat-btn-primary" form="review-wide-form" value="save">Save</button>
+      </footer>
+    </dialog>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code>&lt;button type="button" class="cat-btn cat-btn-primary" data-open22="review-wide"&gt;Review delivery&lt;/button&gt;&lt;dialog id="review-wide" class="cat-dialog cat-dialog-wide" style="--cat-dialog-wide-width:52rem" aria-labelledby="review-wide-title"&gt;&lt;header class="cat-dialog-header"&gt;&lt;strong id="review-wide-title"&gt;Review delivery&lt;/strong&gt;&lt;button type="button" data-close22&gt;Close&lt;/button&gt;&lt;/header&gt;&lt;div class="cat-dialog-body"&gt;&lt;form method="dialog" class="cat-unstyled" id="review-wide-form"&gt;&lt;label&gt;Notes&lt;textarea class="cat-control"&gt;Costa Brava&lt;/textarea&gt;&lt;/label&gt;&lt;/form&gt;&lt;p&gt;Proof 1 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 2 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 3 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 4 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 5 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 6 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 7 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 8 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 9 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 10 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 11 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 12 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 13 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 14 · Costa Brava&lt;/p&gt;&lt;p&gt;Proof 15 · Costa Brava&lt;/p&gt;&lt;/div&gt;&lt;footer class="cat-dialog-footer"&gt;&lt;button type="button" data-close22&gt;Cancel&lt;/button&gt;&lt;button class="cat-btn cat-btn-primary" form="review-wide-form" value="save"&gt;Save&lt;/button&gt;&lt;/footer&gt;&lt;/dialog&gt;</code></pre>
+  <pre data-file="main.js"><code>const panel = document.querySelector("#review-wide")
+document.querySelector("[data-open22=review-wide]").onclick = () =&gt; panel.showModal()
+panel.querySelectorAll("[data-close22]").forEach(b =&gt; b.onclick = () =&gt; panel.close())</code></pre>
+</section>

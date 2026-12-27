@@ -1,13 +1,13 @@
 (() => {
   const es = document.documentElement.lang === 'es';
   const controls = document.querySelector('.reading');
-  const guided = document.querySelector('.guided');
-  const technical = document.querySelector('.technical');
+  const guided = document.querySelectorAll('.guided, [data-explanation="guided"]');
+  const technical = document.querySelectorAll('.technical, [data-explanation="technical"]');
   const key = 'catcss.docs.reading';
   function choose(level) {
     const basic = level === 'guided';
-    guided.hidden = !basic;
-    if (technical) technical.hidden = basic;
+    for (const section of guided) section.hidden = !basic;
+    for (const section of technical) section.hidden = basic;
     for (const button of controls.querySelectorAll('button'))
       button.setAttribute(
         'aria-pressed',

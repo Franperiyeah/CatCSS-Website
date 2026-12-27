@@ -73,6 +73,11 @@
         "key": "themes",
         "en": "Themes",
         "es": "Temas"
+      },
+      {
+        "key": "migration",
+        "en": "Upgrade from 2.1",
+        "es": "Actualizar desde 2.1"
       }
     ]
   },
@@ -123,6 +128,11 @@
         "key": "visibility",
         "en": "Visibility",
         "es": "Visibilidad"
+      },
+      {
+        "key": "queries",
+        "en": "Container queries",
+        "es": "Consultas de contenedor"
       }
     ]
   },
@@ -229,6 +239,11 @@
         "key": "scroll",
         "en": "Scroll behavior",
         "es": "Desplazamiento"
+      },
+      {
+        "key": "print",
+        "en": "Print layout",
+        "es": "Impresión"
       }
     ]
   },
@@ -365,6 +380,31 @@
         "en": "Project panels",
         "es": "Paneles de proyecto",
         "scripts": ["workspace.js"]
+      },
+      {
+        "key": "disclosure",
+        "en": "Disclosure",
+        "es": "Desplegable simple"
+      },
+      {
+        "key": "popover",
+        "en": "Popover",
+        "es": "Popovers"
+      },
+      {
+        "key": "steps",
+        "en": "Steps",
+        "es": "Pasos"
+      },
+      {
+        "key": "chip",
+        "en": "Filter chips",
+        "es": "Filtros con chips"
+      },
+      {
+        "key": "drawer",
+        "en": "Drawer",
+        "es": "Panel lateral"
       }
     ]
   },

@@ -48,7 +48,10 @@ test('Stable npm install and getting started in both languages', async ({ page }
       'https://www.npmjs.com/package/catcss/v/' + catcssVersion,
     );
     await page.click('#install');
-    await expect(page.locator('body')).toHaveAttribute('data-copied', 'npm install catcss');
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-copied',
+      'npm install --save-exact catcss@' + catcssVersion,
+    );
     await page.click('.install a');
     await expect(page.locator('main')).toContainText(
       'npm install --save-exact catcss@' + catcssVersion,

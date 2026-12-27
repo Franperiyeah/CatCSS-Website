@@ -85,3 +85,25 @@
   </dl>
   <a href="../examples/playground/index.html#botones">Compare buttons in both themes</a>
 </section>
+
+<section id="v22">
+  <h2>Icon actions</h2>
+  <p>
+    Use 44px targets where possible. Compact uses 32px at 16px root size. Confirm destructive
+    actions. aria-busy alone does not block clicks.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button class="cat-btn cat-btn-ghost cat-btn-icon" aria-label="Edit">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M1 15l1-4L12 1l3 3L5 14z" />
+        </svg>
+      </button>
+      <button class="cat-btn cat-btn-danger cat-btn-compact" data-confirm22>Delete…</button>
+      <button class="cat-btn" aria-busy="true" disabled>Saving</button>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;button class="cat-btn cat-btn-ghost cat-btn-icon" aria-label="Edit"&gt;&lt;svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"&gt;&lt;path fill="currentColor" d="M1 15l1-4L12 1l3 3L5 14z"/&gt;&lt;/svg&gt;&lt;/button&gt; &lt;button class="cat-btn cat-btn-danger cat-btn-compact" data-confirm22&gt;Delete…&lt;/button&gt; &lt;button class="cat-btn" aria-busy="true" disabled&gt;Saving&lt;/button&gt;</code></pre>
+</section>

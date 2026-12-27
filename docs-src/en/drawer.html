@@ -1,0 +1,49 @@
+<h1>Drawer</h1>
+<p>
+  Keep the project in view while editing details. The application opens the dialog with showModal().
+  Save closes the demo without sending data.
+</p>
+<section id="demo">
+  <h2>Try it</h2>
+  <p>
+    Open it and press Escape to return focus. Try RTL to reverse cat-drawer-start. Keep the three
+    regions as direct children. Test with reduced motion.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <label><input type="checkbox" data-rtl22 /> RTL</label>
+    <div data-preview>
+      <button type="button" class="cat-btn cat-btn-primary" data-open22="review-drawer">
+        Review delivery
+      </button>
+      <dialog
+        id="review-drawer"
+        class="cat-drawer cat-drawer-start"
+        style="--cat-drawer-size: 25rem"
+        aria-labelledby="review-drawer-title"
+      >
+        <header class="cat-dialog-header">
+          <strong id="review-drawer-title">Review delivery</strong
+          ><button type="button" data-close22>Close</button>
+        </header>
+        <div class="cat-dialog-body">
+          <form method="dialog" class="cat-unstyled" id="review-drawer-form">
+            <label>Notes<textarea class="cat-control">Costa Brava</textarea></label>
+          </form>
+        </div>
+        <footer class="cat-dialog-footer">
+          <button type="button" data-close22>Cancel</button
+          ><button class="cat-btn cat-btn-primary" form="review-drawer-form" value="save">
+            Save
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button type="button" class="cat-btn cat-btn-primary" data-open22="review-drawer"&gt;Review delivery&lt;/button&gt;&lt;dialog id="review-drawer" class="cat-drawer cat-drawer-start" style="--cat-drawer-size:25rem" aria-labelledby="review-drawer-title"&gt;&lt;header class="cat-dialog-header"&gt;&lt;strong id="review-drawer-title"&gt;Review delivery&lt;/strong&gt;&lt;button type="button" data-close22&gt;Close&lt;/button&gt;&lt;/header&gt;&lt;div class="cat-dialog-body"&gt;&lt;form method="dialog" class="cat-unstyled" id="review-drawer-form"&gt;&lt;label&gt;Notes&lt;textarea class="cat-control"&gt;Costa Brava&lt;/textarea&gt;&lt;/label&gt;&lt;/form&gt;&lt;/div&gt;&lt;footer class="cat-dialog-footer"&gt;&lt;button type="button" data-close22&gt;Cancel&lt;/button&gt;&lt;button class="cat-btn cat-btn-primary" form="review-drawer-form" value="save"&gt;Save&lt;/button&gt;&lt;/footer&gt;&lt;/dialog&gt;</code></pre>
+  <pre data-file="main.js"><code>const panel = document.querySelector("#review-drawer")
+document.querySelector("[data-open22=review-drawer]").onclick = () =&gt; panel.showModal()
+panel.querySelectorAll("[data-close22]").forEach(b =&gt; b.onclick = () =&gt; panel.close())</code></pre>
+</section>

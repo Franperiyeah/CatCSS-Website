@@ -5,7 +5,7 @@ category: Releases
 author: CatCSS
 date: 2026-12-22
 tags: [CatCSS, Nido, CSS]
-featured: true
+featured: false
 draft: false
 ---
 

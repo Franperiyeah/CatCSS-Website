@@ -52,3 +52,53 @@
   </p>
   <a href="examples.html">Explore all examples</a>
 </section>
+
+<section id="v22">
+  <h2>Application-controlled tabs</h2>
+  <p>
+    Compare with the automatic group above. Manual mode delegates selection, arrows, focus and
+    hidden to your app. Remove hidden on the active panel. After inserting automatic groups call
+    window.CatCSS.init(root).
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <div class="cat-tabs" data-cat-tabs="manual" role="tablist" aria-label="Nido">
+        <button
+          class="cat-tab active"
+          role="tab"
+          id="a22"
+          aria-controls="p22"
+          aria-selected="true"
+          tabindex="0"
+        >
+          Orbit</button
+        ><button
+          class="cat-tab"
+          role="tab"
+          id="b22"
+          aria-controls="q22"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Forma
+        </button>
+      </div>
+      <div class="cat-tab-content" id="p22" role="tabpanel" aria-labelledby="a22" tabindex="0">
+        Orbit · 60%
+      </div>
+      <div
+        class="cat-tab-content"
+        id="q22"
+        role="tabpanel"
+        aria-labelledby="b22"
+        tabindex="0"
+        hidden
+      >
+        Forma · 80%
+      </div>
+    </div>
+  </div>
+  <pre
+    data-file="demo.html"
+  ><code>&lt;div class="cat-tabs" data-cat-tabs="manual" role="tablist" aria-label="Nido"&gt;&lt;button class="cat-tab active" role="tab" id="a22" aria-controls="p22" aria-selected="true" tabindex="0"&gt;Orbit&lt;/button&gt;&lt;button class="cat-tab" role="tab" id="b22" aria-controls="q22" aria-selected="false" tabindex="-1"&gt;Forma&lt;/button&gt;&lt;/div&gt;&lt;div class="cat-tab-content" id="p22" role="tabpanel" aria-labelledby="a22" tabindex="0"&gt;Orbit · 60%&lt;/div&gt;&lt;div class="cat-tab-content" id="q22" role="tabpanel" aria-labelledby="b22" tabindex="0" hidden&gt;Forma · 80%&lt;/div&gt;</code></pre>
+</section>

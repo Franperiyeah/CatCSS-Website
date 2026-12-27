@@ -1,0 +1,58 @@
+<h1>Actualizar desde 2.1</h1>
+<p>
+  Conserva el marcado y cambia ambos recursos a la vez. Prueba una página antes de migrar las demás.
+</p>
+<section id="demo">
+  <h2>Pruébalo</h2>
+  <p>
+    Cambia btn por cat-btn. Comprueba los estilos propios, el ancho de formularios, ambos temas y el
+    foco.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <div data-preview>
+      <button class="btn btn-primary">Clásico</button>
+      <button class="cat-btn cat-btn-primary">Con prefijo</button>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;button class="btn btn-primary"&gt;Clásico&lt;/button&gt; &lt;button class="cat-btn cat-btn-primary"&gt;Con prefijo&lt;/button&gt;</code></pre>
+  <pre data-file="Terminal"><code>npm install --save-exact catcss@2.2.0</code></pre>
+  <p>
+    Regenera el CSS optimizado y llama a window.CatCSS.init(root) tras insertar pestañas, navegación
+    o acordeones. Tu aplicación gestiona la persistencia. <a href="optimize-es.html">CLI</a>
+  </p>
+</section>
+<section id="compatibility">
+  <h2>¿Qué puedes conservar?</h2>
+  <p>
+    Las clases anteriores siguen funcionando. Los dos botones usan la misma hoja de estilos. Usa los
+    prefijos si otra biblioteca ya utiliza una de las clases. Migra cada componente junto con sus
+    elementos internos.
+  </p>
+  <pre data-file="demo.html"><code>&lt;article class="cat-card"&gt;
+  &lt;div class="cat-card-body"&gt;Nido&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+  <p>
+    btn → cat-btn · card → cat-card · tabs → cat-tabs · navbar → cat-navbar · accordion →
+    cat-accordion
+  </p>
+  <h3>Migra los formularios por separado</h3>
+  <p>
+    Pon data-cat-forms="explicit" en un contenedor. Dentro de él solo reciben los estilos los
+    formularios con cat-form. Para excluir un único formulario antiguo, añade cat-unstyled a ese
+    formulario.
+  </p>
+  <pre data-file="demo.html"><code>&lt;section data-cat-forms="explicit"&gt;
+  &lt;form class="cat-form"&gt;
+    &lt;label&gt;Email &lt;input type="email" name="email"&gt;&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+  <h3>¿Quién gestiona la interacción?</h3>
+  <p>
+    El navegador abre details y los popovers. El script opcional gestiona las pestañas automáticas.
+    Si tu aplicación ya las controla, usa data-cat-tabs="manual" y actualiza a la vez la selección,
+    el foco y la visibilidad de los paneles.
+  </p>
+</section>

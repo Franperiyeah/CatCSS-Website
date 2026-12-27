@@ -1,0 +1,66 @@
+<h1>Container queries</h1>
+<p>
+  Use the available panel width when the same card appears in a sidebar and in the main view.
+  Viewport prefixes respond to the window instead.
+</p>
+<section id="demo">
+  <h2>Try it</h2>
+  <p>
+    Resize either panel. Put cat-query on the parent. Its children can switch at 24, 40 and 56rem.
+    Each threshold supports 36 utilities.
+  </p>
+  <div data-lab22 class="cat-stack">
+    <label
+      >Panel 1 <output>20rem</output
+      ><input class="cat-range" data-width22 type="range" min="16" max="60" value="20"
+    /></label>
+    <div tabindex="0" role="region" aria-label="Preview 1" style="overflow: auto">
+      <div class="cat-query" style="width: 20rem">
+        <div
+          class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-md:cat-cols-3 cq-lg:cat-cols-4 cat-gap-4"
+        >
+          <article class="cat-panel cat-p-3">Design</article>
+          <article class="cat-panel cat-p-3">Review</article>
+          <article class="cat-panel cat-p-3">Delivery</article>
+          <article class="cat-panel cat-p-3">Archive</article>
+        </div>
+      </div>
+    </div>
+    <label
+      >Panel 2 <output>42rem</output
+      ><input class="cat-range" data-width22 type="range" min="16" max="60" value="42"
+    /></label>
+    <div tabindex="0" role="region" aria-label="Preview 2" style="overflow: auto">
+      <div class="cat-query" style="width: 42rem">
+        <div
+          class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-md:cat-cols-3 cq-lg:cat-cols-4 cat-gap-4"
+        >
+          <article class="cat-panel cat-p-3">Design</article>
+          <article class="cat-panel cat-p-3">Review</article>
+          <article class="cat-panel cat-p-3">Delivery</article>
+          <article class="cat-panel cat-p-3">Archive</article>
+        </div>
+      </div>
+    </div>
+    <strong>At article width</strong>
+    <div data-preview>
+      <section class="cat-query">
+        <div
+          class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-md:cat-cols-3 cq-lg:cat-cols-4 cat-gap-4"
+        >
+          <article class="cat-panel cat-p-3">Design</article>
+          <article class="cat-panel cat-p-3">Review</article>
+          <article class="cat-panel cat-p-3">Delivery</article>
+          <article class="cat-panel cat-p-3">Archive</article>
+        </div>
+      </section>
+    </div>
+  </div>
+  <pre
+    tabindex="0"
+    data-file="demo.html"
+  ><code id="snippet">&lt;section class="cat-query"&gt;&lt;div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-md:cat-cols-3 cq-lg:cat-cols-4 cat-gap-4"&gt;&lt;article class="cat-panel cat-p-3"&gt;Design&lt;/article&gt;
+&lt;article class="cat-panel cat-p-3"&gt;Review&lt;/article&gt;
+&lt;article class="cat-panel cat-p-3"&gt;Delivery&lt;/article&gt;
+&lt;article class="cat-panel cat-p-3"&gt;Archive&lt;/article&gt;&lt;/div&gt;&lt;/section&gt;</code></pre>
+</section>

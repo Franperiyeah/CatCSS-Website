@@ -317,5 +317,37 @@
     "sample": "",
     "es": "Abre Nido y busca Costa Brava. En el ejemplo, cambia a 90 tanto el porcentaje visible como el valor de progress. Duplica el artículo y usa el nombre de otro proyecto en el título y en aria-label.",
     "en": "Open Nido and find Costa Brava. In the example, change both the visible percentage and the progress value to 90. Duplicate the article and use the name of a second project in its heading and aria-label."
+  },
+  "queries": {
+    "en": "Resize either panel. Put cat-query on the parent. Its children can switch at 24, 40 and 56rem. Each threshold supports 36 utilities.",
+    "es": "Ajusta cada panel. Pon cat-query en el padre. Los hijos cambian a 24, 40 y 56rem. Cada umbral admite 36 utilidades."
+  },
+  "print": {
+    "en": "Open print preview. cat-avoid-break asks the browser to keep the panel together. Use cat-page-before for an appendix.",
+    "es": "Abre la vista de impresión. cat-avoid-break intenta mantener unido el panel. Usa cat-page-before para un anexo."
+  },
+  "disclosure": {
+    "en": "Tab to the summary and press Space. Keep the summary first. No script is needed.",
+    "es": "Llega al resumen con Tab y pulsa Espacio. Mantén summary como primer hijo. Funciona sin JavaScript."
+  },
+  "popover": {
+    "en": "Match popovertarget to a unique id. Escape or an outside click closes it. Without CSS anchors it appears centered. cat-popover-center forces the fallback.",
+    "es": "Haz coincidir popovertarget con un id único. Cierra con Escape o un clic fuera. Sin anclaje CSS se centra. cat-popover-center fuerza esa posición."
+  },
+  "steps": {
+    "en": "Move aria-current=\"step\" to the final item. Keep just one current step. Your application handles navigation.",
+    "es": "Mueve aria-current=\"step\" al último elemento. Solo debe haber un paso actual. La aplicación controla el avance."
+  },
+  "chip": {
+    "en": "Press Space twice. The app toggles aria-pressed. The disabled option cannot be toggled.",
+    "es": "Pulsa Espacio dos veces. La aplicación cambia aria-pressed. La opción desactivada queda bloqueada."
+  },
+  "drawer": {
+    "en": "Open it and press Escape to return focus. Try RTL to reverse cat-drawer-start. Keep the three regions as direct children. Test with reduced motion.",
+    "es": "Abre y pulsa Escape para devolver el foco. Prueba RTL para invertir cat-drawer-start. Mantén las tres zonas como hijos directos. Prueba el movimiento reducido."
+  },
+  "migration": {
+    "en": "Try replacing btn with cat-btn. Check local overrides, form widths, both themes and keyboard focus.",
+    "es": "Cambia btn por cat-btn. Comprueba los estilos propios, el ancho de formularios, ambos temas y el foco."
   }
 }

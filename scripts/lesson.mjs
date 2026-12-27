@@ -57,7 +57,7 @@ export function lesson(key, lang, body) {
   if (!fragment && !cli) throw Error('Missing example ' + key);
   const name = cli ? t('Terminal', 'Terminal') : 'demo.html';
   const code = cli
-    ? 'npm install\nnpm run build\nnpm run optimize -- examples/playground --out dist/site.min.css'
+    ? 'npm install --save-exact catcss@2.2.0\nnpx catcss init\nnpx catcss build demo.html --out dist/site.min.css'
     : escape(
         '<!doctype html>\n<html lang="' +
           lang +
@@ -71,8 +71,8 @@ export function lesson(key, lang, body) {
     '</h2><ol><li>' +
     (cli
       ? t(
-          'Install Node.js. In VS Code open the repository folder containing package.json and choose Terminal → New Terminal.',
-          'Instala Node.js y abre en VS Code la carpeta del repositorio que contiene package.json. Abre Terminal → Nuevo terminal.',
+          'Create demo.html in an empty project with a cat-p-4 heading. Open a terminal there with Node 22.14+ installed.',
+          'Crea demo.html en un proyecto vacío con un título de clase cat-p-4. Abre allí una terminal con Node 22.14 o superior.',
         )
       : t(
           'Open the CatCSS folder in VS Code. Create <code>demo.html</code> next to the <code>dist</code> folder, outside it.',
