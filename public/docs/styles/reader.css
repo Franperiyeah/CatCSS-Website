@@ -835,3 +835,97 @@ body > header nav .site-group[data-section='help'] .site-list {
     gap: 0.3rem;
   }
 }
+
+/* Site-wide navigation and footer, also loaded by standalone guides. */
+body > header nav.cat-cluster .site-list a.guide-components {
+  display: block;
+}
+body > header nav.cat-cluster .site-list a.guide-built {
+  font-size: 0.9rem;
+}
+body > header nav.cat-cluster .site-list a.guide-built::before {
+  display: none;
+}
+body > header nav.cat-cluster .site-home img {
+  height: auto;
+}
+body > header nav .site-group > summary {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+body > header nav .site-list a[aria-current='page'] {
+  font-weight: 700;
+}
+body > footer.global-foot {
+  background: var(--paper, var(--cat-color-background));
+  color: var(--ink, var(--cat-color-text));
+  border-top: 1px solid var(--line);
+  font: 400 0.92rem/1.5 system-ui;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+.foot-inner {
+  width: min(1070px, 92%);
+  margin: auto;
+}
+.foot-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 3rem 0;
+}
+.foot-groups > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.45rem;
+}
+.foot-groups strong {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+.global-foot a {
+  display: inline-block;
+  padding: 0.12rem 0;
+  color: var(--faint, var(--muted));
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.global-foot a:hover,
+.global-foot a:focus-visible {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+  align-items: center;
+  padding: 1.35rem 0 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+}
+.foot-base .foot-name {
+  margin-right: auto;
+  letter-spacing: -0.04em;
+  font-size: 1.18rem;
+  font-weight: 750;
+  color: var(--brand);
+}
+@media (max-width: 680px) {
+  .foot-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1rem;
+    padding: 2rem 0;
+  }
+  .foot-base {
+    gap: 0.7rem 1rem;
+  }
+  .foot-base .foot-name {
+    width: 100%;
+  }
+}

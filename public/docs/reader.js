@@ -64,7 +64,7 @@
   studio.setAttribute('aria-label', 'CatCSS Studio');
   studio.innerHTML =
     '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>CatCSS </span>Studio';
-  document.querySelector('.gallery-link').after(studio);
+  document.querySelector('body > header nav [data-section=help]').after(studio);
   const starter = document.createElement('code');
   const t = (en, sp) => (es ? sp : en);
   starter.textContent = `<article class="cat-panel cat-p-lg">
@@ -194,67 +194,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!links || !links.querySelector('.gallery-link')) return;
   const es = document.documentElement.lang === 'es';
   const t = (en, sp) => (es ? sp : en);
-  const prefix = es ? '/es/' : '/';
   const guide = !!document.querySelector('#guide-links');
   const studio = links.querySelector('.studio-launch');
   const anchor = document.createComment('navigation');
   studio.before(anchor);
-  function link(label, href) {
-    const a = document.createElement('a');
-    a.textContent = label;
-    a.href = href;
-    if (location.pathname === href) a.setAttribute('aria-current', 'page');
-    return a;
-  }
-  const about = (slug, en, sp) => link(t(en, sp), prefix + 'about/' + slug + '/');
-  const sections = [
-    [
-      'ecosystem',
-      t('Ecosystem', 'Ecosistema'),
-      [
-        links.querySelector(guide ? '.guide-components' : 'a[href*="examples"]'),
-        links.querySelector('.gallery-link'),
-        links.querySelector('.built-link,.guide-built'),
-        link(
-          'Playground',
-          (guide ? '../' : '/') + 'examples/playground/' + t('index', 'es') + '.html',
-        ),
-        links.querySelector('a[href$="/blog/"]'),
-      ],
-    ],
-    [
-      'about',
-      t('About', 'Acerca de'),
-      [
-        about('faq', 'FAQ', 'Preguntas frecuentes'),
-        about('team', 'Team', 'Equipo'),
-        about('releases', 'Releases', 'Versiones'),
-        about('community', 'Community guide', 'Guía de la comunidad'),
-        about('conduct', 'Code of conduct', 'Código de conducta'),
-        about('privacy', 'Privacy', 'Privacidad'),
-      ],
-    ],
-    [
-      'help',
-      t('Support', 'Ayuda'),
-      [
-        link(
-          t('Getting started', 'Primeros pasos'),
-          (guide ? '' : '/docs/') + t('start.html', 'start-es.html'),
-        ),
-        link(
-          t('Report a framework issue', 'Informar de un fallo en CatCSS'),
-          'https://github.com/Franperiyeah/CatCSS-Open-source/issues',
-        ),
-        link(
-          t('Report a website issue', 'Informar de un fallo en la web'),
-          'https://github.com/Franperiyeah/CatCSS-Website/issues',
-        ),
-      ],
-    ],
-  ];
+  const sections = Array.from(links.querySelectorAll('.site-group'), (menu) => [
+    menu.dataset.section,
+    menu.querySelector('summary').textContent,
+    [...menu.querySelectorAll('a')],
+  ]);
   const narrow = matchMedia('(max-width: 860px)');
-  const menus = [];
+  const menus = [...links.querySelectorAll('.site-group')];
   function close(except) {
     for (const menu of menus) if (menu !== except) menu.open = false;
   }

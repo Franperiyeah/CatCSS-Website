@@ -1,4 +1,5 @@
 ---
+import { navigation } from '../../scripts/site-shell.mjs';
 interface Props {
   lang: 'en' | 'es';
   alternate: string;
@@ -27,23 +28,7 @@ const doc = (key: string) =>
       Docs
     </a>
     <nav id="links" aria-label={t('Main', 'Principal')}>
-      <a href={doc('examples')}>{t('Components', 'Componentes')}</a>
-      <a
-        class="built-link"
-        href={t('/built-with/', '/es/built-with/')}
-        aria-current={Astro.url.pathname.includes('/built-with/') ? 'page' : undefined}
-      >
-        {t('Built with CatCSS', 'Hecho con CatCSS')}
-      </a>
-      <a class="gallery-link" href={doc('templates')}>
-        {t('Examples', 'Ejemplos')}
-      </a>
-      <a
-        href={t('/blog/', '/es/blog/')}
-        aria-current={Astro.url.pathname.includes('/blog/') ? 'page' : undefined}
-      >
-        Blog
-      </a>
+      <Fragment set:html={navigation(lang, Astro.url.pathname)} />
     </nav>
     <div class="tools cat-flex cat-items-center">
       <a href={alternate} lang={t('es', 'en')} aria-label={t('ES · Español', 'EN · English')}>

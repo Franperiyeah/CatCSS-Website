@@ -107,6 +107,20 @@
         tags: clean(tags),
       }));
       items.unshift(
+        {
+          href: lang === 'es' ? '../es/why/' : '../why/',
+          group: 'resources',
+          title: clean(t('Why CatCSS?', '¿Por qué CatCSS?')),
+          label: t('Why CatCSS?', '¿Por qué CatCSS?'),
+          tags: 'why por que elegir ventajas framework comparar css',
+        },
+        {
+          href: lang === 'es' ? '../es/why/' : '../why/',
+          group: 'resources',
+          title: clean(t('Why CatCSS?', '¿Por qué CatCSS?')),
+          label: t('Why CatCSS?', '¿Por qué CatCSS?'),
+          tags: 'why por que elegir comparativa ventajas bootstrap tailwind html css',
+        },
         ...[
           ['team', 'Team', 'Equipo', 'fran santaclara instagram youtube twitter'],
           ['faq', 'FAQ', 'Preguntas frecuentes', 'faq ayuda help'],

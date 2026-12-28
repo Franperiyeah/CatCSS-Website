@@ -10,8 +10,8 @@ const t = (en: string, sp: string) => (es ? sp : en);
 const first = t('Simple to start.', 'Fácil para empezar.');
 const second = t('Powerful to grow.', 'Potente para crecer.');
 const summary = t(
-  'A modular CSS framework for building responsive interfaces with ready-made components, utilities and CSS variables.',
-  'Un framework CSS modular para crear interfaces adaptables con componentes, utilidades y variables CSS.',
+  'Build responsive interfaces with the HTML you already know. Start with a component, shape it with utilities and make it yours with CSS.',
+  'Crea interfaces adaptables con el HTML que ya conoces. Empieza con un componente, ajústalo con utilidades y dale tu estilo con CSS.',
 );
 const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
 
@@ -22,33 +22,33 @@ const doc = (key: string) =>
 const features = [
   [
     'layers',
-    'cards',
-    t('Start with HTML', 'Empieza con HTML'),
+    'start',
+    t('Easy to learn', 'Fácil de aprender'),
     t(
-      'Add the stylesheet and build your first card. Bring in JavaScript when you need interactive tabs or accordions.',
-      'Enlaza la hoja de estilos y monta tu primera tarjeta. Añade JavaScript cuando necesites pestañas o acordeones interactivos.',
+      'Start with one stylesheet and a few lines of HTML. Switch to step-by-step instructions whenever you need them.',
+      'Solo necesitas una hoja de estilos y unas líneas de HTML. Activa la guía paso a paso cuando necesites más ayuda.',
     ),
-    t('Build a card', 'Crear una tarjeta'),
+    t('Build your first card', 'Crea tu primera tarjeta'),
   ],
   [
     'tune',
     'themes',
-    t('Make it yours', 'Dale tu estilo'),
+    t('Flexible by nature', 'Flexible por naturaleza'),
     t(
-      'Set your colors once with CSS variables. Try a different accent in the preview and see the exact HTML to reuse.',
-      'Define los colores con variables CSS. Prueba otro tono en la vista previa y copia el HTML con tus cambios.',
+      'Mix components with your own CSS. Change the theme of a single panel without touching the rest of the page.',
+      'Combina componentes con tu propio CSS. Cambia el tema de un panel sin tocar el resto de la página.',
     ),
-    t('Explore themes', 'Explorar temas'),
+    t('Try the themes', 'Prueba los temas'),
   ],
   [
     'code',
     'optimize',
-    t('Ship only what you use', 'Carga solo lo que uses'),
+    t('Lightweight by choice', 'Ligero a tu medida'),
     t(
-      'Choose the full stylesheet or combine the core with the utilities your layout needs.',
-      'Usa la hoja completa o combina la base con las utilidades que necesites para maquetar tu página.',
+      'Use the full stylesheet today. When size matters, select the modules your project needs with the CatCSS CLI.',
+      'Empieza con la hoja completa. Cuando el tamaño importe, elige los módulos de tu proyecto con la CLI de CatCSS.',
     ),
-    t('Optimize CSS', 'Optimizar CSS'),
+    t('Optimize CSS', 'Optimiza el CSS'),
   ],
 ] as const;
 ---
@@ -72,20 +72,53 @@ const features = [
         </a>
         <button class="btn btn-secondary" data-open-studio aria-haspopup="dialog">
           <Icon name="code" />
-          {t('Open Studio', 'Abrir Studio')}
+          {t('Try Studio', 'Probar Studio')}
         </button>
+        <a class="why-link" href={es ? '/es/why/' : '/why/'}>
+          {t('Why CatCSS?', '¿Por qué CatCSS?')}
+          <Icon name="arrow" />
+        </a>
       </div>
-      <button
-        id="install"
-        data-copy={t('Copy command', 'Copiar comando')}
-        data-done={t('Copied', 'Copiado')}
-        data-manual={t('Select and copy', 'Selecciona y copia')}
-      >
-        <code>npm install --save-exact catcss@{version}</code>
-        <span aria-live="polite">{t('Copy command', 'Copiar comando')}</span>
-      </button>
+      <details class="quick-install">
+        <summary>{t('Quick install', 'Instalación rápida')}</summary>
+        <div>
+          <button
+            id="install"
+            data-copy={t('Copy command', 'Copiar comando')}
+            data-done={t('Copied', 'Copiado')}
+            data-manual={t('Select and copy', 'Selecciona y copia')}
+          >
+            <code>npm install --save-exact catcss@{version}</code>
+            <span aria-live="polite">{t('Copy command', 'Copiar comando')}</span>
+          </button>
+          <a href="/dist/catcss.min.css" download>
+            {t('Download CSS', 'Descargar CSS')}
+          </a>
+        </div>
+      </details>
     </section>
-
+    <section class="features" aria-label={t('Explore CatCSS', 'Explora CatCSS')}>
+      {features.map(([icon, key, title, body, label]) => (
+        <article>
+          <Icon name={icon} />
+          <h2>{title}</h2>
+          <p>{body}</p>
+          <a href={doc(key)}>
+            {label}
+            <Icon name="arrow" />
+          </a>
+        </article>
+      ))}
+    </section>
+    <div class="demo-intro">
+      <h2>{t('See your CSS at work', 'Prueba los cambios en directo')}</h2>
+      <p>
+        {t(
+          'Change the color or corner radius, then open the code in Studio.',
+          'Cambia el color o el radio de las esquinas y abre el código en Studio.',
+        )}
+      </p>
+    </div>
     <section class="demo" aria-label={t('Interactive example', 'Ejemplo interactivo')}>
       <div class="preview">
         <div class="controls cat-flex cat-items-center cat-gap-sm">
@@ -133,19 +166,7 @@ const features = [
       </div>
       <pre data-file="index.html"><code id="source"></code></pre>
     </section>
-    <section class="features" aria-label={t('Explore CatCSS', 'Explora CatCSS')}>
-      {features.map(([icon, key, title, body, label]) => (
-        <article>
-          <Icon name={icon} />
-          <h2>{title}</h2>
-          <p>{body}</p>
-          <a href={doc(key)}>
-            {label}
-            <Icon name="arrow" />
-          </a>
-        </article>
-      ))}
-    </section>
+
     <section class="showcase">
       <h2>
         <a href={t('/built-with/', '/es/built-with/')}>
@@ -219,24 +240,12 @@ const features = [
       </div>
       <a href={doc('templates')}>{t('All templates', 'Todas las plantillas')} →</a>
     </section>
-    <section class="lab cat-flex cat-items-center cat-justify-between cat-flex-wrap cat-gap-md">
-      <div>
-        <h2>CatCSS Studio</h2>
-        <p>
-          {t(
-            'Edit HTML and see the result as you type. No setup required.',
-            'Escribe HTML y ve el resultado al instante, sin instalar nada.',
-          )}
-        </p>
-      </div>
-      <button class="btn btn-primary" data-open-studio aria-haspopup="dialog">
-        {t('Open Studio', 'Abrir Studio')} →
-      </button>
-    </section>
 
     <section class="evidence" aria-labelledby="performance-title">
       <div>
-        <h2 id="performance-title">{t('How the homepage scored', 'La portada a prueba')}</h2>
+        <h2 id="performance-title">
+          {t('From the blog · Testing our homepage', 'Del blog · La portada a prueba')}
+        </h2>
         <p>
           {t(
             'PageSpeed Insights · December 2026 · Mobile and desktop',
@@ -277,14 +286,6 @@ const features = [
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap cat-flex cat-justify-center cat-flex-wrap cat-gap-lg">
-      <span>CatCSS · MIT</span>
-      <a href={doc('index')}>{t('Documentation', 'Documentación')}</a>
-      <a href={repo}>GitHub</a>
-      <a href="https://www.npmjs.com/package/catcss">npm</a>
-    </div>
-  </footer>
 </BaseLayout>
 <script>
   const install = document.querySelector<HTMLButtonElement>('#install')!;

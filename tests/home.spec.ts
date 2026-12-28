@@ -47,6 +47,7 @@ test('Stable npm install and getting started in both languages', async ({ page }
       'href',
       'https://www.npmjs.com/package/catcss/v/' + catcssVersion,
     );
+    await page.click('.quick-install summary');
     await page.click('#install');
     await expect(page.locator('body')).toHaveAttribute(
       'data-copied',

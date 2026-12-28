@@ -102,9 +102,6 @@
   overflow-wrap: anywhere;
   padding: 18px;
 }
-.journal + footer {
-  text-align: center;
-}
 
 @media (min-width: 740px) {
   .journal .entry.featured {

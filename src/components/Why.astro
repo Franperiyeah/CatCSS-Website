@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+interface Props {
+  lang: 'en' | 'es';
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = (a: string, b: string) => (es ? b : a);
+const root = es ? '/es/' : '/';
+const doc = (key: string) => '/docs/' + key + (es ? '-es' : '') + '.html';
+const title = t('Why CatCSS?', '¿Por qué CatCSS?');
+const intro = t(
+  'Build a useful interface with HTML today. Decide how much styling, JavaScript and tooling you need as your project grows.',
+  'Crea una interfaz útil con HTML desde el primer día. Decide cuánto CSS, JavaScript y herramientas necesitas a medida que crece tu proyecto.',
+);
+const label = t('Project handoff', 'Entrega del proyecto');
+const date = t('Friday · 10:00', 'Viernes · 10:00');
+const steps = [
+  [
+    t('HTML', 'HTML'),
+    t(
+      'Start with the content. The heading and the due date make sense even without a stylesheet.',
+      'Empieza por el contenido. El título y la fecha se entienden incluso sin una hoja de estilos.',
+    ),
+    '',
+  ],
+  [
+    t('Component', 'Componente'),
+    t(
+      'Add a panel and padding. The panel gets its border, background and corners from CatCSS.',
+      'Añade un panel y espacio interior. CatCSS se encarga del borde, el fondo y las esquinas.',
+    ),
+    'cat-panel cat-p-4',
+  ],
+  [
+    t('Your style', 'Tu estilo'),
+    t(
+      'Use flex utilities to align both items. Change the radius on this panel only. Resize the preview in Studio to see the date wrap.',
+      'Alinea los datos con utilidades de Flexbox y cambia el radio solo en este panel. En Studio, reduce el ancho para ver cómo la fecha pasa a la línea siguiente.',
+    ),
+    'cat-panel cat-p-4 cat-flex cat-flex-wrap cat-justify-between cat-gap-2',
+  ],
+];
+const samples = steps.map(
+  ([, , cls], i) =>
+    '<article' +
+    (cls ? ' class="' + cls + '"' : '') +
+    (i === 2 ? '\n  style="--cat-panel-radius: 24px"' : '') +
+    '>\n  <strong>' +
+    label +
+    '</strong>\n  <span>' +
+    date +
+    '</span>\n</article>',
+);
+const paths = [
+  [
+    t('My first page', 'Mi primera página'),
+    t(
+      'Start with a CSS file and an HTML document. Choose step-by-step mode in the component guides.',
+      'Empieza con un archivo CSS y otro HTML. Activa el modo paso a paso en las guías de componentes.',
+    ),
+    doc('start'),
+  ],
+  [
+    t('A server-rendered app', 'Una aplicación de servidor'),
+    t(
+      'Keep your Laravel or Django templates. Add classes to the HTML you already render. Try one form before styling the rest.',
+      'Conserva tus plantillas de Laravel o Django. Añade clases al HTML que ya generas. Prueba con un formulario antes de cambiar el resto.',
+    ),
+    doc('forms'),
+  ],
+  [
+    t('An existing frontend', 'Un frontend existente'),
+    t(
+      'Import the stylesheet once in React or Vue. If your app already controls tabs, use manual mode to avoid a second set of handlers.',
+      'Importa el CSS una vez en React o Vue. Si tu aplicación ya controla las pestañas, utiliza el modo manual para evitar duplicar eventos.',
+    ),
+    doc('tabs'),
+  ],
+];
+const action = t('Save', 'Guardar');
+---
+
+<BaseLayout lang={lang} title={title} description={intro}>
+  <Header lang={lang} alternate={es ? '/why/' : '/es/why/'} />
+  <main id="main" class="why">
+    <header class="intro">
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </header>
+    <section aria-labelledby="sample-title">
+      <h2 id="sample-title">{t('One card, three steps', 'Una ficha en tres pasos')}</h2>
+      <p>
+        {t(
+          'Select a step to compare the preview and the HTML. All three examples use the same content.',
+          'Elige un paso para comparar el resultado y su HTML. El contenido es el mismo en los tres ejemplos.',
+        )}
+      </p>
+      <div
+        class="steps cat-flex cat-flex-wrap cat-gap-2"
+        role="group"
+        aria-labelledby="sample-title"
+      >
+        {steps.map(([name], i) => (
+          <button
+            type="button"
+            class="cat-chip"
+            data-step={i}
+            aria-pressed={i === 1}
+            aria-controls="result"
+          >
+            {i + 1}. {name}
+          </button>
+        ))}
+      </div>
+      <div id="result">
+        <div class="preview-box">
+          <article class={steps[1][2]}>
+            <strong>{label}</strong> <span>{date}</span>
+          </article>
+        </div>
+        <p role="status">{steps[1][1]}</p>
+        <pre data-file="index.html"><code id="why-code">{samples[1]}</code></pre>
+      </div>
+    </section>
+    <section>
+      <h2>{t('Where do you want to start?', '¿Por dónde quieres empezar?')}</h2>
+      <div class="paths">
+        {paths.map(([name, body, url]) => (
+          <article>
+            <h3>
+              <a href={url}>
+                {name} <Icon name="arrow" />
+              </a>
+            </h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2>{t('Three ways to style a button', 'Tres formas de dar estilo a un botón')}</h2>
+      <p>
+        {t(
+          'Each example assumes its own stylesheet. Compare what you specify in the markup. Colors and spacing vary by framework.',
+          'Cada ejemplo presupone su propia hoja de estilos. Fíjate en lo que defines en el marcado. El color y el espaciado varían según el framework.',
+        )}
+      </p>
+      {[
+        [
+          'Bootstrap',
+          'btn btn-primary',
+          t(
+            'Start with a predefined button and choose its variant.',
+            'Parte de un botón predefinido y elige su variante.',
+          ),
+          'https://getbootstrap.com/docs/5.3/components/buttons/',
+        ],
+        [
+          'Tailwind CSS',
+          'rounded-md bg-teal-700 px-4 py-2 text-white hover:bg-teal-800',
+          t(
+            'Choose individual utilities for spacing, color, corners and hover.',
+            'Elige utilidades para el espaciado, el color, las esquinas y el estado al pasar el cursor.',
+          ),
+          'https://tailwindcss.com/docs/styling-with-utility-classes',
+        ],
+        [
+          'CatCSS',
+          'cat-btn cat-btn-primary cat-px-4',
+          t(
+            'Keep the component’s interaction styles and adjust its horizontal padding with a utility.',
+            'Conserva los estados del componente y ajusta el espacio horizontal con una utilidad.',
+          ),
+          doc('buttons'),
+        ],
+      ].map(([name, classes, text, url]) => (
+        <div class="comparison">
+          <h3>
+            <a href={url}>{name}</a>
+          </h3>
+          <div>
+            <code>{'<button class="' + classes + '">' + action + '</button>'}</code>
+            <p>{text}</p>
+          </div>
+        </div>
+      ))}
+      <p>
+        {t(
+          'If your team already has a design system, try one isolated view first. Review global resets and form styles before loading another stylesheet across the entire application.',
+          'Si tu equipo ya tiene un sistema de diseño, prueba primero en una vista aislada. Revisa los estilos globales y los formularios antes de añadir otra hoja a toda la aplicación.',
+        )}
+      </p>
+    </section>
+    <section>
+      <h2>
+        {t('From a card to an operations console', 'De una ficha a una consola de operaciones')}
+      </h2>
+      <p>
+        {t(
+          'Open the Argo Ephemeral demo and inspect the failed deployment. The console keeps the environment list in view while you check the Git revision. Explore how the project uses React and a selection of CatCSS modules.',
+          'Abre la demo de Argo Ephemeral e inspecciona el despliegue fallido. La consola mantiene la lista de entornos a la vista mientras compruebas la revisión de Git. Descubre cómo combina React con una selección de módulos de CatCSS.',
+        )}
+      </p>
+      <div class="end">
+        <a href={root + 'built-with/'}>{t('Explore Argo', 'Explora Argo')} →</a>
+        <a href={doc('optimize')}>{t('Choose your CSS modules', 'Elige tus módulos CSS')} →</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<script is:inline define:vars={{ steps, samples }}>
+  {
+    const buttons = document.querySelectorAll('.why [data-step]');
+    const panel = document.querySelector('.preview-box article');
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        panel.className = steps[index][2];
+        panel.style.setProperty('--cat-panel-radius', index === 2 ? '24px' : '');
+        document.querySelector('#result [role=status]').textContent = steps[index][1];
+        document.querySelector('#why-code').textContent = samples[index];
+      }),
+    );
+  }
+</script>
+<style>
+  .why {
+    width: min(92%, 56rem);
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+  }
+  h3 {
+    font-size: 1.08rem;
+    line-height: 1.4;
+  }
+  p {
+    color: var(--faint);
+    line-height: 1.65;
+    margin-top: 0.75rem;
+  }
+  .intro p {
+    font-size: 1.16rem;
+    max-width: 60ch;
+  }
+  section {
+    margin-top: 3rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .steps,
+  .end {
+    margin: 1.4rem 0 1rem;
+  }
+  .steps button {
+    font: 600 0.94rem system-ui;
+    cursor: pointer;
+  }
+  .steps button[aria-pressed='true'] {
+    background: var(--brand);
+    color: var(--paper);
+  }
+  .preview-box {
+    background: var(--wash);
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border-radius: 1rem;
+  }
+  .preview-box article {
+    max-width: 29rem;
+    margin: auto;
+  }
+  .preview-box .cat-panel {
+    --cat-panel-bg: var(--paper);
+  }
+  #result p {
+    margin-block: 1rem;
+  }
+  #result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 1rem;
+  }
+  .paths {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .paths svg {
+    vertical-align: middle;
+  }
+  a {
+    color: var(--brand);
+    font-weight: 600;
+    text-underline-offset: 0.25rem;
+  }
+  .comparison {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    background: var(--wash);
+    border-radius: 0.7rem;
+    gap: 0.65rem;
+  }
+  .comparison p {
+    font-size: 0.94rem;
+    margin-top: 0.4rem;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+  @media (max-width: 700px) {
+    .paths,
+    .comparison {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

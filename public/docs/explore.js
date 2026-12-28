@@ -3,10 +3,7 @@
   const es = root.lang === 'es';
   const t = (english, spanish) => (es ? spanish : english);
   const toolbar = document.querySelector('header nav');
-  toolbar.setAttribute(
-    'aria-label',
-    t('Examples, Studio and preferences', 'Ejemplos, Studio y preferencias'),
-  );
+  toolbar.setAttribute('aria-label', t('Main navigation', 'Navegación principal'));
   const tools = document.createElement('div');
   tools.className = 'doc-tools';
   tools.innerHTML =
@@ -23,7 +20,7 @@
     '</option><option value="dark">' +
     t('Dark', 'Oscuro') +
     '</option></select></label>';
-  toolbar.querySelector('.gallery-link').after(tools);
+  toolbar.querySelector('[data-section=help]').after(tools);
   function save(key, value) {
     try {
       localStorage.setItem('catcss.docs.' + key, value);

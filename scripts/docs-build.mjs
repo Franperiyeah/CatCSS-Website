@@ -1,3 +1,4 @@
+import { navigation, footer } from './site-shell.mjs';
 import { join } from 'node:path';
 import { extraGuide } from './extra-guide.mjs';
 import { suggestions } from './suggestions.mjs';
@@ -371,14 +372,8 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild, names) {
     list,
     skip: t('Skip to content', 'Saltar al contenido'),
     language: t('Language', 'Idioma'),
-    gallery:
-      '<a class="gallery-link" href="' +
-      href('templates', lang) +
-      '"' +
-      (key === 'templates' ? ' aria-current="page"' : '') +
-      '><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>' +
-      t('Examples<span> with CatCSS</span>', 'Ejemplos<span> con CatCSS</span>') +
-      '</a>',
+    gallery: navigation(lang, href(key, lang), true),
+    footer: footer(lang, true),
     languages: es
       ? '<a lang="en" href="' + alternate + '">English</a> <b>Español</b>'
       : '<b>English</b> <a lang="es" href="' + alternate + '">Español</a>',

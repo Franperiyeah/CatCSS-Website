@@ -119,24 +119,6 @@ footer a:hover {
   position: relative;
   isolation: isolate;
 }
-.hero:before,
-.hero:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-.hero:before {
-  background:
-    linear-gradient(var(--mesh) 1px, transparent 1px),
-    linear-gradient(90deg, var(--mesh) 1px, transparent 1px);
-  background-size: 62px 62px;
-  mask-image: linear-gradient(black, transparent 90%);
-}
-.hero:after {
-  background: radial-gradient(ellipse at center, var(--paper) 18%, transparent 72%);
-}
 .hero .release {
   font: 600 0.82rem system-ui;
   color: var(--brand);
@@ -160,19 +142,24 @@ footer a:hover {
   height: 16px;
 }
 .hero h1 {
-  font-size: clamp(2rem, 7.05vw, 6.1rem);
+  font-size: clamp(2rem, 6.65vw, 5.8rem);
   letter-spacing: -0.045em;
   line-height: 1.04;
   font-weight: 700;
-  margin: 23px 0 24px;
+  margin: 20px 0;
+  text-wrap: balance;
 }
 :lang(es).hero h1 {
-  font-size: clamp(1.7rem, 6.4vw, 5.65rem);
+  font-size: clamp(1.7rem, 6.05vw, 5.1rem);
 }
 .hero h1 span {
   display: block;
   color: var(--brand);
-  background: linear-gradient(108deg, var(--brand) 23%, var(--accent) 72%);
+  background: linear-gradient(
+    108deg,
+    var(--brand) 23%,
+    color-mix(in srgb, var(--accent), var(--ink) 16%) 85%
+  );
   background-clip: text;
   -webkit-text-fill-color: transparent;
   padding: 0 0.06em 0.1em;
@@ -281,7 +268,8 @@ footer a:hover {
 .features {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5%;
-  padding: 84px 0;
+  padding: 48px 0 56px;
+  border-block: 1px solid var(--line);
 }
 .features article > svg {
   color: var(--brand);
@@ -305,12 +293,7 @@ footer a:hover {
 .release:hover {
   text-decoration: underline;
 }
-footer {
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
-  color: var(--faint);
-}
+
 @media (max-width: 1040px) {
   #menu {
     display: flex;
@@ -463,13 +446,11 @@ footer {
 #task {
   margin: 22px auto 0;
 }
-.showcase,
-.lab {
+.showcase {
   width: min(1070px, 92%);
   margin: 0 auto 70px;
 }
-.showcase h2,
-.lab h2 {
+.showcase h2 {
   font-size: clamp(1.7rem, 3vw, 2.4rem);
   letter-spacing: -0.045em;
   margin: 0;
@@ -501,29 +482,16 @@ footer {
   border: 1px solid var(--line);
   margin-bottom: 12px;
 }
-.lab {
-  padding: clamp(22px, 4vw, 48px);
-  background: var(--wash);
-  border-radius: 20px;
-}
-.lab p {
-  margin: 8px 0 0;
-  color: var(--faint);
-}
-.lab button,
 #task {
   padding: 12px 20px;
   font-weight: 600;
   border-radius: 9px;
 }
-footer {
-  padding: 30px 0;
-}
+
 @media (max-width: 900px) {
   .shots {
     grid-template-columns: 1fr;
   }
-  .lab,
   .showcase {
     max-width: 600px;
   }
@@ -779,4 +747,89 @@ html {
 
 #links .built-link {
   white-space: nowrap;
+}
+
+.hero .why-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--brand);
+  font-weight: 650;
+  padding: 0.75rem;
+}
+.why-link:hover,
+.quick-install a:hover {
+  text-decoration: underline;
+}
+.quick-install {
+  margin: 1rem auto 0;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 0.91rem;
+  color: var(--faint);
+}
+.quick-install summary {
+  cursor: pointer;
+  width: fit-content;
+  margin: auto;
+  padding: 0.45rem;
+}
+.quick-install > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+.quick-install #install {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.quick-install a {
+  color: var(--brand);
+  font-weight: 600;
+}
+.demo-intro {
+  width: min(1070px, 92%);
+  margin: 4rem auto 1.5rem;
+}
+.demo-intro h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+.demo-intro p {
+  margin: 0.5rem 0;
+  color: var(--faint);
+}
+.demo {
+  margin-bottom: 4.5rem;
+}
+.features p {
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .hero .why-link {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero {
+    padding-block: 2.5rem;
+  }
+  .demo-intro {
+    margin-top: 2.5rem;
+  }
+  .demo {
+    margin-bottom: 3rem;
+  }
+  .quick-install #install span {
+    display: block;
+    margin: 0.5rem 0 0;
+  }
 }
