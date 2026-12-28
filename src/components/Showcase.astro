@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+interface Props {
+  lang: 'en' | 'es';
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = (a: string, b: string) => (es ? b : a);
+const title = t('Built with CatCSS', 'Hecho con CatCSS');
+const intro = t(
+  'Explore community projects, try the interface and see how the team put it together.',
+  'Descubre proyectos de la comunidad, prueba la interfaz y conoce cómo la ha construido el equipo.',
+);
+const repo = 'https://github.com/Franperiyeah/argo-ephemeral-operator';
+const demo = 'https://argo-ephemeral-demo.vercel.app/#/environments';
+const cases = [
+  [
+    'billing-api',
+    'commerce',
+    'release/v3',
+    t('Failed', 'Fallido'),
+    '#ffb5af',
+    t(
+      'The namespace exists, but the Git revision could not be found. Check the revision before retrying.',
+      'El espacio de nombres existe, pero no se encontró la revisión de Git. Comprueba la revisión antes de reintentar.',
+    ),
+  ],
+  [
+    'auth-gateway',
+    'identity',
+    'fix/session',
+    t('Expiring', 'A punto de caducar'),
+    '#ffd489',
+    t(
+      'The session has 36 minutes left. In the demo, open Change expiration to review the available options.',
+      'A la sesión le quedan 36 minutos. En la demo, abre Change expiration para consultar las opciones.',
+    ),
+  ],
+  [
+    'checkout-preview',
+    'commerce',
+    'pr-482',
+    t('Active', 'Activo'),
+    '#77edd1',
+    t(
+      'The preview is active. Switch to Timeline in the demo to compare its remaining lifetime with other environments.',
+      'La vista previa está activa. Cambia a Timeline en la demo para comparar su duración con la de otros entornos.',
+    ),
+  ],
+];
+---
+
+<BaseLayout lang={lang} title={title + ' · Argo Ephemeral'} description={intro}>
+  <Header lang={lang} alternate={t('/es/built-with/', '/built-with/')} />
+  <main id="main" class="collection">
+    <h1>{title}</h1>
+    <p class="intro">{intro}</p>
+    <article id="argo">
+      <div class="feature">
+        <div>
+          <small>{t('Developer tools', 'Herramientas de desarrollo')} · Kubernetes</small>
+          <h2>Argo Ephemeral</h2>
+          <p>
+            {t(
+              'A pull request needs its own test environment. Who cleans it up after review? This console brings the deployment, its Git revision and its expiration time into one view.',
+              'Una pull request necesita su propio entorno de pruebas. ¿Quién lo retira al terminar la revisión? Esta consola reúne el despliegue, su revisión de Git y el tiempo que le queda en una sola vista.',
+            )}
+          </p>
+          <div class="actions-row cat-flex cat-flex-wrap cat-gap-4 cat-items-center">
+            <a class="primary" href={demo} target="_blank" rel="noopener noreferrer">
+              {t('Open demo', 'Abrir demo')} <span aria-hidden="true">↗</span>
+            </a>
+            <a href={repo}>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="note">
+            {t(
+              'Simulated data. No cluster or account required.',
+              'Datos simulados. Sin clúster ni registro.',
+            )}
+          </p>
+        </div>
+        <section class="console" aria-labelledby="sample" data-cat-theme="dark">
+          <h3 id="sample">{t('Inspect an environment', 'Inspecciona un entorno')}</h3>
+          {cases.map(([name, ns, revision, status, color, body], index) => (
+            <details open={index === 0} name="environment">
+              <summary>
+                <span>{name}</span>
+                <b style={{ color }}>{status}</b>
+              </summary>
+              <div>
+                <code>
+                  {ns} / {revision}
+                </code>
+                <p>{body}</p>
+              </div>
+            </details>
+          ))}
+        </section>
+      </div>
+      <div class="story-grid">
+        <section>
+          <h3>{t('What runs in the cluster', 'Qué ocurre en el clúster')}</h3>
+          <p>
+            {t('A developer declares an', 'Un desarrollador declara un recurso')}{' '}
+            <code>EphemeralApplication</code>.{' '}
+            {t(
+              'The Go operator creates a namespace in Kubernetes or OpenShift. Argo CD deploys the requested revision into it. The operator monitors the application and removes the temporary environment when it expires.',
+              'El operador escrito en Go crea un espacio de nombres en Kubernetes u OpenShift. Argo CD despliega allí la revisión solicitada. El operador supervisa la aplicación y elimina el entorno temporal al cumplirse el plazo.',
+            )}
+          </p>
+          <a href={repo + '#how-it-works'}>
+            {t('See the operator lifecycle', 'Ver el ciclo de vida del operador')} →
+          </a>
+        </section>
+        <section>
+          <h3>{t('What CatCSS does in the console', 'Qué aporta CatCSS a la consola')}</h3>
+          <p>
+            {t(
+              'The React interface uses a custom build of CatCSS 2.2. Ten modules cover the workspace, dashboard, table, tabs, forms, actions and feedback. In the demo, select Failed and open Inspect to see how a detailed diagnosis fits beside the list.',
+              'La interfaz en React utiliza una compilación de CatCSS 2.2 con diez módulos para el panel, las tablas, las pestañas, los formularios y las acciones, entre otros. En la demo, selecciona Failed y abre Inspect para ver el diagnóstico junto a la lista.',
+            )}
+          </p>
+          <a href={t('/blog/catcss-2-2/', '/es/blog/catcss-2-2/')}>
+            {t('Build an adaptive status card', 'Crea una ficha de estado adaptable')} →
+          </a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <a href={t('/docs/templates.html', '/docs/templates-es.html')}>
+      {t('Explore CatCSS templates', 'Explorar plantillas de CatCSS')} →
+    </a>
+  </footer>
+</BaseLayout>
+<style>
+  .collection {
+    width: min(1100px, 92%);
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.05em;
+    line-height: 1.07;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0.7rem 0 1rem;
+  }
+  p {
+    color: var(--faint);
+    line-height: 1.65;
+  }
+  .intro {
+    margin: 1rem 0 2.4rem;
+    font-size: 1.14rem;
+    max-width: 56ch;
+  }
+  .feature,
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.4rem, 4vw, 3.8rem);
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .feature {
+    align-items: center;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
+  }
+  small,
+  a {
+    color: var(--brand);
+    font-weight: 650;
+  }
+  .actions-row {
+    margin: 1.5rem 0 0.7rem;
+    gap: 1rem;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .primary {
+    background: var(--brand);
+    color: var(--paper);
+    border-radius: 0.6rem;
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+  }
+  .primary:hover {
+    text-decoration: underline;
+  }
+  .note {
+    font-size: 0.87rem;
+  }
+  .console {
+    background: #101b2c;
+    color: #f4f8ff;
+    padding: clamp(0.85rem, 2vw, 1.5rem);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px #10223922;
+  }
+  .console h3 {
+    font-size: 1.1rem;
+    margin: 0 0 1rem;
+  }
+  details {
+    border-top: 1px solid #354354;
+  }
+  summary {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: pointer;
+    padding: 1rem 0;
+    font-weight: 600;
+  }
+  summary::before {
+    content: '+';
+    color: #86efda;
+  }
+  details[open] summary::before {
+    content: '−';
+  }
+  summary b {
+    margin-left: auto;
+    font-size: 0.81rem;
+  }
+  .console code {
+    color: #93e5da;
+    background: transparent;
+  }
+  .console p {
+    color: #ccd7e6;
+    margin: 0.4rem 0 1.1rem;
+    font-size: 0.9rem;
+  }
+  .story-grid h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.025em;
+  }
+  .story-grid p {
+    margin: 0.75rem 0 1rem;
+  }
+  @media (max-width: 850px) {
+    .feature,
+    .story-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

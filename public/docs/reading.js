@@ -17,7 +17,11 @@
   header.append(github);
   const blog = make('a', 'guide-blog', 'Blog');
   blog.href = es ? '/es/blog/' : '/blog/';
-  get('.gallery-link').after(blog);
+  const built = make('a', 'guide-blog guide-built', t('Built with CatCSS', 'Hecho con CatCSS'));
+  built.title = built.textContent;
+  built.setAttribute('aria-label', built.textContent);
+  built.href = es ? '/es/built-with/' : '/built-with/';
+  get('.gallery-link').after(built, blog);
   const shell = header.parentElement;
   new ResizeObserver(() =>
     document.documentElement.style.setProperty('--nav-height', shell.offsetHeight + 'px'),

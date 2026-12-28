@@ -311,7 +311,7 @@ footer {
   font-size: 0.9rem;
   color: var(--faint);
 }
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   #menu {
     display: flex;
   }
@@ -598,7 +598,7 @@ html {
   max-height: calc(100dvh - 52px);
   overflow: auto;
 }
-@media (min-width: 901px) and (max-width: 1050px) {
+@media (min-width: 1041px) and (max-width: 1240px) {
   .top .wrap,
   #links {
     gap: 14px;
@@ -775,4 +775,8 @@ html {
     padding: 0.2rem;
     font-size: 0.75rem;
   }
+}
+
+#links .built-link {
+  white-space: nowrap;
 }

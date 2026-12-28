@@ -28,6 +28,13 @@ const doc = (key: string) =>
     </a>
     <nav id="links" aria-label={t('Main', 'Principal')}>
       <a href={doc('examples')}>{t('Components', 'Componentes')}</a>
+      <a
+        class="built-link"
+        href={t('/built-with/', '/es/built-with/')}
+        aria-current={Astro.url.pathname.includes('/built-with/') ? 'page' : undefined}
+      >
+        {t('Built with CatCSS', 'Hecho con CatCSS')}
+      </a>
       <a class="gallery-link" href={doc('templates')}>
         {t('Examples', 'Ejemplos')}
       </a>

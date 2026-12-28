@@ -147,7 +147,11 @@ const features = [
       ))}
     </section>
     <section class="showcase">
-      <h2>{t('Built with CatCSS', 'Hecho con CatCSS')}</h2>
+      <h2>
+        <a href={t('/built-with/', '/es/built-with/')}>
+          {t('Built with CatCSS', 'Hecho con CatCSS')} <span aria-hidden="true">→</span>
+        </a>
+      </h2>
       <article class="argo-feature cat-grid cat-cols-1 md:cat-cols-2 cat-gap-6 cat-items-center">
         <div>
           <small>

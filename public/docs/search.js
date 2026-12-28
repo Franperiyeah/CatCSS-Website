@@ -106,13 +106,22 @@
         title: clean(label),
         tags: clean(tags),
       }));
-      items.unshift({
-        href: lang === 'es' ? '../es/?studio' : '../?studio',
-        group: 'resources',
-        title: 'catcss studio',
-        label: 'CatCSS Studio',
-        tags: 'studio editor codigo code html css',
-      });
+      items.unshift(
+        {
+          href: lang === 'es' ? '../es/built-with/' : '../built-with/',
+          group: 'resources',
+          title: clean(t('Built with CatCSS', 'Hecho con CatCSS')),
+          label: t('Built with CatCSS', 'Hecho con CatCSS'),
+          tags: 'built with catcss argo ephemeral operator kubernetes openshift demo comunidad community proyectos showcase',
+        },
+        {
+          href: lang === 'es' ? '../es/?studio' : '../?studio',
+          group: 'resources',
+          title: 'catcss studio',
+          label: 'CatCSS Studio',
+          tags: 'studio editor codigo code html css',
+        },
+      );
     });
     return loading;
   }
