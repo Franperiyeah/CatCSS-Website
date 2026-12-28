@@ -1,0 +1,139 @@
+---
+import { suggestions } from '../../scripts/suggestions.mjs';
+import css from 'catcss/dist/catcss.css?raw';
+interface Props {
+  es: boolean;
+}
+const { es } = Astro.props;
+const t = (a: string, b: string) => (es ? b : a);
+const { base, variants } = suggestions(css, null);
+const names = [...Object.keys(base), ...variants].sort();
+---
+
+<section id="catalog">
+  <label for="class-query">{t('Class, property or value', 'Clase, propiedad o valor')}</label>
+  <input
+    id="class-query"
+    type="search"
+    placeholder="cat-gap, padding, md:cat-flex…"
+    autocomplete="off"
+  />
+  <div class="row-actions">
+    {[t('All', 'Todas'), t('Base', 'Base'), t('Variants', 'Variantes')].map((label, i) => (
+      <button aria-pressed={i === 0}>{label}</button>
+    ))}
+  </div>
+  <p role="status"></p>
+  <ul></ul>
+  <button id="more">{t('Load more', 'Ver más')}</button>
+  <p>
+    {t(
+      'Variants show the declaration of their base class.',
+      'Las variantes muestran la declaración de su clase base.',
+    )}{' '}
+    <a href={'/docs/responsive' + (es ? '-es' : '') + '.html'}>
+      {t('Breakpoints', 'Puntos de ruptura')} →
+    </a>
+  </p>
+</section>
+<script is:inline define:vars={{ names, base, es }}>
+  {
+    const box = document.querySelector('#catalog'),
+      input = box.querySelector('input'),
+      list = box.querySelector('ul'),
+      more = box.querySelector('#more'),
+      buttons = [...box.querySelectorAll('.row-actions button')],
+      status = box.querySelector('[role=status]');
+    let mode = 0,
+      results = [];
+    const declaration = (name) => base[name.split(':').pop()].join(': ');
+    function show() {
+      const start = list.children.length;
+      for (const name of results.slice(start, start + 24)) {
+        const li = document.createElement('li'),
+          b = document.createElement('button'),
+          code = document.createElement('code');
+        b.textContent = name;
+        b.setAttribute('aria-label', (es ? 'Copiar ' : 'Copy ') + name);
+        b.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(name);
+            status.textContent = (es ? 'Copiada: ' : 'Copied: ') + name;
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(b);
+            const s = getSelection();
+            s.removeAllRanges();
+            s.addRange(range);
+            status.textContent = es ? 'Usa Ctrl/Cmd + C para copiar' : 'Use Ctrl/Cmd + C to copy';
+          }
+        };
+        code.textContent = declaration(name);
+        li.append(b, code);
+        list.append(li);
+      }
+      more.hidden = list.children.length >= results.length;
+      status.textContent = results.length
+        ? list.children.length + (es ? ' de ' : ' of ') + results.length
+        : es
+          ? 'Sin resultados. Prueba cat-flex.'
+          : 'No matches. Try cat-flex.';
+      if (start) list.children[start]?.firstChild.focus();
+    }
+    function filter() {
+      const q = input.value.toLowerCase().trim().replace(/^\./, '');
+      results = names.filter(
+        (name) =>
+          (!mode || name.includes(':') === (mode === 2)) &&
+          (name + ' ' + declaration(name)).toLowerCase().includes(q),
+      );
+      results.sort(
+        (a, b) =>
+          Number(b === q) - Number(a === q) || Number(b.startsWith(q)) - Number(a.startsWith(q)),
+      );
+      list.replaceChildren();
+      show();
+    }
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          mode = i;
+          buttons.forEach((v, j) => v.setAttribute('aria-pressed', String(i === j)));
+          filter();
+        }),
+    );
+    input.oninput = filter;
+    more.onclick = show;
+    filter();
+  }
+</script>
+<style>
+  #class-query {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  ul :global(li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 0.7rem;
+    border-top: 1px solid var(--line);
+    padding: 0.6rem 0;
+  }
+  ul :global(button) {
+    justify-self: start;
+    font-family: monospace;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  ul :global(code) {
+    color: var(--faint);
+    font-size: 0.92rem;
+    white-space: normal;
+  }
+</style>

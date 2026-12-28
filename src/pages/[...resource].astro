@@ -1,0 +1,431 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Lessons from '../components/Lessons.astro';
+import Catalog from '../components/Catalog.astro';
+import Connect from '../components/Connect.astro';
+export function getStaticPaths() {
+  return ['learn', 'reference', 'glossary', 'advanced', 'integrations', 'support'].flatMap((id) =>
+    ['en', 'es'].map((lang) => ({
+      params: { resource: (lang === 'es' ? 'es/' : '') + id },
+      props: { lang, id },
+    })),
+  );
+}
+interface Props {
+  lang: 'en' | 'es';
+  id: string;
+}
+const { lang, id } = Astro.props;
+const es = lang === 'es';
+const t = (a: string, b: string) => (es ? b : a);
+const root = es ? '/es/' : '/';
+const doc = (key: string) => '/docs/' + key + (es ? '-es' : '') + '.html';
+const sections: Record<string, string[]> = {
+  learn: [
+    t('Learn CatCSS', 'Aprende CatCSS'),
+    t(
+      'Build a delivery card in five exercises. Each class changes the live preview.',
+      'Construye una ficha de entrega en cinco ejercicios. Cada clase cambia la vista previa.',
+    ),
+  ],
+  reference: [
+    t('Class reference', 'Referencia de clases'),
+    t(
+      'Find a class, inspect a representative declaration and copy its name for your HTML.',
+      'Busca una clase, consulta una declaración representativa y copia su nombre para tu HTML.',
+    ),
+  ],
+  glossary: [
+    t('CSS glossary', 'Glosario de CSS'),
+    t(
+      'Read an unfamiliar term in context and try it in the linked guide.',
+      'Descubre qué significa cada término y pruébalo en su guía.',
+    ),
+  ],
+  advanced: [
+    t('Advanced guides', 'Guías avanzadas'),
+    t(
+      'Adapt a project card to narrow screens, scope a design token and check the production build.',
+      'Adapta una ficha a pantallas estrechas, limita el alcance de una variable y revisa la compilación final.',
+    ),
+  ],
+  integrations: [
+    t('Integrations', 'Integraciones'),
+    t(
+      'Add one CatCSS panel to an existing project. Pick your stack to see which files to edit.',
+      'Añade un panel de CatCSS a un proyecto existente. Elige tu tecnología para ver qué archivos editar.',
+    ),
+  ],
+  support: [
+    t('Support CatCSS', 'Apoya CatCSS'),
+    t(
+      'Help someone get started, share your project or support the work behind the framework.',
+      'Ayuda a alguien a empezar, comparte tu proyecto o apoya el trabajo que hay detrás del framework.',
+    ),
+  ],
+};
+const [title, description] = sections[id];
+const words = [
+  [
+    'HTML',
+    t(
+      'Markup gives content a role. Use a button for an action and a link for navigation.',
+      'El marcado da significado al contenido. Usa un botón para una acción y un enlace para navegar.',
+    ),
+    'start',
+  ],
+  [
+    t('Component', 'Componente'),
+    t(
+      'A reusable pattern. A panel groups a title and a date into one visual unit.',
+      'Un patrón reutilizable. Un panel agrupa visualmente un título y una fecha.',
+    ),
+    'examples',
+  ],
+  [
+    t('Utility', 'Utilidad'),
+    t(
+      'A class with a focused job. cat-p-4 adds padding inside an element.',
+      'Una clase con una tarea concreta. cat-p-4 añade espacio interior.',
+    ),
+    'spacing',
+  ],
+  [
+    'Flexbox',
+    t(
+      'A layout along one axis. cat-flex makes direct children flex items.',
+      'Distribuye elementos en un eje. cat-flex convierte los hijos directos en elementos flexibles.',
+    ),
+    'flex',
+  ],
+  [
+    'Grid',
+    t(
+      'A layout with rows and columns. Use it to align several cards across rows.',
+      'Organiza filas y columnas. Úsalo para alinear varias filas de tarjetas.',
+    ),
+    'grid',
+  ],
+  [
+    t('Breakpoint', 'Punto de ruptura'),
+    t(
+      'A viewport threshold where a responsive rule starts or stops applying. Resize the window to find it.',
+      'Umbral del ancho de la pantalla en el que cambia una regla. Redimensiona la ventana para localizarlo.',
+    ),
+    'responsive',
+  ],
+  [
+    t('State', 'Estado'),
+    t(
+      'A condition such as keyboard focus. Tab through controls to check the focus indicator.',
+      'Una condición como el foco de teclado. Pulsa Tab para comprobar el indicador de foco.',
+    ),
+    'states',
+  ],
+  [
+    'Token',
+    t(
+      'A named design decision. --cat-panel-radius stores the corner radius for panels.',
+      'Una decisión de diseño con nombre. --cat-panel-radius guarda el radio de las esquinas de los paneles.',
+    ),
+    'themes',
+  ],
+  [
+    t('Cascade', 'Cascada'),
+    t(
+      'How CSS chooses between declarations. Inspect a crossed-out rule in DevTools to see which one won.',
+      'Cómo elige CSS entre declaraciones. Inspecciona una regla tachada en el navegador para ver cuál ganó.',
+    ),
+    'themes',
+  ],
+  [
+    t('Bundle', 'Paquete CSS'),
+    t(
+      'The stylesheet shipped to your visitors. Compare transferred bytes before and after removing unused modules.',
+      'La hoja de estilos que recibe el visitante. Compara los bytes transferidos antes y después de quitar módulos sin uso.',
+    ),
+    'optimize',
+  ],
+];
+const steps = [
+  [
+    t('Allow content to wrap', 'Permite el salto de línea'),
+    t(
+      'Try a long project name at 320 px. Flex distributes the two items. Wrapping moves the date down when the pair no longer fits. Remove cat-flex-wrap in Studio to compare.',
+      'Prueba un nombre largo a 320 px. Flex distribuye los dos elementos. Cuando dejan de caber juntos, la fecha pasa abajo. Quita cat-flex-wrap en Studio para comparar.',
+    ),
+    'flex',
+    '<article class="cat-panel cat-p-4 cat-flex cat-flex-wrap cat-justify-between cat-gap-2">\n  <strong>' +
+      t('Accessibility review', 'Revisión de accesibilidad') +
+      '</strong>\n  <time datetime="16:30">16:30</time>\n</article>',
+  ],
+  [
+    t('Keep the change local', 'Limita el cambio al panel'),
+    t(
+      'Open this pair in Studio. Change 24px to 0 and inspect both corners. The inline custom property only affects the second panel and descendants that inherit it.',
+      'Abre la pareja en Studio. Cambia 24px por 0 y compara las esquinas. La variable en línea solo afecta al segundo panel y a los descendientes que la hereden.',
+    ),
+    'themes',
+    '<article class="cat-panel cat-p-4">' +
+      t('Default', 'Original') +
+      '</article>\n<article class="cat-panel cat-p-4" style="--cat-panel-radius:24px">' +
+      t('Custom', 'Personalizado') +
+      '</article>',
+  ],
+  [
+    t('Ship the classes you use', 'Incluye las clases que utilizas'),
+    t(
+      'When a build scans source files, a name assembled at runtime can be missed. Map each state to a complete class. After optimizing, switch both states in the production preview and inspect padding in DevTools.',
+      'Si la compilación analiza archivos fuente, puede pasar por alto nombres construidos en ejecución. Asigna una clase completa a cada estado. Tras optimizar, alterna ambos estados en la vista de producción y comprueba el relleno en el inspector.',
+    ),
+    'optimize',
+    "const spacing = { compact: 'cat-p-2', normal: 'cat-p-4' };\nconst panelClass = (mode) => 'cat-panel ' + (spacing[mode] ?? spacing.normal);",
+  ],
+];
+function destination(value: string | undefined) {
+  if (!value) return '';
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && !u.username && !u.password ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+const donate = destination(import.meta.env.PUBLIC_CATCSS_DONATE_URL);
+const sponsor = destination(import.meta.env.PUBLIC_CATCSS_SPONSOR_URL);
+const contact = 'https://www.instagram.com/fran.santaclara/';
+---
+
+<BaseLayout lang={lang} title={title + ' · CatCSS'} description={description}>
+  <Header lang={lang} alternate={(es ? '/' : '/es/') + id + '/'} />
+  <main id="main" class="academy">
+    <div class="eyebrow">
+      CatCSS /{' '}
+      {id === 'support'
+        ? t('Community', 'Comunidad')
+        : t('Learning center', 'Centro de aprendizaje')}
+    </div>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <nav aria-label={t('Resources', 'Recursos')}>
+      {Object.entries(sections).map(([key, [label]]) => (
+        <a href={root + key + '/'} aria-current={key === id ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    {id === 'learn' && <Lessons es={es} />}
+    {id === 'reference' && <Catalog es={es} />}
+    {id === 'integrations' && <Connect es={es} />}
+    {id === 'glossary' && (
+      <div class="tiles">
+        {words.map(([term, text, key]) => (
+          <section>
+            <h2>{term}</h2>
+            <p>{text}</p>
+            <a href={doc(key)}>
+              {t('Guide', 'Guía')} · {term} →
+            </a>
+          </section>
+        ))}
+      </div>
+    )}
+    {id === 'advanced' &&
+      steps.map(([heading, text, key, code], i) => (
+        <section>
+          <h2>
+            0{i + 1} · {heading}
+          </h2>
+          <p>{text}</p>
+          <pre data-file={i === 2 ? 'app.js' : 'index.html'}><code>{code}</code></pre>
+          <a href={doc(key)}>
+            {t('Full guide', 'Guía completa')} · {key} →
+          </a>
+        </section>
+      ))}
+    {id === 'support' && (
+      <>
+        <div class="tiles">
+          <section>
+            <h2>{t('Individual donations', 'Donaciones individuales')}</h2>
+            <p>
+              {donate
+                ? t(
+                    'Choose your contribution on the payment page.',
+                    'Elige la cantidad en la página de pago.',
+                  )
+                : t(
+                    'Online donations are not enabled yet. Contact Fran if you want to contribute financially.',
+                    'Las donaciones en línea aún no están activadas. Escribe a Fran si quieres contribuir económicamente.',
+                  )}
+            </p>
+            <a href={donate || contact}>
+              {donate
+                ? t('Donate', 'Donar')
+                : t('Contact Fran on Instagram', 'Contactar por Instagram')}{' '}
+              ↗
+            </a>
+          </section>
+          <section>
+            <h2>{t('Company sponsorship', 'Patrocinio de empresas')}</h2>
+            <p>
+              {t(
+                'Does your team use CatCSS? Tell us what you build, what needs maintenance and whether you have a one-time or recurring budget.',
+                '¿Tu equipo usa CatCSS? Cuéntanos qué desarrolláis, qué necesita mantenimiento y si tenéis presupuesto puntual o recurrente.',
+              )}
+            </p>
+            <a href={sponsor || contact}>
+              {sponsor
+                ? t('Sponsor CatCSS', 'Patrocinar CatCSS')
+                : t('Discuss sponsorship on Instagram', 'Hablar de patrocinio en Instagram')}{' '}
+              ↗
+            </a>
+          </section>
+          <section>
+            <h2>{t('Show your work', 'Enseña tu proyecto')}</h2>
+            <p>
+              {t(
+                'Send a public demo, a short description and the components you used for consideration in Built with CatCSS.',
+                'Propón una demo pública para Hecho con CatCSS. Incluye una descripción breve y los componentes que usaste.',
+              )}
+            </p>
+            <a href="https://github.com/Franperiyeah/CatCSS-Website/issues/new?title=Built%20with%20CatCSS">
+              {t('Submit a project', 'Proponer un proyecto')} ↗
+            </a>
+          </section>
+          <section>
+            <h2>{t('Improve a guide', 'Mejora una guía')}</h2>
+            <p>
+              {t(
+                'Try a lesson using only your keyboard. Share the page URL, language and the first step that was unclear.',
+                'Prueba una lección solo con el teclado. Comparte la URL, el idioma y el primer paso que te resultó confuso.',
+              )}
+            </p>
+            <a href="https://github.com/Franperiyeah/CatCSS-Website/issues/new">
+              {t('Send feedback', 'Enviar comentarios')} ↗
+            </a>
+          </section>
+        </div>
+        <p>
+          <a href={root + 'about/community/'}>{t('Community guide', 'Guía de la comunidad')}</a> ·{' '}
+          <a href={root + 'about/conduct/'}>{t('Code of conduct', 'Código de conducta')}</a>
+        </p>
+      </>
+    )}
+  </main>
+</BaseLayout>
+<style is:global>
+  .academy {
+    width: min(92%, 60rem);
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+  }
+  .academy .eyebrow {
+    font-weight: 700;
+    color: var(--brand);
+    font-size: 0.875rem;
+  }
+  .academy h1 {
+    font-size: clamp(2.35rem, 6vw, 4.6rem);
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    margin: 0.6rem 0;
+  }
+  .academy h2 {
+    font-size: 1.4rem;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .academy p {
+    color: var(--faint);
+    max-width: 68ch;
+    margin: 0.85rem 0;
+  }
+  .academy .lead {
+    font-size: 1.15rem;
+  }
+  .academy nav,
+  .academy .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1.5rem 0;
+  }
+  .academy nav {
+    border-block: 1px solid var(--line);
+    padding: 0.8rem 0;
+  }
+  .academy a {
+    color: var(--brand);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+  .academy nav a,
+  .academy button,
+  .academy input {
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    max-width: 100%;
+  }
+  .academy nav a {
+    font-size: 0.91rem;
+    text-decoration: none;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .academy button {
+    cursor: pointer;
+  }
+  .academy :is(nav a, button):hover,
+  .academy nav a[aria-current],
+  .academy button[aria-pressed='true'] {
+    color: var(--brand);
+    background: var(--wash);
+    border-color: var(--brand);
+  }
+  .academy button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .academy section {
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    margin: 1.1rem 0;
+    min-width: 0;
+  }
+  .academy .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: 1rem;
+  }
+  .academy .tiles section {
+    margin: 0;
+  }
+  .academy pre {
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .academy .cat-code {
+    margin: 1rem 0;
+  }
+  .academy .cat-code button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0.3rem;
+  }
+  .academy :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+</style>

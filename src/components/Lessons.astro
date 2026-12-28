@@ -1,0 +1,182 @@
+---
+interface Props {
+  es: boolean;
+}
+const { es } = Astro.props;
+const t = (a: string, b: string) => (es ? b : a);
+const items = [
+  [
+    'cat-panel',
+    t('Group the delivery details in a panel.', 'Agrupa los datos de entrega en un panel.'),
+    t(
+      'The panel supplies a surface, border and rounded corners.',
+      'El panel aporta fondo, borde y esquinas redondeadas.',
+    ),
+  ],
+  [
+    'cat-p-4',
+    t('Add interior space at level 4.', 'Añade espacio interior de nivel 4.'),
+    t(
+      'Padding separates content from the border. A margin would move the entire panel.',
+      'El relleno separa el contenido del borde. Un margen desplazaría todo el panel.',
+    ),
+  ],
+  [
+    'cat-flex',
+    t(
+      'Turn the article into a flex container.',
+      'Convierte el artículo en un contenedor flexible.',
+    ),
+    t(
+      'The title and time become flex items. Now you can distribute them along the row.',
+      'El título y la hora se convierten en elementos flexibles. Ahora puedes distribuirlos en la fila.',
+    ),
+  ],
+  [
+    'cat-justify-between',
+    t('Push the time to the opposite end.', 'Lleva la hora al extremo opuesto.'),
+    t(
+      'The free space goes between the children, leaving both edges aligned.',
+      'El espacio libre queda entre los hijos y los extremos quedan alineados.',
+    ),
+  ],
+  [
+    'cat-flex-wrap',
+    t(
+      'Let the time move to another line on small screens.',
+      'Permite que la hora pase a otra línea en pantallas pequeñas.',
+    ),
+    t(
+      'Try the narrow preview. The date can now wrap without squeezing the title.',
+      'Prueba la vista estrecha. La fecha ya puede pasar debajo sin apretar el título.',
+    ),
+  ],
+];
+---
+
+<section id="lesson">
+  <progress max="5" value="0" aria-label={t('Progress', 'Progreso')}></progress>
+  <h2 tabindex="-1">{t('Delivery card', 'Ficha de entrega')}</h2>
+  <noscript>
+    {t(
+      'Enable JavaScript for the exercises or follow the',
+      'Activa JavaScript para los ejercicios o sigue la',
+    )}{' '}
+    <a href={es ? '/docs/start-es.html' : '/docs/start.html'}>
+      {t('written guide', 'guía escrita')}
+    </a>
+    .
+  </noscript>
+  <p id="lesson-task"></p>
+  <div class="row-actions" id="answers"></div>
+  <p role="status"></p>
+  <div class="sample">
+    <article>
+      <strong>{t('Release review', 'Revisión de la versión')}</strong>{' '}
+      <span>{t('Friday · 10:00', 'Viernes · 10:00')}</span>
+    </article>
+  </div>
+  <div class="row-actions">
+    <button id="narrow" aria-pressed="false">
+      {t('Narrow preview', 'Vista estrecha')}
+    </button>
+    <button id="restart">{t('Start over', 'Reiniciar')}</button>
+  </div>
+  <pre data-file="index.html"><code id="lesson-source"></code></pre>
+  <a href={(es ? '/es/' : '/') + 'reference/'}>
+    {t('Explore the class reference', 'Explora las clases')} →
+  </a>
+</section>
+<script is:inline define:vars={{ items, es }}>
+  {
+    const box = document.querySelector('#lesson'),
+      find = (s) => box.querySelector(s),
+      panel = find('article'),
+      key = 'catcss.learn.delivery.v1';
+    let n = 0;
+    try {
+      const saved = Number(localStorage.getItem(key));
+      if (Number.isInteger(saved) && saved >= 0 && saved <= items.length) n = saved;
+    } catch {}
+    function draw() {
+      const done = n === items.length;
+      find('progress').value = n;
+      find('h2').textContent = done
+        ? es
+          ? '¡Ficha terminada!'
+          : 'Card complete!'
+        : (es ? 'Ejercicio ' : 'Exercise ') + (n + 1) + ' / ' + items.length;
+      find('#lesson-task').textContent = done
+        ? es
+          ? 'Abre el código en Studio y personaliza la entrega.'
+          : 'Open the code in Studio and personalize the delivery.'
+        : items[n][1];
+      panel.className = items
+        .slice(0, n)
+        .map((x) => x[0])
+        .join(' ');
+      if (!n) panel.removeAttribute('class');
+      find('code').textContent = panel.outerHTML
+        .replace(/ data-astro-[\w-]+(="")?/g, '')
+        .replace(/>\s*<strong>/, '>\n  <strong>')
+        .replace(/>\s*<span>/, '>\n  <span>')
+        .replace(/>\s*<\/article>/, '>\n</article>');
+      const answers = find('#answers');
+      answers.replaceChildren();
+      if (!done)
+        for (const i of [n, (n + 2) % 5, (n + 1) % 5].sort((a, b) =>
+          items[a][0].localeCompare(items[b][0]),
+        )) {
+          const b = document.createElement('button');
+          b.textContent = items[i][0];
+          b.onclick = () => {
+            if (i !== n) {
+              find('[role=status]').textContent =
+                items[i][0] + ' · ' + items[i][2] + (es ? ' Vuelve a intentarlo.' : ' Try again.');
+              return;
+            }
+            find('[role=status]').textContent = (es ? '¡Correcto! ' : 'Correct! ') + items[n][2];
+            n++;
+            draw();
+            find('h2').focus({ preventScroll: true });
+          };
+          answers.append(b);
+        }
+      try {
+        localStorage.setItem(key, String(n));
+      } catch {}
+    }
+    find('#restart').onclick = () => {
+      n = 0;
+      find('[role=status]').textContent = '';
+      draw();
+      find('h2').focus();
+    };
+    find('#narrow').onclick = (e) =>
+      e.currentTarget.setAttribute(
+        'aria-pressed',
+        String(find('.sample').classList.toggle('small')),
+      );
+    draw();
+  }
+</script>
+<style>
+  progress {
+    width: 100%;
+    accent-color: var(--brand);
+    margin-bottom: 1rem;
+  }
+  .sample {
+    background: var(--wash);
+    padding: 1rem;
+    border-radius: 0.9rem;
+  }
+  .small article {
+    max-width: 11rem;
+    margin: auto;
+  }
+  #lesson [role='status'] {
+    color: var(--brand);
+    min-height: 1.55em;
+  }
+</style>

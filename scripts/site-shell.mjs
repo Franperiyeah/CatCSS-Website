@@ -37,8 +37,19 @@ function directory(lang, guide) {
       'https://github.com/Franperiyeah/CatCSS-Website/issues',
     ],
   ];
+  const learn = [
+    [t('Learn CatCSS', 'Aprende CatCSS'), root + 'learn/'],
+    [t('Class reference', 'Referencia de clases'), root + 'reference/'],
+    [t('Glossary', 'Glosario'), root + 'glossary/'],
+    [t('Advanced guides', 'Guías avanzadas'), root + 'advanced/'],
+  ];
+  const integrations = [t('Integrations', 'Integraciones'), root + 'integrations/'];
+  const support = [t('Support CatCSS', 'Apoya CatCSS'), root + 'support/'];
+  ecosystem.push(integrations);
+  help.unshift(support);
   const menus = [
     ['ecosystem', t('Ecosystem', 'Ecosistema'), ecosystem],
+    ['learn', t('Learn', 'Aprender'), learn],
     ['about', t('About', 'Acerca de'), project],
     ['help', t('Support', 'Ayuda'), help],
   ];
@@ -46,6 +57,7 @@ function directory(lang, guide) {
     [
       t('Learn', 'Aprender'),
       [
+        ...learn,
         why,
         start,
         [t('Documentation', 'Documentación'), doc('index')],
@@ -54,9 +66,9 @@ function directory(lang, guide) {
     ],
     [
       t('Build', 'Crear'),
-      [['CatCSS Studio', root + '?studio'], ...ecosystem.slice(0, 2), ecosystem[3]],
+      [['CatCSS Studio', root + '?studio'], ...ecosystem.slice(0, 2), ecosystem[3], integrations],
     ],
-    [t('Community', 'Comunidad'), [ecosystem[2], ecosystem[4], project[2], project[4]]],
+    [t('Community', 'Comunidad'), [support, ecosystem[2], ecosystem[4], project[2], project[4]]],
     [
       t('Project', 'Proyecto'),
       [project[3], project[0], ['GitHub', repo], ['npm', 'https://www.npmjs.com/package/catcss']],

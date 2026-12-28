@@ -107,13 +107,25 @@
         tags: clean(tags),
       }));
       items.unshift(
-        {
-          href: lang === 'es' ? '../es/why/' : '../why/',
+        ...[
+          ['learn', 'Learn CatCSS', 'Aprende CatCSS', 'tutorial interactive ejercicios'],
+          ['reference', 'Class reference', 'Referencia de clases', 'classes utilities utilidades'],
+          ['glossary', 'Glossary', 'Glosario', 'token cascade cascada'],
+          ['advanced', 'Advanced guides', 'Guías avanzadas', 'responsive themes temas'],
+          ['integrations', 'Integrations', 'Integraciones', 'react vue astro laravel django'],
+          [
+            'support',
+            'Support CatCSS',
+            'Apoya CatCSS',
+            'donate sponsor donations patrocinio donaciones comunidad',
+          ],
+        ].map(([path, en, es, tags]) => ({
+          href: (lang === 'es' ? '../es/' : '../') + path + '/',
           group: 'resources',
-          title: clean(t('Why CatCSS?', '¿Por qué CatCSS?')),
-          label: t('Why CatCSS?', '¿Por qué CatCSS?'),
-          tags: 'why por que elegir ventajas framework comparar css',
-        },
+          title: clean(t(en, es)),
+          label: t(en, es),
+          tags,
+        })),
         {
           href: lang === 'es' ? '../es/why/' : '../why/',
           group: 'resources',

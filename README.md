@@ -40,3 +40,7 @@ Enable Web Analytics for the website project in Vercel. Production builds for
 including the static guides and examples. The 404 page, embedded previews,
 local builds and Vercel previews skip measurement. Both integrations strip query
 strings and fragments from the event URL. No custom events are sent.
+
+## Community support
+
+The static /support/ and /es/support/ pages accept two optional public HTTPS links at build time. Set PUBLIC_CATCSS_DONATE_URL for individual donations and PUBLIC_CATCSS_SPONSOR_URL for sponsorships. Use only public profile or checkout URLs, never API keys. Rebuild and verify both languages after changing the links. Without a valid URL the corresponding action contacts Fran on Instagram. Payments are handled externally.
