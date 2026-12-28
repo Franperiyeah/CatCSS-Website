@@ -148,6 +148,59 @@ const features = [
     </section>
     <section class="showcase">
       <h2>{t('Built with CatCSS', 'Hecho con CatCSS')}</h2>
+      <article class="argo-feature cat-grid cat-cols-1 md:cat-cols-2 cat-gap-6 cat-items-center">
+        <div>
+          <small>
+            {t(
+              'Community project · Interactive demo',
+              'Proyecto de la comunidad · Demo interactiva',
+            )}
+          </small>
+          <h3>Argo Ephemeral</h3>
+          <p>
+            {t(
+              'Explore a console for temporary deployment environments. Inspect a failed revision, filter by namespace or switch to the timeline to see what expires next.',
+              'Explora una consola de entornos temporales de despliegue. Investiga una revisión fallida, filtra por espacio de nombres o consulta qué entorno caduca primero en la vista temporal.',
+            )}
+          </p>
+          <div class="cat-flex cat-flex-wrap cat-gap-4 cat-items-center">
+            <a
+              class="argo-link"
+              href="https://argo-ephemeral-demo.vercel.app/#/environments"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('Open demo', 'Abrir demo')} <span aria-hidden="true">↗</span>
+            </a>
+            <a href={t('/blog/catcss-2-2/', '/es/blog/catcss-2-2/')}>
+              {t('Read about CatCSS 2.2', 'Descubre CatCSS 2.2')}
+            </a>
+          </div>
+        </div>
+        <div class="argo-preview cat-tabular" aria-hidden="true" lang="en">
+          <div>
+            <strong>Environments</strong>
+            <small>Local demo</small>
+          </div>
+          <div class="argo-summary">
+            <span>7 Total</span>
+            <span>3 Active</span>
+            <span>1 Failed</span>
+          </div>
+          {[
+            ['checkout-preview', 'Active', '17:00:00'],
+            ['catalog-v2', 'Creating', '1d 00:00'],
+            ['auth-gateway', 'Expiring', '00:36:00'],
+            ['billing-api', 'Failed', '08:00:00'],
+          ].map(([name, status, time]) => (
+            <div>
+              <span>{name}</span>
+              <b data-state={status}>{status}</b>
+              <span>{time}</span>
+            </div>
+          ))}
+        </div>
+      </article>
       <div class="shots">
         {[
           ['landing', t('Landing page', 'Página de inicio')],

@@ -84,3 +84,21 @@ test('The homepage links to the localized Lighthouse article', async ({ page }) 
     );
   }
 });
+
+test('Community demo and release article share the Argo destination', async ({ page }) => {
+  const demo = 'https://argo-ephemeral-demo.vercel.app/#/environments';
+  for (const prefix of ['/', '/es/']) {
+    await page.goto(prefix);
+    await expect(page.locator('.showcase .argo-link')).toHaveAttribute('href', demo);
+    await page.locator('.argo-feature a[href*="/blog/"]').click();
+    expect(new URL(page.url()).pathname).toBe(prefix + 'blog/catcss-2-2/');
+    await expect(page.locator('.story a[href*="argo-ephemeral"]').first()).toHaveAttribute(
+      'href',
+      demo,
+    );
+    await expect(page.locator('.story')).toContainText('--components dashboard,workspace');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});

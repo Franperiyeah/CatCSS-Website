@@ -679,3 +679,100 @@ html {
     row-gap: 24px;
   }
 }
+
+.argo-feature {
+  margin-top: 1.6rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.argo-feature small {
+  font-weight: 650;
+  color: var(--brand);
+}
+.argo-feature h3 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+  margin: 0.4rem 0;
+}
+.argo-feature p {
+  margin: 0 0 1.2rem;
+  color: var(--faint);
+  line-height: 1.6;
+}
+.showcase .argo-link {
+  display: inline-block;
+  background: var(--brand);
+  color: var(--paper);
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+}
+.argo-preview {
+  background: #0e1726;
+  color: #edf4ff;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 12px 26px #001c321a;
+  font-size: 0.84rem;
+}
+.argo-preview > div {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-top: 1px solid #29364a;
+}
+.argo-preview > div:first-child,
+.argo-preview .argo-summary {
+  display: flex;
+  justify-content: space-between;
+  border: 0;
+}
+.argo-preview small,
+.argo-preview b {
+  color: #72ebca;
+}
+.argo-preview b[data-state='Creating'] {
+  color: #97caff;
+}
+.argo-preview b[data-state='Failed'] {
+  color: #ffabb2;
+}
+.argo-preview b[data-state='Expiring'] {
+  color: #ffd087;
+}
+.argo-preview span:last-child {
+  font-family: ui-monospace, monospace;
+  color: #c3d1e4;
+}
+.argo-summary span {
+  background: #1d2b40;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+}
+@media (min-width: 880px) {
+  .argo-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .argo-preview > div:not(:first-child):not(.argo-summary) {
+    grid-template-columns: 1fr auto;
+  }
+  .argo-preview > div:not(.argo-summary) > span:last-child {
+    display: none;
+  }
+  .argo-preview {
+    padding: 0.75rem;
+  }
+  .argo-summary span {
+    padding: 0.2rem;
+    font-size: 0.75rem;
+  }
+}
