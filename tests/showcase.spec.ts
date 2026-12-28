@@ -5,6 +5,7 @@ for (const es of [false, true])
     const prefix = es ? '/es/' : '/';
     await page.goto(prefix);
     if (await page.locator('#menu').isVisible()) await page.click('#menu');
+    await page.click('[data-section=ecosystem] summary');
     await page.click('.built-link');
     await expect(page).toHaveURL(new RegExp(prefix + 'built-with/$'));
     await expect(page.locator('.built-link')).toHaveAttribute('aria-current', 'page');
@@ -16,8 +17,8 @@ for (const es of [false, true])
       'href',
       'https://github.com/Franperiyeah/argo-ephemeral-operator',
     );
-    await page.locator('summary').nth(1).press('Enter');
-    await expect(page.locator('details[open]')).toContainText('fix/session');
+    await page.locator('main .console summary').nth(1).press('Enter');
+    await expect(page.locator('main .console details[open]')).toContainText('fix/session');
     for (const theme of ['light', 'dark']) {
       await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
       const report = await new AxeBuilder({ page })

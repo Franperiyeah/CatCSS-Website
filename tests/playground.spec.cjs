@@ -55,7 +55,7 @@ for (const [file, lang] of [
       const toggle = page.locator('.guide-nav button');
       if (await toggle.isVisible()) await toggle.click();
       const group = page
-        .locator('details')
+        .locator('#guide-links details')
         .filter({ has: page.locator('a[href="' + path + '"]') })
         .first();
       if (!(await group.evaluate((el) => el.open))) await group.locator('summary').click();
@@ -803,6 +803,7 @@ test('Header opens the local gallery without a homepage showcase', async ({ page
     await expect(link).toHaveAttribute('href', 'templates' + suffix + '.html');
     await expect(page.locator('#find-doc')).toBeVisible();
     await expect(page.locator('#doc-theme')).toBeVisible();
+    await page.locator('header .site-group summary').first().click();
     await link.click();
     await expect(link).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.nido-gallery a')).toHaveCount(5);

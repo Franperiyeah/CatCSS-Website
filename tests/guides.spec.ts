@@ -16,6 +16,7 @@ for (const es of [false, true])
     await page.click('.studio-launch');
     await expect(page.locator('#studio-code')).toHaveValue(es ? /Hola, mundo/ : /Hello, world/);
     await page.click('#studio-close');
+    await page.locator('header .site-group summary').first().click();
     await page.click('.gallery-link');
     await expect(page.locator('main')).toBeVisible();
     await page.click('.site-home');

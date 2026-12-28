@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+interface Props {
+  lang: 'en' | 'es';
+  section: string;
+}
+const { lang, section } = Astro.props;
+const es = lang === 'es';
+const t = (a: string, b: string) => (es ? b : a);
+const root = es ? '/es/' : '/';
+const repo = 'https://github.com/Franperiyeah/CatCSS-Open-source';
+const pages: Record<string, string> = {
+  faq: t('Frequently asked questions', 'Preguntas frecuentes'),
+  team: t('Team', 'Equipo'),
+  releases: t('Releases', 'Versiones'),
+  community: t('Community guide', 'Guía de la comunidad'),
+  conduct: t('Code of conduct', 'Código de conducta'),
+  privacy: t('Privacy', 'Privacidad'),
+};
+const titles: Record<string, string> = {
+  faq: t(
+    'Start here if you are choosing how to use CatCSS.',
+    'Resuelve tus primeras dudas antes de integrar CatCSS.',
+  ),
+  team: t(
+    'Meet Fran Santaclara, the creator of CatCSS.',
+    'Conoce a Fran Santaclara, el creador de CatCSS.',
+  ),
+  releases: t(
+    'Read the stories behind the releases and find the upgrade guides.',
+    'Descubre qué cambió en cada versión y cómo actualizar tu proyecto.',
+  ),
+  community: t(
+    'Help make the next person’s first hour with CatCSS easier.',
+    'Ayuda a que la primera hora con CatCSS sea más fácil para quien llegue después.',
+  ),
+  conduct: t(
+    'How we work together in CatCSS discussions, issues and code reviews.',
+    'Cómo colaboramos en las conversaciones, incidencias y revisiones de CatCSS.',
+  ),
+  privacy: t(
+    'What this website stores on your device and how to manage it.',
+    'Qué guarda esta web en tu dispositivo y cómo gestionarlo.',
+  ),
+};
+const entries: Record<string, string[][]> = {
+  faq: [
+    [
+      t('Can I use CatCSS without a build step?', '¿Puedo usar CatCSS sin compilar?'),
+      t(
+        'Yes. Download the stylesheet and link it from your HTML. You can try your first page in Studio before installing anything.',
+        'Sí. Descarga la hoja de estilos y enlázala desde tu HTML. Puedes probar tu primera página en Studio antes de instalar nada.',
+      ),
+    ],
+    [
+      t('Do I need JavaScript?', '¿Necesito JavaScript?'),
+      t(
+        'Layout, typography and color utilities work with CSS alone. Add the CatCSS script for behaviors like automatic tab switching, or manage them from your application.',
+        'La maquetación, la tipografía y los colores funcionan solo con CSS. Añade el script de CatCSS para comportamientos como el cambio automático de pestañas o contrólalos desde tu aplicación.',
+      ),
+    ],
+    [
+      t('Can I use it for client work?', '¿Puedo usarlo en proyectos de clientes?'),
+      t(
+        'CatCSS uses the MIT license. Commercial use is allowed. Keep the copyright and permission notice in copies or substantial portions of the software.',
+        'CatCSS utiliza la licencia MIT, que permite el uso comercial. Conserva los avisos de autoría y permiso en las copias o partes sustanciales del software.',
+      ),
+    ],
+    [
+      t('Can I adopt it gradually?', '¿Puedo incorporarlo poco a poco?'),
+      t(
+        'Start with a single component and its cat- classes. Check how the base stylesheet affects your existing page, especially forms. The CLI can limit the component modules you ship.',
+        'Empieza por un componente y sus clases con prefijo cat-. Revisa cómo afectan los estilos base a tu página, especialmente a los formularios. La CLI permite elegir los módulos que distribuyes.',
+      ),
+    ],
+    [
+      t('How can I share a project?', '¿Cómo puedo compartir un proyecto?'),
+      t(
+        'Open an issue in the website repository with a public demo, a short description and the parts of CatCSS you used. Only share material you have permission to publish.',
+        'Abre una incidencia en el repositorio de la web con una demo pública, una breve descripción y las partes de CatCSS que utilizaste. Comparte solo material que puedas publicar.',
+      ),
+    ],
+  ],
+  community: [
+    [
+      t('Report a problem', 'Comunica un problema'),
+      t(
+        'Choose the framework repository for styles and behavior, or the website repository for guides and Studio. Include the version, browser, a small example and what you expected to happen.',
+        'Usa el repositorio del framework para estilos y comportamiento, y el de la web para las guías y Studio. Incluye la versión, el navegador, un ejemplo mínimo y lo que esperabas que ocurriera.',
+      ),
+    ],
+    [
+      t('Improve a guide', 'Mejora una guía'),
+      t(
+        'Tell us where you got stuck and what helped. When editing a guide, check both languages and test the example on a small screen and with a keyboard.',
+        'Cuéntanos en qué paso te atascaste y cómo lo resolviste. Si editas una guía, revisa los dos idiomas y prueba el ejemplo en una pantalla pequeña y con teclado.',
+      ),
+    ],
+    [
+      t('Show your work', 'Enseña tu proyecto'),
+      t(
+        'Propose a project for Built with CatCSS in a website issue. Include a working URL, a screenshot you can share, the team credits and one design decision worth explaining.',
+        'Propón un proyecto para Hecho con CatCSS en una incidencia de la web. Incluye una URL que funcione, una captura que puedas compartir, los créditos del equipo y una decisión de diseño que merezca la pena explicar.',
+      ),
+    ],
+  ],
+  conduct: [
+    [
+      t('Make room for newcomers', 'Da espacio a quien empieza'),
+      t(
+        'Welcome basic questions. Explain unfamiliar terms, ask for context and link to an example when it helps. People contribute with different languages, abilities and levels of experience.',
+        'Recibe con respeto las preguntas básicas. Explica los términos nuevos, pide contexto y comparte ejemplos. Participamos desde distintos idiomas, capacidades y niveles de experiencia.',
+      ),
+    ],
+    [
+      t('Review the work', 'Revisa el trabajo'),
+      t(
+        'Describe the behavior you observed and offer an alternative. Avoid personal attacks, harassment, discrimination, threats and publishing private information without permission.',
+        'Describe el comportamiento que observaste y propone una alternativa. No se admiten ataques personales, acoso, discriminación, amenazas ni la publicación de información privada sin permiso.',
+      ),
+    ],
+    [
+      t('If a conversation crosses the line', 'Si una conversación cruza el límite'),
+      t(
+        'Step away if you need to. Use GitHub’s reporting tools on the comment or profile. Keep sensitive details out of public issues. Maintainers may moderate comments, close a thread or restrict participation when necessary.',
+        'Si lo necesitas, aléjate de la conversación. Usa las opciones de denuncia de GitHub en el comentario o perfil. Evita publicar detalles sensibles en las incidencias. Quienes mantienen el proyecto pueden moderar comentarios, cerrar un hilo o restringir la participación si es necesario.',
+      ),
+    ],
+  ],
+  privacy: [
+    [
+      t('Preferences and drafts', 'Preferencias y borradores'),
+      t(
+        'The site uses browser storage for preferences such as theme, language and reading level, recent searches and Studio drafts. Export projects you want to keep before clearing site data in your browser.',
+        'La web usa el almacenamiento del navegador para preferencias como el tema, el idioma y el nivel de lectura, búsquedas recientes y borradores de Studio. Exporta los proyectos que quieras conservar antes de borrar los datos del sitio en tu navegador.',
+      ),
+    ],
+    [
+      t('Hosting and measurements', 'Alojamiento y medición'),
+      t(
+        'Vercel hosts the site. Production builds on catcss.org include Vercel Web Analytics and Speed Insights. The site removes query parameters and fragments from the event URL before sending it.',
+        'Vercel aloja la web. Las compilaciones de producción de catcss.org incluyen Vercel Web Analytics y Speed Insights. La web elimina los parámetros de consulta y el fragmento de la URL del evento antes de enviarlo.',
+      ),
+    ],
+    [
+      t('External websites', 'Sitios externos'),
+      t(
+        'Links to GitHub, social profiles and demos take you to other services with their own privacy policies. The team photo is served by this website.',
+        'Los enlaces a GitHub, redes sociales y demos llevan a otros servicios con sus propias políticas de privacidad. La foto del equipo se sirve desde esta web.',
+      ),
+    ],
+  ],
+};
+const releases = [
+  [
+    '2.2',
+    'catcss-2-2',
+    t(
+      'Container queries, scoped themes and a CLI that lets you select components.',
+      'Consultas de contenedor, temas por sección y una CLI para elegir componentes.',
+    ),
+  ],
+  [
+    '2.1',
+    'catcss-2-1',
+    t(
+      'Dashboards, tables and feedback for everyday workflows.',
+      'Paneles, tablas y avisos para las tareas del día a día.',
+    ),
+  ],
+  [
+    '2.0',
+    'catcss-2',
+    t(
+      'The foundations of the new CatCSS and its modular stylesheets.',
+      'Las bases del nuevo CatCSS y sus hojas de estilos modulares.',
+    ),
+  ],
+];
+---
+
+<BaseLayout lang={lang} title={pages[section] + ' · CatCSS'} description={titles[section]}>
+  <Header lang={lang} alternate={(es ? '/' : '/es/') + 'about/' + section + '/'} />
+  <main id="main" class="about">
+    <small>{t('About CatCSS', 'Acerca de CatCSS')}</small>
+    <h1>{pages[section]}</h1>
+    {section === 'team' ? (
+      <article class="profile">
+        <img src="/branding/fran-santaclara.webp" width="840" height="672" alt="Fran Santaclara" />
+        <div>
+          <h2>Fran Santaclara</h2>
+          <strong>
+            {t('Creator and maintainer of CatCSS', 'Creador y responsable de CatCSS')}
+          </strong>
+          <p>
+            {t(
+              'I’ve been working on CatCSS for years. I left professional programming some time ago, and today I make a living creating content on YouTube.',
+              'Llevo años trabajando en CatCSS. Hace tiempo dejé de dedicarme profesionalmente a la programación y hoy vivo de la comunicación en YouTube.',
+            )}
+          </p>
+          <p>
+            {t(
+              'CatCSS is still an important part of who I am. I want to keep it alive and make it easier for anyone to turn an idea into their first web page.',
+              'CatCSS sigue siendo una parte importante de mí. Quiero mantenerlo vivo y hacer que a cualquiera le resulte más fácil convertir una idea en su primera página web.',
+            )}
+          </p>
+          <div class="social">
+            <a href="https://github.com/Franperiyeah">
+              <Icon name="git" />
+              GitHub
+            </a>
+            <a href="https://x.com/RuizSantaclara" aria-label="X (Twitter) @RuizSantaclara">
+              <Icon name="twitter" />X
+            </a>
+            <a
+              href="https://www.instagram.com/fran.santaclara/"
+              aria-label="Instagram @fran.santaclara"
+            >
+              <Icon name="instagram" />
+              Instagram
+            </a>
+          </div>
+        </div>
+      </article>
+    ) : (
+      <p class="lead">{titles[section]}</p>
+    )}
+    {entries[section]?.map(([heading, text], i) =>
+      section === 'faq' ? (
+        <details open={i === 0}>
+          <summary>{heading}</summary>
+          <p>{text}</p>
+        </details>
+      ) : (
+        <section>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ),
+    )}
+    {section === 'releases' &&
+      releases.map(([version, slug, text]) => (
+        <section>
+          <h2>
+            <a href={root + 'blog/' + slug + '/'}>CatCSS {version} →</a>
+          </h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    <div class="related">
+      {section === 'faq' && (
+        <>
+          <a href={es ? '/docs/start-es.html' : '/docs/start.html'}>
+            {t('Get started', 'Primeros pasos')}
+          </a>
+          <a href={repo + '/blob/main/LICENSE'}>{t('MIT license', 'Licencia MIT')}</a>
+        </>
+      )}
+      {section === 'privacy' && (
+        <a href="https://vercel.com/legal/privacy-policy">
+          {t('Vercel privacy policy', 'Política de privacidad de Vercel')}
+        </a>
+      )}
+      {section === 'releases' && (
+        <a href="https://www.npmjs.com/package/catcss?activeTab=versions">npm</a>
+      )}
+      {section === 'conduct' && (
+        <a href="https://github.com/contact/report-abuse">
+          {t('Report abuse on GitHub', 'Denunciar abuso en GitHub')}
+        </a>
+      )}
+      {['community', 'faq'].includes(section) && (
+        <>
+          <a href={repo + '/issues'}>{t('Framework issues', 'Incidencias del framework')}</a>
+          <a href="https://github.com/Franperiyeah/CatCSS-Website/issues">
+            {t('Website issues', 'Incidencias de la web')}
+          </a>
+        </>
+      )}
+    </div>
+    <nav aria-label={t('About CatCSS', 'Acerca de CatCSS')}>
+      {Object.entries(pages)
+        .filter(([key]) => key !== section)
+        .map(([key, title]) => (
+          <a href={root + 'about/' + key + '/'}>{title}</a>
+        ))}
+    </nav>
+  </main>
+</BaseLayout>
+<style>
+  .about {
+    width: min(92%, 54rem);
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  small,
+  strong,
+  a {
+    color: var(--brand);
+    font-weight: 600;
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    margin: 0.55rem 0 1.5rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+  p {
+    line-height: 1.72;
+    color: var(--faint);
+    margin-top: 0.7rem;
+  }
+  .lead {
+    font-size: 1.15rem;
+    margin-bottom: 1.8rem;
+  }
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  .profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .profile > div {
+    padding: clamp(1.25rem, 3vw, 2.1rem);
+  }
+  .profile h2 {
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    margin-bottom: 0.25rem;
+  }
+  .profile strong {
+    font-size: 0.92rem;
+  }
+  .social,
+  nav,
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+    align-items: center;
+    margin-top: 1.6rem;
+  }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    color: inherit;
+    min-height: 36px;
+  }
+  .social a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  section,
+  details,
+  nav {
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--line);
+  }
+  nav {
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 1.06rem;
+  }
+  summary::marker {
+    color: var(--brand);
+  }
+  @media (max-width: 720px) {
+    .profile {
+      grid-template-columns: 1fr;
+    }
+    .profile img {
+      height: auto;
+      max-height: 23rem;
+      object-position: 50% 28%;
+    }
+  }
+</style>

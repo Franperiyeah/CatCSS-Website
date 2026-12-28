@@ -712,3 +712,126 @@ body:has(.cat-studio[open]) {
   outline: 2px solid #006354;
   outline-offset: 2px;
 }
+
+body > header nav .site-group {
+  position: relative;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  min-width: 0;
+}
+body > header nav .site-group > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 600 0.9rem/1.35 system-ui;
+  cursor: pointer;
+  padding: 0.55rem 0;
+  white-space: nowrap;
+}
+.site-group summary::-webkit-details-marker {
+  display: none;
+}
+.site-group summary::after {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin-top: -3px;
+}
+.site-group[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+.site-group[open] summary,
+.site-group summary:hover,
+.site-group:has([aria-current]) summary {
+  color: var(--brand);
+}
+.site-list {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: -1rem;
+  z-index: 45;
+  width: max-content;
+  min-width: 13rem;
+  max-width: min(18rem, 92vw);
+  max-height: calc(100dvh - 5rem);
+  overflow: auto;
+  padding: 0.45rem;
+  background: var(--paper, var(--cat-color-background, #fff));
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 35px #06182822;
+}
+body > header nav .site-group .site-list a {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  min-height: 0;
+  font: 500 0.9rem/1.45 system-ui;
+  color: inherit;
+  border: 0;
+  text-decoration: none;
+  white-space: normal;
+  border-radius: 0.5rem;
+}
+body > header nav .site-group .site-list a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--brand);
+  background: var(--wash, var(--soft));
+  text-decoration: none;
+}
+body > header nav .site-group .site-list a::before,
+.site-group .gallery-link svg,
+.site-group .gallery-link span {
+  display: none;
+}
+.site-group :is(summary, a):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+body > header nav .site-group[data-section='help'] .site-list {
+  left: auto;
+  right: 0;
+}
+@media (max-width: 1040px) {
+  #links .site-group {
+    padding: 0;
+  }
+  #links .site-group > summary {
+    justify-content: space-between;
+    padding: 0.8rem 0;
+  }
+  #links .site-list {
+    position: static;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border: 0;
+    background: var(--wash);
+    max-height: none;
+  }
+}
+@media (max-width: 860px) {
+  body > header nav.cat-cluster .site-group {
+    position: static;
+  }
+  body > header nav.cat-cluster .site-list {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 100%;
+    width: min(25rem, 94vw);
+    max-width: 94vw;
+  }
+  body > header nav.cat-cluster .site-group > summary {
+    font-size: 0.8rem;
+    gap: 0.3rem;
+  }
+}

@@ -1,0 +1,10 @@
+---
+import About from '../../components/About.astro';
+export function getStaticPaths() {
+  return ['team', 'faq', 'releases', 'community', 'conduct', 'privacy'].map((section) => ({
+    params: { section },
+  }));
+}
+---
+
+<About lang="en" section={Astro.params.section!} />

@@ -107,6 +107,25 @@
         tags: clean(tags),
       }));
       items.unshift(
+        ...[
+          ['team', 'Team', 'Equipo', 'fran santaclara instagram youtube twitter'],
+          ['faq', 'FAQ', 'Preguntas frecuentes', 'faq ayuda help'],
+          ['releases', 'Releases', 'Versiones', 'releases changelog'],
+          [
+            'community',
+            'Community guide',
+            'Guía de la comunidad',
+            'community contribute contribuir',
+          ],
+          ['conduct', 'Code of conduct', 'Código de conducta', 'conduct respeto'],
+          ['privacy', 'Privacy', 'Privacidad', 'privacy datos'],
+        ].map(([key, en, sp, tags]) => ({
+          href: (lang === 'es' ? '../es/' : '../') + 'about/' + key + '/',
+          group: 'resources',
+          title: clean(t(en, sp)),
+          label: t(en, sp),
+          tags,
+        })),
         {
           href: lang === 'es' ? '../es/built-with/' : '../built-with/',
           group: 'resources',

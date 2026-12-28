@@ -187,3 +187,124 @@
       });
   }
 })();
+
+// Group the existing links after Studio and the guide tools have been mounted.
+document.addEventListener('DOMContentLoaded', () => {
+  const links = document.querySelector('body > header nav');
+  if (!links || !links.querySelector('.gallery-link')) return;
+  const es = document.documentElement.lang === 'es';
+  const t = (en, sp) => (es ? sp : en);
+  const prefix = es ? '/es/' : '/';
+  const guide = !!document.querySelector('#guide-links');
+  const studio = links.querySelector('.studio-launch');
+  const anchor = document.createComment('navigation');
+  studio.before(anchor);
+  function link(label, href) {
+    const a = document.createElement('a');
+    a.textContent = label;
+    a.href = href;
+    if (location.pathname === href) a.setAttribute('aria-current', 'page');
+    return a;
+  }
+  const about = (slug, en, sp) => link(t(en, sp), prefix + 'about/' + slug + '/');
+  const sections = [
+    [
+      'ecosystem',
+      t('Ecosystem', 'Ecosistema'),
+      [
+        links.querySelector(guide ? '.guide-components' : 'a[href*="examples"]'),
+        links.querySelector('.gallery-link'),
+        links.querySelector('.built-link,.guide-built'),
+        link(
+          'Playground',
+          (guide ? '../' : '/') + 'examples/playground/' + t('index', 'es') + '.html',
+        ),
+        links.querySelector('a[href$="/blog/"]'),
+      ],
+    ],
+    [
+      'about',
+      t('About', 'Acerca de'),
+      [
+        about('faq', 'FAQ', 'Preguntas frecuentes'),
+        about('team', 'Team', 'Equipo'),
+        about('releases', 'Releases', 'Versiones'),
+        about('community', 'Community guide', 'Guía de la comunidad'),
+        about('conduct', 'Code of conduct', 'Código de conducta'),
+        about('privacy', 'Privacy', 'Privacidad'),
+      ],
+    ],
+    [
+      'help',
+      t('Support', 'Ayuda'),
+      [
+        link(
+          t('Getting started', 'Primeros pasos'),
+          (guide ? '' : '/docs/') + t('start.html', 'start-es.html'),
+        ),
+        link(
+          t('Report a framework issue', 'Informar de un fallo en CatCSS'),
+          'https://github.com/Franperiyeah/CatCSS-Open-source/issues',
+        ),
+        link(
+          t('Report a website issue', 'Informar de un fallo en la web'),
+          'https://github.com/Franperiyeah/CatCSS-Website/issues',
+        ),
+      ],
+    ],
+  ];
+  const narrow = matchMedia('(max-width: 860px)');
+  const menus = [];
+  function close(except) {
+    for (const menu of menus) if (menu !== except) menu.open = false;
+  }
+  function render() {
+    menus.splice(0).forEach((item) => item.remove());
+    const compact = guide && narrow.matches;
+    const groups = compact
+      ? [['explore', t('Explore', 'Explorar'), sections.flatMap(([, , items]) => items)]]
+      : sections;
+    for (const [key, label, items] of groups) {
+      const menu = document.createElement('details');
+      menu.className = 'site-group';
+      menu.dataset.section = key;
+      const title = document.createElement('summary');
+      title.textContent = label;
+      const panel = document.createElement('div');
+      panel.className = 'site-list';
+      for (const a of items.filter(Boolean)) panel.append(a);
+      menu.append(title, panel);
+      anchor.before(menu);
+      menus.push(menu);
+      title.addEventListener('click', () => close(menu));
+      title.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          close(menu);
+          menu.open = true;
+          panel.querySelector('a').focus();
+        }
+      });
+    }
+  }
+  render();
+  if (guide) narrow.addEventListener('change', render);
+  document.addEventListener('click', (e) => {
+    if (!menus.some((m) => m.contains(e.target))) close();
+  });
+  document.addEventListener('focusin', (e) => close(menus.find((m) => m.contains(e.target))));
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      const current = menus.find((m) => m.open);
+      if (current) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+        current.querySelector('summary').focus();
+      }
+    },
+    true,
+  );
+});
