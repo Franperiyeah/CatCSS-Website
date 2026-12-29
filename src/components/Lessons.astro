@@ -52,131 +52,486 @@ const items = [
     ),
   ],
 ];
+const modules = [
+  {
+    slug: 'delivery',
+    title: t('Delivery card', 'Ficha de entrega'),
+    steps: items,
+    guide: 'flex',
+    html:
+      '<article>\n  <strong>' +
+      t('Release review', 'Revisión de la versión') +
+      '</strong>\n  <span>' +
+      t('Friday · 10:00', 'Viernes · 10:00') +
+      '</span>\n</article>',
+  },
+  {
+    slug: 'actions',
+    title: t('Project actions', 'Acciones de proyecto'),
+    guide: 'buttons',
+    html:
+      '<div>\n  <button type="button" class="cat-btn cat-btn-secondary">' +
+      t('Cancel', 'Cancelar') +
+      '</button>\n  <button type="button">' +
+      t('Save changes', 'Guardar cambios') +
+      '</button>\n</div>',
+    steps: [
+      [
+        'cat-btn',
+        t(
+          'Apply the base button style to Save changes.',
+          'Aplica el estilo base de botón a Guardar cambios.',
+        ),
+        t(
+          'The base class sets the shape and spacing. Keep the native button for keyboard access.',
+          'La clase base define forma y espacio. Conserva el botón nativo para usarlo con el teclado.',
+        ),
+        'button:last-child',
+      ],
+      [
+        'cat-btn-primary',
+        t('Highlight the main action.', 'Destaca la acción principal.'),
+        t(
+          'A primary variant gives Save more visual weight than Cancel.',
+          'La variante principal da más peso visual a Guardar que a Cancelar.',
+        ),
+        'button:last-child',
+      ],
+      [
+        'cat-flex',
+        t('Arrange both buttons in a flex row.', 'Organiza los dos botones en una fila flexible.'),
+        t(
+          'Apply flex to the parent so both children share a layout.',
+          'Aplica flex al padre para distribuir ambos hijos.',
+        ),
+      ],
+      [
+        'cat-gap-2',
+        t(
+          'Separate the buttons with a level 2 gap.',
+          'Separa los botones con un espacio de nivel 2.',
+        ),
+        t(
+          'Gap adds space between siblings without moving the outside edges.',
+          'Gap separa los hijos sin añadir margen exterior.',
+        ),
+      ],
+      [
+        'cat-justify-end',
+        t('Move the pair to the end of the row.', 'Lleva la pareja al final de la fila.'),
+        t(
+          'Justification distributes spare space along the main axis. These buttons are a visual example.',
+          'La justificación reparte el espacio libre del eje principal. Estos botones son una muestra visual.',
+        ),
+      ],
+    ],
+  },
+  {
+    slug: 'metrics',
+    title: t('Responsive metrics', 'Métricas adaptables'),
+    guide: 'grid',
+    html:
+      '<div>\n' +
+      [t('Open', 'Abiertas'), t('In review', 'En revisión'), t('Done', 'Terminadas')]
+        .map(
+          (label, i) =>
+            '  <article>\n    <div>' +
+            label +
+            '</div>\n    <strong>' +
+            [12, 4, 28][i] +
+            '</strong>\n  </article>',
+        )
+        .join('\n') +
+      '\n</div>',
+    steps: [
+      [
+        'cat-panel',
+        t('Give each metric a panel surface.', 'Dale a cada métrica el fondo de un panel.'),
+        t(
+          'Reuse the same component on each article.',
+          'Reutiliza el mismo componente en cada artículo.',
+        ),
+        'article',
+      ],
+      [
+        'cat-p-4',
+        t('Add level 4 padding to every panel.', 'Añade relleno de nivel 4 a cada panel.'),
+        t(
+          'Padding gives the labels room inside their cards.',
+          'El relleno deja aire alrededor del contenido de cada tarjeta.',
+        ),
+        'article',
+      ],
+      [
+        'cat-auto-grid',
+        t(
+          'Fit as many columns as the container allows.',
+          'Crea tantas columnas como permita el contenedor.',
+        ),
+        t(
+          'Auto grid adjusts the number of columns to the available space. Try narrow preview.',
+          'La cuadrícula automática ajusta las columnas al espacio disponible. Prueba la vista estrecha.',
+        ),
+      ],
+      [
+        'cat-gap-4',
+        t('Leave a level 4 gap between cards.', 'Deja un hueco de nivel 4 entre tarjetas.'),
+        t('Grid gap separates rows and columns.', 'Gap separa tanto filas como columnas.'),
+      ],
+      [
+        'cat-text-center',
+        t('Center the text inside every metric.', 'Centra el texto de cada métrica.'),
+        t(
+          'Text alignment affects the content, not the grid tracks.',
+          'La alineación del texto actúa dentro de cada celda.',
+        ),
+        'article',
+      ],
+    ],
+  },
+  {
+    slug: 'nido',
+    title: t('Final project · Nido', 'Proyecto final · Nido'),
+    guide: 'templates',
+    html:
+      '<div>\n  <header class="cat-flex cat-items-center cat-justify-between cat-flex-wrap cat-gap-2">\n    <strong>Nido / ' +
+      t('Sprint 04', 'Sprint 04') +
+      '</strong>\n    <span>' +
+      t('In progress', 'En curso') +
+      '</span>\n  </header>\n  <div>\n' +
+      [t('Design review', 'Revisión de diseño'), t('Keyboard tests', 'Pruebas de teclado')]
+        .map(
+          (s, i) =>
+            '    <article class="cat-panel cat-p-4 cat-stack">\n      <small>ND-0' +
+            (i + 1) +
+            ' · ' +
+            (i ? 'Leo' : 'Alba') +
+            '</small>\n      <strong>' +
+            s +
+            '</strong>\n      <progress aria-label="' +
+            s +
+            '" max="100" value="' +
+            (i ? 35 : 80) +
+            '"></progress>\n    </article>',
+        )
+        .join('\n') +
+      '\n  </div>\n</div>',
+    steps: [
+      [
+        'cat-stack',
+        t(
+          'Stack the header and task area vertically with built-in spacing.',
+          'Apila la cabecera y la zona de tareas en vertical con separación incluida.',
+        ),
+        t(
+          'A stack combines a column layout with a default gap.',
+          'Una pila combina una columna flexible con separación entre hijos.',
+        ),
+      ],
+      [
+        'cat-badge',
+        t(
+          'Turn the sprint status into a badge.',
+          'Convierte el estado del sprint en una insignia.',
+        ),
+        t(
+          'A text label communicates the state without relying on color.',
+          'La etiqueta comunica el estado sin depender del color.',
+        ),
+        'span',
+      ],
+      [
+        'cat-auto-grid',
+        t(
+          'Let the task area choose how many cards fit per row.',
+          'Deja que la zona de tareas calcule cuántas tarjetas caben por fila.',
+        ),
+        t(
+          'A grid responds to available width even in a sidebar.',
+          'La cuadrícula se adapta al espacio incluso dentro de una barra lateral.',
+        ),
+        'div',
+      ],
+      [
+        'cat-gap-4',
+        t('Separate tasks with a level 4 gap.', 'Separa las tareas con un hueco de nivel 4.'),
+        t(
+          'A gap belongs on the grid container.',
+          'Aplica la separación al contenedor de la cuadrícula.',
+        ),
+        'div',
+      ],
+      [
+        'cat-w-full',
+        t(
+          'Make each progress bar fill its card’s content width.',
+          'Haz que cada barra de progreso ocupe todo el ancho interior de su tarjeta.',
+        ),
+        t(
+          'Full width uses the available space inside each card. Open Studio and add a third task.',
+          'El ancho completo aprovecha el espacio interior de cada tarjeta. Abre Studio y añade una tercera tarea.',
+        ),
+        'progress',
+      ],
+    ],
+  },
+];
 ---
 
 <section id="lesson">
-  <progress max="5" value="0" aria-label={t('Progress', 'Progreso')}></progress>
-  <h2 tabindex="-1">{t('Delivery card', 'Ficha de entrega')}</h2>
-  <noscript>
-    {t(
-      'Enable JavaScript for the exercises or follow the',
-      'Activa JavaScript para los ejercicios o sigue la',
-    )}{' '}
-    <a href={es ? '/docs/start-es.html' : '/docs/start.html'}>
-      {t('written guide', 'guía escrita')}
-    </a>
-    .
-  </noscript>
-  <p id="lesson-task"></p>
-  <div class="row-actions" id="answers"></div>
-  <p role="status"></p>
-  <div class="sample">
-    <article>
-      <strong>{t('Release review', 'Revisión de la versión')}</strong>{' '}
-      <span>{t('Friday · 10:00', 'Viernes · 10:00')}</span>
-    </article>
+  <div class="course-head">
+    <strong id="total"></strong>
+    <progress max="5" value="0" aria-label={t('Module progress', 'Progreso del módulo')}></progress>
   </div>
+  <div class="chapters">
+    {modules.map((m, i) => (
+      <button type="button" data-module={i}>
+        <small>
+          0{i + 1} · <span>0/5</span>
+        </small>
+        {m.title}
+      </button>
+    ))}
+  </div>
+  <noscript>
+    <a href={es ? '/docs/start-es.html' : '/docs/start.html'}>
+      {t('Read the written guide', 'Leer la guía escrita')}
+    </a>
+  </noscript>
   <div class="row-actions">
+    <button id="practice" aria-pressed="false">
+      {t('Type the class', 'Escribir la clase')}
+    </button>
     <button id="narrow" aria-pressed="false">
       {t('Narrow preview', 'Vista estrecha')}
     </button>
-    <button id="restart">{t('Start over', 'Reiniciar')}</button>
+  </div>
+  <h2 tabindex="-1"></h2>
+  <p id="lesson-task"></p>
+  <div class="row-actions" id="answers"></div>
+  <form hidden>
+    <label for="response">{t('Class name', 'Nombre de clase')}</label>
+    <div class="row-actions">
+      <input id="response" autocomplete="off" spellcheck="false" required />
+      <button>{t('Check', 'Comprobar')}</button>
+      <button type="button" id="hint">
+        {t('Hint', 'Pista')}
+      </button>
+    </div>
+  </form>
+  <p role="status"></p>
+  <div class="stage">
+    <div class="live-demo"></div>
   </div>
   <pre data-file="index.html"><code id="lesson-source"></code></pre>
-  <a href={(es ? '/es/' : '/') + 'reference/'}>
-    {t('Explore the class reference', 'Explora las clases')} →
-  </a>
+  <div class="row-actions">
+    <button id="continue"></button>
+    <button id="back">{t('Undo step', 'Deshacer paso')}</button>
+    <button id="restart">{t('Restart module', 'Reiniciar módulo')}</button>
+  </div>
+  <a id="related"></a> ·{' '}
+  <a href={(es ? '/es/' : '/') + 'reference/'}>{t('Class reference', 'Referencia de clases')} →</a>
 </section>
-<script is:inline define:vars={{ items, es }}>
+<script is:inline define:vars={{ modules, es }}>
   {
     const box = document.querySelector('#lesson'),
-      find = (s) => box.querySelector(s),
-      panel = find('article'),
-      key = 'catcss.learn.delivery.v1';
-    let n = 0;
-    try {
-      const saved = Number(localStorage.getItem(key));
-      if (Number.isInteger(saved) && saved >= 0 && saved <= items.length) n = saved;
-    } catch {}
+      q = (s) => box.querySelector(s),
+      tabs = [...box.querySelectorAll('[data-module]')],
+      status = q('[role=status]'),
+      form = q('form'),
+      input = q('#response'),
+      answers = q('#answers'),
+      next = q('#continue'),
+      t = (a, b) => (es ? b : a);
+    const key = (i) => 'catcss.learn.' + modules[i].slug + '.v1';
+    const counts = modules.map((m, i) => {
+      try {
+        const n = Number(localStorage.getItem(key(i)));
+        if (Number.isInteger(n) && n >= 0 && n <= m.steps.length) return n;
+      } catch {}
+      return 0;
+    });
+    let index = 0,
+      typing = false;
     function draw() {
-      const done = n === items.length;
-      find('progress').value = n;
-      find('h2').textContent = done
-        ? es
-          ? '¡Ficha terminada!'
-          : 'Card complete!'
-        : (es ? 'Ejercicio ' : 'Exercise ') + (n + 1) + ' / ' + items.length;
-      find('#lesson-task').textContent = done
-        ? es
-          ? 'Abre el código en Studio y personaliza la entrega.'
-          : 'Open the code in Studio and personalize the delivery.'
-        : items[n][1];
-      panel.className = items
-        .slice(0, n)
-        .map((x) => x[0])
-        .join(' ');
-      if (!n) panel.removeAttribute('class');
-      find('code').textContent = panel.outerHTML
-        .replace(/ data-astro-[\w-]+(="")?/g, '')
-        .replace(/>\s*<strong>/, '>\n  <strong>')
-        .replace(/>\s*<span>/, '>\n  <span>')
-        .replace(/>\s*<\/article>/, '>\n</article>');
-      const answers = find('#answers');
+      const m = modules[index],
+        n = counts[index],
+        done = n === m.steps.length,
+        total = counts.reduce((x, y) => x + y, 0);
+      q('#total').textContent =
+        total === 20
+          ? t('Course complete · 20/20', 'Curso completado · 20/20')
+          : total + t(' of 20 exercises', ' de 20 ejercicios');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(index === i));
+        tab.querySelector('span').textContent = counts[i] + '/5' + (counts[i] === 5 ? ' ✓' : '');
+      });
+      q('progress').value = n;
+      q('h2').textContent = done ? m.title + ' ✓' : t('Exercise ', 'Ejercicio ') + (n + 1) + ' / 5';
+      q('#lesson-task').textContent = done
+        ? t(
+            'Open this example in Studio and make it your own.',
+            'Abre el ejemplo en Studio y personalízalo.',
+          )
+        : m.steps[n][1];
+      const live = q('.live-demo');
+      live.innerHTML = m.html;
+      const root = live.firstElementChild;
+      for (const [name, , , selector] of m.steps.slice(0, n)) {
+        for (const el of selector ? root.querySelectorAll(selector) : [root])
+          el.classList.add(name);
+      }
+      q('#lesson-source').textContent = root.outerHTML;
+      q('#related').href = '/docs/' + m.guide + (es ? '-es' : '') + '.html';
+      q('#related').textContent = t('Related guide', 'Guía relacionada') + ' →';
+      q('#back').disabled = !n;
+      next.hidden = !done || total === 20;
+      const target = counts.findIndex((v, i) => i > index && v < 5);
+      const dest = target < 0 ? counts.findIndex((v) => v < 5) : target;
+      if (dest >= 0) {
+        next.textContent = t('Continue · ', 'Continuar · ') + modules[dest].title;
+        next.onclick = () => (location.hash = modules[dest].slug);
+      }
       answers.replaceChildren();
-      if (!done)
+      answers.hidden = done || typing;
+      form.hidden = done || !typing;
+      input.value = '';
+      if (!done && !typing)
         for (const i of [n, (n + 2) % 5, (n + 1) % 5].sort((a, b) =>
-          items[a][0].localeCompare(items[b][0]),
+          m.steps[a][0].localeCompare(m.steps[b][0]),
         )) {
           const b = document.createElement('button');
-          b.textContent = items[i][0];
-          b.onclick = () => {
-            if (i !== n) {
-              find('[role=status]').textContent =
-                items[i][0] + ' · ' + items[i][2] + (es ? ' Vuelve a intentarlo.' : ' Try again.');
-              return;
-            }
-            find('[role=status]').textContent = (es ? '¡Correcto! ' : 'Correct! ') + items[n][2];
-            n++;
-            draw();
-            find('h2').focus({ preventScroll: true });
-          };
+          b.textContent = m.steps[i][0];
+          b.onclick = () => attempt(b.textContent);
           answers.append(b);
         }
-      try {
-        localStorage.setItem(key, String(n));
-      } catch {}
     }
-    find('#restart').onclick = () => {
-      n = 0;
-      find('[role=status]').textContent = '';
+    function move(n) {
+      counts[index] = n;
+      try {
+        localStorage.setItem(key(index), String(n));
+      } catch {}
       draw();
-      find('h2').focus();
+      if (typing && n < 5) input.focus();
+      else q('h2').focus();
+    }
+    function attempt(value) {
+      const steps = modules[index].steps,
+        n = counts[index],
+        step = steps[n];
+      if (!step) return;
+      if (value !== step[0]) {
+        const other = steps.find((s) => s[0] === value);
+        status.textContent =
+          (other ? other[2] + ' ' : '') + t('Try again.', 'Vuelve a intentarlo.');
+        if (typing) input.select();
+        return;
+      }
+      status.textContent = t('Correct! ', '¡Correcto! ') + step[2];
+      move(n + 1);
+    }
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      attempt(input.value.trim().replace(/^\./, ''));
     };
-    find('#narrow').onclick = (e) =>
-      e.currentTarget.setAttribute(
-        'aria-pressed',
-        String(find('.sample').classList.toggle('small')),
+    q('#hint').onclick = () => {
+      const s = modules[index].steps[counts[index]];
+      status.textContent = s[2] + ' · ' + s[0].slice(0, 6) + '…';
+    };
+    q('#practice').onclick = (e) => {
+      typing = !typing;
+      e.currentTarget.setAttribute('aria-pressed', String(typing));
+      status.textContent = '';
+      draw();
+      if (!form.hidden) input.focus();
+    };
+    q('#narrow').onclick = (e) =>
+      e.currentTarget.setAttribute('aria-pressed', String(q('.stage').classList.toggle('small')));
+    q('#back').onclick = () => {
+      status.textContent = '';
+      move(Math.max(0, counts[index] - 1));
+    };
+    q('#restart').onclick = () => {
+      status.textContent = '';
+      move(0);
+    };
+    function selectModule() {
+      index = Math.max(
+        0,
+        modules.findIndex((m) => m.slug === location.hash.slice(1)),
       );
-    draw();
+      status.textContent = '';
+      draw();
+      const alt = document.querySelector('header a[lang]');
+      if (alt) alt.hash = modules[index].slug;
+    }
+    tabs.forEach((tab, i) => (tab.onclick = () => (location.hash = modules[i].slug)));
+    window.addEventListener('hashchange', () => {
+      selectModule();
+      tabs[index].focus();
+    });
+    selectModule();
   }
 </script>
 <style>
-  progress {
-    width: 100%;
+  #lesson .course-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .course-head progress {
+    width: 40%;
     accent-color: var(--brand);
-    margin-bottom: 1rem;
   }
-  .sample {
-    background: var(--wash);
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  #lesson .chapters button {
+    text-align: left;
+    font-weight: 650;
+    line-height: 1.35;
     padding: 1rem;
-    border-radius: 0.9rem;
   }
-  .small article {
-    max-width: 11rem;
-    margin: auto;
+  .chapters small {
+    display: block;
+    color: var(--faint);
+    margin-bottom: 0.55rem;
+    font-weight: 500;
+  }
+  #lesson [hidden] {
+    display: none;
   }
   #lesson [role='status'] {
     color: var(--brand);
-    min-height: 1.55em;
+  }
+  .stage {
+    background: var(--wash);
+    padding: clamp(0.65rem, 2vw, 1.3rem);
+    border-radius: 1rem;
+  }
+  .live-demo {
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  .small .live-demo {
+    max-width: 18rem;
+  }
+  .live-demo :global(button.cat-btn) {
+    font: inherit;
+  }
+  #lesson form .row-actions {
+    margin-top: 0.4rem;
+  }
+  #lesson input {
+    min-width: 0;
+    flex: 1 1 11rem;
+  }
+  #lesson #continue {
+    background: var(--brand);
+    color: var(--paper);
   }
 </style>

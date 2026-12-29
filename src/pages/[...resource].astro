@@ -25,8 +25,8 @@ const sections: Record<string, string[]> = {
   learn: [
     t('Learn CatCSS', 'Aprende CatCSS'),
     t(
-      'Build a delivery card in five exercises. Each class changes the live preview.',
-      'Construye una ficha de entrega en cinco ejercicios. Cada clase cambia la vista previa.',
+      'Build a project dashboard in 20 exercises. Choose a class or type it from memory, then try your code in Studio.',
+      'Construye un panel de proyecto en 20 ejercicios. Elige una clase o escríbela de memoria y prueba tu código en Studio.',
     ),
   ],
   reference: [
@@ -365,7 +365,7 @@ const contact = 'https://www.instagram.com/fran.santaclara/';
     text-underline-offset: 0.2em;
   }
   .academy nav a,
-  .academy button,
+  .academy button:not(.cat-btn),
   .academy input {
     border-radius: 0.6rem;
     padding: 0.6rem 0.8rem;
@@ -381,17 +381,17 @@ const contact = 'https://www.instagram.com/fran.santaclara/';
     border-color: transparent;
     font-weight: 600;
   }
-  .academy button {
+  .academy button:not(.cat-btn) {
     cursor: pointer;
   }
-  .academy :is(nav a, button):hover,
+  .academy :is(nav a, button:not(.cat-btn)):hover,
   .academy nav a[aria-current],
-  .academy button[aria-pressed='true'] {
+  .academy button:not(.cat-btn)[aria-pressed='true'] {
     color: var(--brand);
     background: var(--wash);
     border-color: var(--brand);
   }
-  .academy button:disabled {
+  .academy button:not(.cat-btn):disabled {
     opacity: 0.55;
     cursor: default;
   }
