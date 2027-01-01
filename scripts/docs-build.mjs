@@ -1,3 +1,4 @@
+import { inventory, enrich } from './catalog.mjs';
 import { navigation, footer } from './site-shell.mjs';
 import { join } from 'node:path';
 import { extraGuide } from './extra-guide.mjs';
@@ -98,7 +99,7 @@ const related = {
 const sharedScripts = ['guide.js', 'explore.js', 'search.js'];
 const link = (key, lang) =>
   '<a href="' + href(key, lang) + '">' + pages.find((p) => p.key === key)[lang] + '</a>';
-function pageHtml(page, lang, classes, frameworkCSS, localBuild, names) {
+function pageHtml(page, lang, classes, frameworkCSS, localBuild, names, catalog) {
   const es = lang === 'es',
     t = (en, sp) => (es ? sp : en),
     other = es ? 'en' : 'es',
@@ -295,6 +296,7 @@ function pageHtml(page, lang, classes, frameworkCSS, localBuild, names) {
       rows +
       '</tbody></table></section>';
   }
+  body += enrich(key, lang, catalog);
   const neighbors = [
     ...(related[key] || []),
     ...Object.keys(related).filter((k) => related[k].includes(key)),
@@ -435,12 +437,15 @@ export async function buildDocs(directory = 'node_modules/catcss/dist') {
     ? utilities.filter((n) => n.startsWith('md:')).map((n) => n.slice(3))
     : [...new Set([...frameworkCSS.matchAll(/\.md\\:(cat-[\w-]+)/g)].map((m) => m[1]))];
   const settings = JSON.parse(read('.prettierrc'));
+  const catalog = inventory(frameworkCSS, require('catcss/package.json').version, localBuild);
+  mkdirSync('public/docs', { recursive: true });
+  writeFileSync('public/docs/catalog.json', JSON.stringify(catalog));
   const outputs = new Map();
   for (const lang of ['en', 'es'])
     for (const page of pages) {
       const file = href(page.key, lang);
       const html = await prettier.format(
-        pageHtml(page, lang, classes, frameworkCSS, localBuild, names),
+        pageHtml(page, lang, classes, frameworkCSS, localBuild, names, catalog),
         {
           ...settings,
           parser: 'html',

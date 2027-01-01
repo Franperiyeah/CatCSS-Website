@@ -84,6 +84,13 @@ export function buildGuideIndex(files) {
     const classes = componentFiles[id] ? classNames('components/' + componentFiles[id]) : [];
 
     const tags = [id, concepts[id], ...classes];
+    if (id === 'tokens')
+      for (const [, name] of html.matchAll(/<tr id="token-([\w-]+)"/g))
+        index[lang].push([file + '#token-' + name, '--' + name, 'design token variable ' + name]);
+    if (id === 'inventory')
+      for (const c of JSON.parse(read('public/docs/catalog.json')).components)
+        index[lang].push([file + '#module-' + c.id, c[lang] + ' · CSS', c.classes.join(' ')]);
+
     if (id === 'queries')
       tags.push('container queries contenedor', ...utilities.filter((n) => n.startsWith('cq-')));
     if (id === 'grid') tags.push(...classNames('layout/grid'));

@@ -179,6 +179,7 @@
       ? pool.filter((item) => terms.every((term) => (item.title + ' ' + item.tags).includes(term)))
       : pool.filter((item) => !item.href.includes('#') || item.group === 'playground');
     function score(item) {
+      if (item.title === query && query.startsWith('--')) return -3;
       if (item.title === query && !item.href.includes('#')) return -2;
       if (item.href.endsWith('#' + query)) return -1;
       if (item.title === query) return 0;

@@ -349,5 +349,20 @@
   "migration": {
     "en": "Try replacing btn with cat-btn. Check local overrides, form widths, both themes and keyboard focus.",
     "es": "Cambia btn por cat-btn. Comprueba los estilos propios, el ancho de formularios, ambos temas y el foco."
+  },
+  "inventory": {
+    "en": "Choose by behavior and check which interactions require a script.",
+    "es": "Elige por comportamiento y comprueba qué interacciones necesitan un script.",
+    "sample": "cat-btn cat-btn-primary"
+  },
+  "tokens": {
+    "en": "Values come from the compiled CSS. A dash means no explicit override for that theme. Values may reference another variable.",
+    "es": "Valores del CSS compilado. Un guion indica que no hay un valor explícito para ese tema. Los valores pueden remitir a otra variable.",
+    "sample": "cat-panel cat-p-4"
+  },
+  "recipes": {
+    "en": "Copy a complete example or open it in Studio. Start with the full CatCSS stylesheet.",
+    "es": "Copia un ejemplo completo o ábrelo en Studio. Empieza con la hoja completa de CatCSS.",
+    "sample": "cat-stack"
   }
 }

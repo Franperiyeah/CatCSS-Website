@@ -497,7 +497,7 @@ test('Guide search works offline with keyboard, classes, accents and no matches'
   await page.click('#find-doc');
   await search.fill('--cat-spacing-md');
   await search.press('Enter');
-  await expect(page).toHaveURL(/spacing-es.html$/);
+  await expect(page).toHaveURL(/tokens-es.html#token-cat-spacing-md$/);
 });
 test('Language and theme persist while explicit links stay usable', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });

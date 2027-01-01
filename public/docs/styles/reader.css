@@ -929,3 +929,29 @@ body > footer.global-foot {
     width: 100%;
   }
 }
+
+.inventory-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin: 1rem 0;
+}
+.inventory-scroll .class-table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 36rem;
+}
+.inventory-scroll .class-table :is(th, td, code),
+#module-api code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.inventory-scroll tr:target {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.inventory-scroll tr {
+  scroll-margin-top: 6rem;
+}
+.inventory-preview {
+  margin-block: 1rem;
+}

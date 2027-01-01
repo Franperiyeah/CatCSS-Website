@@ -33,3 +33,4 @@ playwright-report/
 /public/docs/search-index.js
 /public/dist/
 .vercel/
+/public/docs/catalog.json

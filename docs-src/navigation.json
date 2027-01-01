@@ -38,6 +38,11 @@
         "es": "Vista general"
       },
       {
+        "key": "tokens",
+        "en": "Design tokens",
+        "es": "Variables de diseño"
+      },
+      {
         "key": "palette",
         "en": "Color palette",
         "es": "Paleta de colores",
@@ -276,6 +281,11 @@
     "es": "Componentes",
     "pages": [
       {
+        "key": "inventory",
+        "en": "Component inventory",
+        "es": "Inventario de componentes"
+      },
+      {
         "key": "buttons",
         "en": "Buttons",
         "es": "Botones",
@@ -439,6 +449,11 @@
         "key": "examples",
         "en": "Examples",
         "es": "Ejemplos"
+      },
+      {
+        "key": "recipes",
+        "en": "Interface recipes",
+        "es": "Recetas de interfaz"
       },
       {
         "key": "brand",
